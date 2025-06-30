@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:fitsSystemWindows="true"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_above="@+id/submitLayout"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/main"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fitsSystemWindows="true"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:ignore="UselessParent">
+
+                <ImageView
+                    android:id="@+id/ivBack"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/round_arrow_back_ios_new_24" />
+
+                <TextView
+                    android:id="@+id/tvHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:layout_toEndOf="@+id/ivBack"
+                    android:fontFamily="@font/exo_2_bold"
+                    android:text="Super Buddy Profile"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_18ssp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ivBack"
+                    app:layout_constraintStart_toEndOf="@+id/ivBack"
+                    app:layout_constraintTop_toTopOf="@+id/ivBack" />
+            </RelativeLayout>
+
+            <EditText
+                android:id="@+id/edtHostName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_32sdp"
+                android:layout_marginEnd="@dimen/_32sdp"
+                android:alpha="0.8"
+                android:background="@null"
+                android:backgroundTint="@color/off_white"
+                android:drawableStart="@drawable/round_account_circle_24"
+                android:drawablePadding="@dimen/_8sdp"
+                android:fontFamily="@font/exo_2"
+                android:hint="Enter Your Name"
+                android:inputType="textCapWords"
+                android:maxLength="20"
+                android:singleLine="true"
+                android:textColor="@color/white"
+                android:textColorHint="@color/off_white"
+                android:textSize="@dimen/_14ssp" />
+
+
+            <EditText
+                android:id="@+id/edtAge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_24sdp"
+                android:layout_marginEnd="@dimen/_32sdp"
+                android:drawableStart="@drawable/baseline_calendar_month_24"
+                android:alpha="0.8"
+                android:background="@null"
+                android:backgroundTint="@color/off_white"
+                android:drawablePadding="@dimen/_8sdp"
+                android:fontFamily="@font/exo_2"
+                android:hint="Your Age"
+                android:inputType="phone"
+                android:maxLength="2"
+                android:singleLine="true"
+                android:textColor="@color/white"
+                android:textColorHint="@color/off_white"
+                android:textSize="@dimen/_14ssp" />
+
+            <TextView
+                android:id="@+id/tvPhoneNumber"
+                android:layout_width="match_parent"
+                android:visibility="gone"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_24sdp"
+                android:layout_marginEnd="@dimen/_32sdp"
+                android:alpha="0.8"
+                android:background="@null"
+                android:drawableStart="@drawable/round_call_24"
+                android:drawablePadding="@dimen/_8sdp"
+                android:fontFamily="@font/exo_2"
+                android:maxLength="10"
+                android:singleLine="true"
+                android:text="9988776655"
+                android:textColor="@color/white"
+                android:textColorHint="@color/off_white"
+                android:textSize="@dimen/_14ssp" />
+
+
+            <TextView
+                android:id="@+id/tvHeaderLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_32sdp"
+                android:layout_marginTop="@dimen/_26sdp"
+                android:layout_marginEnd="@dimen/_32sdp"
+                android:alpha="0.6"
+                android:fontFamily="@font/exo_2"
+                android:text="Choose your language"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_32sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:orientation="horizontal">
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chips_group_language"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        app:selectionRequired="true"
+                        app:singleLine="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/cbTamil"
+                            style="@style/Widget.MaterialComponents.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tamil"
+                            android:visibility="gone"
+                            android:textAppearance="@style/interestChips"
+                            app:chipBackgroundColor="@color/bg_chip_state_list"
+                            app:chipCornerRadius="@dimen/_16sdp"
+                            app:chipEndPadding="@dimen/_8sdp"
+                            app:chipSpacingVertical="14dp"
+                            app:chipStartPadding="@dimen/_8sdp" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/cbTelugu"
+                            style="@style/Widget.MaterialComponents.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Telugu"
+                            android:visibility="gone"
+                            android:textAppearance="@style/interestChips"
+                            app:chipBackgroundColor="@color/bg_chip_state_list"
+                            app:chipCornerRadius="@dimen/_16sdp"
+                            app:chipEndPadding="@dimen/_8sdp"
+                            app:chipSpacingVertical="14dp"
+                            app:chipStartPadding="@dimen/_8sdp" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/cbMalayalam"
+                            style="@style/Widget.MaterialComponents.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Malayalam"
+                            android:visibility="gone"
+                            android:textAppearance="@style/interestChips"
+                            app:chipBackgroundColor="@color/bg_chip_state_list"
+                            app:chipCornerRadius="@dimen/_16sdp"
+                            app:chipEndPadding="@dimen/_8sdp"
+                            app:chipSpacingVertical="14dp"
+                            app:chipStartPadding="@dimen/_8sdp" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/cbKannada"
+                            style="@style/Widget.MaterialComponents.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone"
+                            android:text="Kannada"
+                            android:textAppearance="@style/interestChips"
+                            app:chipBackgroundColor="@color/bg_chip_state_list"
+                            app:chipCornerRadius="@dimen/_16sdp"
+                            app:chipEndPadding="@dimen/_8sdp"
+                            app:chipSpacingVertical="14dp"
+                            app:chipStartPadding="@dimen/_8sdp" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/cbHindi"
+                            style="@style/Widget.MaterialComponents.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Hindi"
+                            android:visibility="gone"
+                            app:chipBackgroundColor="@color/bg_chip_state_list"
+                            app:chipCornerRadius="@dimen/_16sdp"
+                            app:chipEndPadding="@dimen/_8sdp"
+                            app:chipSpacingVertical="14dp"
+                            app:chipStartPadding="@dimen/_8sdp" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/cbGujurati"
+                            style="@style/Widget.MaterialComponents.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gujurati"
+                            android:visibility="gone"
+                            android:textAppearance="@style/interestChips"
+                            app:chipBackgroundColor="@color/bg_chip_state_list"
+                            app:chipCornerRadius="@dimen/_16sdp"
+                            app:chipEndPadding="@dimen/_8sdp"
+                            app:chipSpacingVertical="14dp"
+                            app:chipStartPadding="@dimen/_8sdp" />
+
+                    </com.google.android.material.chip.ChipGroup>
+
+                </HorizontalScrollView>
+
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvHeaderAvatar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_32sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_32sdp"
+                android:alpha="0.6"
+                android:fontFamily="@font/exo_2"
+                android:text="Choose your avatar"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp" />
+
+            <com.airbnb.epoxy.EpoxyRecyclerView
+                android:id="@+id/rvHosts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_28sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/_32sdp"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+            <TextView
+                android:id="@+id/tvVoiceSample"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_32sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_32sdp"
+                android:alpha="0.6"
+                android:fontFamily="@font/exo_2"
+                android:text="Record your voice sample"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRecordAudio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_32sdp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:text="Record Audio"
+                    android:textAppearance="@style/interestChips"
+                    app:chipBackgroundColor="@color/bg_chip_state_list"
+                    app:chipCornerRadius="@dimen/_16sdp"
+                    app:chipEndPadding="@dimen/_8sdp"
+                    app:chipSpacingVertical="14dp"
+                    app:chipStartPadding="@dimen/_8sdp" />
+
+                <RelativeLayout
+                    android:id="@+id/savedVoiceSampleLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
+                    android:background="@drawable/call_circular_border_shape"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvSavedVoiceSample"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:fontFamily="@font/exo_2"
+                        android:text="Play your sample"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_10ssp" />
+
+                    <ImageView
+                        android:id="@+id/ivPlay"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/round_play_circle_24" />
+                </RelativeLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/submitLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical">
+
+        <live.buddy.ButtonLoading
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_gravity="center"
+            app:mystyleButton="normal"
+            android:layout_marginStart="@dimen/_32sdp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_32sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            app:mycolorBackground="#FFAE5F"
+            app:mytext="Submit"
+            app:myloading="false"
+            app:mytextSize="@dimen/_13sdp"
+            app:myprogressColor="@color/black"
+            app:mytextColor="#000000"
+            app:myprogressType="dots"
+            app:mycornerRadius="@dimen/_32sdp"
+            android:textSize="@dimen/_12ssp" />
+    </LinearLayout>
+</RelativeLayout>

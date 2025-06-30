@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".HostsFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/callRateLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:background="@drawable/call_rates_background">
+
+        <ImageView
+            android:id="@+id/ivAudioCall"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:layout_marginTop="16dp"
+            android:alpha="0.8"
+            android:src="@drawable/round_call_24"
+            app:layout_constraintEnd_toStartOf="@+id/guideline4"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/coin"
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/coin"
+            app:layout_constraintEnd_toStartOf="@+id/tvAudioCallRate"
+            app:layout_constraintTop_toTopOf="@+id/tvAudioCallRate" />
+
+        <TextView
+            android:id="@+id/tvAudioCallRate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginBottom="4dp"
+            android:alpha="0.8"
+            android:fontFamily="@font/exo_2"
+            android:text="5/min"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/ivAudioCall"
+            app:layout_constraintStart_toStartOf="@+id/ivAudioCall"
+            app:layout_constraintTop_toBottomOf="@+id/ivAudioCall" />
+
+
+        <ImageView
+            android:id="@+id/coin2"
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/coin"
+            app:layout_constraintEnd_toStartOf="@+id/tvVideoCallRate"
+            app:layout_constraintTop_toTopOf="@+id/tvVideoCallRate" />
+
+
+        <ImageView
+            android:id="@+id/ivVideoCall"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:alpha="0.8"
+            android:src="@drawable/round_videocam_24"
+            app:layout_constraintEnd_toStartOf="@+id/guideline5"
+            app:layout_constraintStart_toStartOf="@+id/guideline5"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/ivHelpCall"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:layout_marginTop="16dp"
+            android:alpha="0.8"
+            android:src="@drawable/round_help_24"
+            app:layout_constraintEnd_toStartOf="@+id/guideline3"
+            app:layout_constraintStart_toStartOf="@+id/guideline3"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvVideoCallRate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:alpha="0.8"
+            android:layout_marginBottom="4dp"
+            android:fontFamily="@font/exo_2"
+            android:text="50/min"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/ivVideoCall"
+            app:layout_constraintStart_toStartOf="@+id/ivVideoCall"
+            app:layout_constraintTop_toBottomOf="@+id/ivVideoCall" />
+
+        <TextView
+            android:id="@+id/tvHelp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:fontFamily="@font/exo_2"
+            android:text="Help"
+            android:textColor="@color/white"
+            android:alpha="0.8"
+            android:textSize="@dimen/_10ssp"
+            app:layout_constraintEnd_toEndOf="@+id/ivHelpCall"
+            app:layout_constraintStart_toStartOf="@+id/ivHelpCall"
+            app:layout_constraintTop_toBottomOf="@+id/ivHelpCall" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.5" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.33" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.71" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/swipeRefresh"
+        android:layout_below="@+id/callRateLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.airbnb.epoxy.EpoxyRecyclerView
+            android:id="@+id/rvHosts"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/callRateLayout"
+            android:paddingBottom="@dimen/_32sdp"
+            android:orientation="vertical" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true" />
+
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieAnimationViewEmpty"
+        android:layout_centerInParent="true"
+        android:layout_width="@dimen/_200sdp"
+        android:layout_height="@dimen/_200sdp"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        android:visibility="gone"
+        app:lottie_speed="1"
+        app:lottie_rawRes="@raw/no_host_found" />
+</RelativeLayout>

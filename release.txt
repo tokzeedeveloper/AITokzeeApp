@@ -1,0 +1,10 @@
+1. Remove call ring time from past bookings
+2. Update all host names in Stream
+3. Keep screen on User Home Screen & Call Connecting
+4. Always un-mute when call starts on both sides
+5. Check active status in random before placing call
+6. Possible fix for duplicate call entries in call sheets
+7. Upgraded Stream SDKs to latest to fix the mute/un-mute issue
+8. If call is ended within 10s no credit/debit from user or host
+   - If call has exceeded 10s (configurable) for the user, deduct money based on call type, no money to host yet
+   - If call has exceeded 1m (configurable) host earns money

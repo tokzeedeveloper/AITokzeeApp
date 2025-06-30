@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaults>
+    <entry>
+        <key>packages</key>
+        <value>[{"id":1,"coins":99999,"price":50,"image":1,"saveString":"Save
+            30%","highlightText":"Popular"},{"id":2,"coins":15000,"price":100,"image":1,"saveString":"Save
+            50%","highlightText":""},{"id":3,"coins":300,"price":1150,"image":1,"saveString":"Save
+            70%","highlightText":"Hot"},{"id":4,"coins":400,"price":2100,"image":2,"saveString":"Save
+            90%","highlightText":""},{"id":5,"coins":500,"price":2150,"image":2,"saveString":"Save
+            110%","highlightText":"VIP"},{"id":6,"coins":600,"price":3100,"image":3,"saveString":"Save
+            130%","highlightText":""},{"id":7,"coins":700,"price":3150,"image":3,"saveString":"Save
+            150%","highlightText":""},{"id":8,"coins":10000,"price":4100,"image":4,"saveString":"Save
+            170%","highlightText":"Elite"},{"id":9,"coins":900,"price":4150,"image":4,"saveString":"Save
+            190%","highlightText":""}]
+        </value>
+    </entry>
+    <entry>
+        <key>languages</key>
+        <value>{ "english": 0, "hindi": 0, "telugu": 1, "tamil": 1, "malayalam": 1, "kannada": 1,
+            "bengali": 0, "marathi": 0, "oriya": 0 }
+        </value>
+    </entry>
+    <entry>
+        <key>app_start_config</key>
+        <value>{ "onboarding_type": "video" }</value>
+    </entry>
+    <entry>
+        <key>call_rates</key>
+        <value>{ "audio": 15, "video": 80 }</value>
+    </entry>
+    <entry>
+        <key>welcome_offer</key>
+        <value>{ "type": "video", "header": "50% OFF", "sub_Header": "One time offer, only for new
+            user", "cta_text": "Get Now", "offer_details": { "coins": 100, "initial_price": "₹100",
+            "final_price": "₹70" } }
+        </value>
+    </entry>
+</defaults>

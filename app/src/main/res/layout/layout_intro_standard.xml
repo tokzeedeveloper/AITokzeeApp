@@ -1,0 +1,85 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_80sdp"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:elevation="@dimen/_4sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:fontFamily="@font/exo_2_black"
+        android:text="BuddyCall"
+        android:textColor="@color/accent"
+        android:textSize="@dimen/_20ssp" />
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieAnimationView"
+        android:layout_below="@+id/tvHeader"
+        android:layout_marginTop="@dimen/_50sdp"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_300sdp"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="false"
+        app:lottie_speed="1.5"
+        app:lottie_rawRes="@raw/onboarding" />
+
+    <TextView
+        android:id="@+id/tvTC"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="@dimen/_64sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_64sdp"
+        android:layout_marginBottom="@dimen/_22sdp"
+        android:alpha="0.6"
+        android:background="@null"
+        android:fontFamily="@font/exo_2"
+        android:linksClickable="true"
+        android:text="@string/terms_and_conditions"
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_10ssp" />
+
+    <TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/btnContinue"
+        android:layout_marginStart="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_32sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:layout_marginBottom="@dimen/_18sdp"
+        android:fontFamily="@font/exo_2"
+        android:gravity="center"
+        android:text="@string/login_welcome_text"
+        android:textColor="@color/accent"
+        android:textSize="@dimen/_18ssp" />
+
+    <live.buddy.ButtonLoading
+        android:id="@+id/btnContinue"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_48sdp"
+        android:layout_gravity="center"
+        app:mystyleButton="normal"
+        android:layout_above="@+id/tvTC"
+        android:layout_marginStart="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        app:mycolorBackground="#FFAE5F"
+        app:mytext="Continue"
+        app:myloading="false"
+        app:mytextSize="@dimen/_13sdp"
+        app:myprogressColor="@color/black"
+        app:mytextColor="#000000"
+        app:myprogressType="dots"
+        app:mycornerRadius="@dimen/_32sdp"
+        android:textSize="@dimen/_12ssp" />
+</RelativeLayout>

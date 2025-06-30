@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="accent">#FFAE5F</color>
+    <color name="off_white">#808080</color>
+
+    <color name="common_background">#111111</color>
+    <color name="host_card_background">#1E1E1E</color>
+
+</resources>

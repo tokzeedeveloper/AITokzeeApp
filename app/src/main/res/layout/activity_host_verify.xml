@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HostVerifyActivity">
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieAnimationView"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_500sdp"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/verify_host" />
+
+    <TextView
+        android:id="@+id/offerSubHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/_200sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/exo_2_medium"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:text="Profile under verification, please check after sometime!"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_16ssp" />
+
+
+</RelativeLayout>

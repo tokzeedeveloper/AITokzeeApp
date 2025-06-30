@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/carouselRoot"
+    android:layout_width="@dimen/_64sdp"
+    android:layout_margin="@dimen/_8sdp"
+    android:layout_height="@dimen/_64sdp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/ivHostImage"
+        app:shapeAppearanceOverlay="@style/roundedImageView"
+        app:srcCompat="@drawable/host_avt_1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <ImageView
+        android:id="@+id/ivSelectedHost"
+        android:src="@drawable/round_check_24_accent"
+        android:layout_alignParentBottom="true"
+        android:elevation="4dp"
+        android:visibility="gone"
+        android:layout_centerHorizontal="true"
+        android:layout_width="@dimen/_24sdp"
+        android:layout_height="@dimen/_24sdp"/>
+
+    <View
+        android:id="@+id/gradientOverlay"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_220sdp"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/gradient_overlay" />
+
+</RelativeLayout>

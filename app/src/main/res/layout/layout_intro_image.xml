@@ -1,0 +1,67 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <live.buddy.ScrollingImageView
+        android:id="@+id/ivImage"
+        android:src="@drawable/intro_background"
+        android:scaleType="centerCrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/tvHeader"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/tvHeader"
+        android:background="@drawable/gradient_overlay_inverse" />
+
+    <TextView
+        android:id="@+id/tvTC"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_24sdp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="@dimen/_64sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_64sdp"
+        android:layout_marginBottom="@dimen/_32sdp"
+        android:alpha="0.6"
+        android:background="@null"
+        android:fontFamily="@font/exo_2"
+        android:linksClickable="true"
+        android:text="@string/terms_and_conditions"
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_10ssp" />
+
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_22sdp"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:layout_above="@+id/tvWelcome"
+        android:elevation="@dimen/_4sdp"
+        android:layout_marginEnd="@dimen/_22sdp"
+        android:fontFamily="@font/exo_2_black"
+        android:text="BuddyCall"
+        android:textColor="@color/accent"
+        android:textSize="@dimen/_20ssp" />
+
+    <TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:fontFamily="@font/exo_2"
+        android:gravity="center"
+        android:text="@string/login_welcome_text"
+        android:textColor="@color/accent"
+        android:textSize="@dimen/_14ssp" />
+
+</RelativeLayout>

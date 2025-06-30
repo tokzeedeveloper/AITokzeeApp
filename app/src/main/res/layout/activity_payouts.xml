@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context="live.buddy.PayoutsActivity">
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:visibility="visible"
+        android:indeterminate="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/_minus7sdp"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <ImageView
+        android:id="@+id/ivBack"
+        android:layout_width="@dimen/_20sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:layout_marginStart="@dimen/_28sdp"
+        android:layout_marginTop="@dimen/_20sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/round_arrow_back_ios_new_24" />
+
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_toEndOf="@+id/ivBack"
+        android:fontFamily="@font/exo_2_bold"
+        android:text="Earnings"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_18ssp"
+        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
+        app:layout_constraintStart_toEndOf="@+id/ivBack"
+        app:layout_constraintTop_toTopOf="@+id/ivBack" />
+
+    <RelativeLayout
+        android:id="@+id/payoutsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_170sdp"
+        android:orientation="vertical"
+        android:layout_marginTop="@dimen/_32sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:visibility="visible"
+        android:layout_below="@+id/tvHeader"
+        android:background="@drawable/cards">
+
+        <TextView
+            android:id="@+id/tvTotalAmountEarned"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_28sdp"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginEnd="@dimen/_32sdp"
+            android:fontFamily="@font/exo_2_bold"
+            android:text="\u20B90"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_32ssp" />
+
+        <TextView
+            android:id="@+id/tvSubHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tvTotalAmountEarned"
+            android:layout_marginStart="@dimen/_28sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_32sdp"
+            android:alpha="0.6"
+            android:gravity="center"
+            android:fontFamily="@font/exo_2"
+            android:text="Minimun \u20B910 required to withdraw"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_11ssp" />
+
+        <live.buddy.ButtonLoading
+            android:id="@+id/btnWithdraw"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_gravity="center"
+            app:mystyleButton="normal"
+            android:layout_marginStart="@dimen/_32sdp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_32sdp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="@dimen/_16sdp"
+            app:mycolorBackground="#FFAE5F"
+            app:mytext="Withdraw"
+            app:myloading="false"
+            app:mytextSize="@dimen/_13sdp"
+            app:myprogressColor="@color/black"
+            app:mytextColor="#000000"
+            app:myprogressType="dots"
+            app:mycornerRadius="@dimen/_32sdp"
+            android:textSize="@dimen/_12ssp" />
+    </RelativeLayout>
+
+
+    <TextView
+        android:id="@+id/tvRecentEarnings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_22sdp"
+        android:layout_marginTop="@dimen/_22sdp"
+        android:fontFamily="@font/exo_2_bold"
+        android:layout_below="@+id/payoutsLayout"
+        android:text="Recent Earnings"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_18ssp"
+        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
+        app:layout_constraintStart_toEndOf="@+id/ivBack"
+        app:layout_constraintTop_toTopOf="@+id/ivBack" />
+
+    <com.airbnb.epoxy.EpoxyRecyclerView
+        android:id="@+id/rvEarnings"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/tvRecentEarnings"
+        android:layout_marginTop="@dimen/_16sdp" />
+</RelativeLayout>

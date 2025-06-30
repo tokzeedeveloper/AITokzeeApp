@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/host_card_background"
+    android:layout_height="@dimen/_230sdp">
+
+    <View
+        android:background="@color/accent"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+
+    <ImageView
+        android:src="@drawable/baseline_call_end_24"
+        android:layout_gravity="center"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"/>
+
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/_24ssp"
+        android:fontFamily="@font/exo_2_medium"
+        android:gravity="center"
+        android:text="Are you sure you want to end the call?"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_18ssp" />
+
+    <live.buddy.ButtonLoading
+        android:id="@+id/btnEndCall"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_48sdp"
+        android:layout_gravity="center"
+        app:mystyleButton="normal"
+        android:layout_marginStart="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        app:mycolorBackground="#FFAE5F"
+        app:mytext="End Call"
+        app:myloading="false"
+        app:mytextSize="@dimen/_13sdp"
+        app:myprogressColor="@color/black"
+        app:mytextColor="#000000"
+        app:myprogressType="dots"
+        app:mycornerRadius="@dimen/_32sdp"
+        android:textSize="@dimen/_12ssp" />
+
+</LinearLayout>

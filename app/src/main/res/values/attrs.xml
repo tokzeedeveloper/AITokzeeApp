@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="RecordButton">
+        <attr name="buttonRadius" format="dimension"/>
+        <attr name="progressStroke" format="integer"/>
+        <attr name="buttonGap" format="dimension"/>
+        <attr name="buttonColor" format="color|reference"/>
+        <attr name="progressEmptyColor" format="color|reference"/>
+        <attr name="progressColor" format="color|reference"/>
+        <attr name="recordIcon" format="reference"/>
+        <attr name="maxMilisecond" format="integer"/>
+    </declare-styleable>
+
+    <declare-styleable name="ButtonLoading">
+        <attr name="mytext" format="string"/>
+        <attr name="mytextColor" format="string"/>
+        <attr name="mytextSize" format="dimension"/>
+        <attr name="mystrokeWidth" format="dimension|reference"/>
+        <attr name="myallCaps" format="boolean"/>
+        <attr name="mycornerRadius" format="dimension|reference"/>
+        <attr name="mycolorStroke" format="string|reference"/>
+        <attr name="mycolorBackground" format="string|reference"/>
+        <attr name="mycolorRipple" format="string|reference"/>
+        <attr name="myprogressColorButton" format="string|reference"/>
+        <attr name="myprogressColor" format="color|reference"/>
+
+        <attr name="myprogressType" format="enum">
+            <enum name="circular" value="0"/>
+            <enum name="dots" value="1"/>
+        </attr>
+        <attr name="myloading" format="boolean"/>
+        <attr name="myenabled" format="boolean"/>
+        <attr name="myprogressIndicator" format="reference"/>
+        <attr name="mystyleButton">
+            <enum name="normal" value="0"/>
+            <enum name="outline" value="1"/>
+            <enum name="text" value="2"/>
+        </attr>
+
+    </declare-styleable>
+</resources>

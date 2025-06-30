@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="@dimen/_94sdp"
+    android:layout_height="@dimen/_140sdp"
+    android:layout_margin="@dimen/_4sdp"
+    android:background="@drawable/wallet_shape_root">
+
+    <com.skydoves.androidribbon.ShimmerRibbonView
+        android:id="@+id/ribbon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/_4sdp"
+        android:textColor="@color/black"
+        app:shimmer_base_alpha="1.0"
+        app:shimmer_highlight_alpha="0.5"
+        app:shimmer_highlight_color="@color/black"
+        app:shimmer_ribbon_background_color="@color/accent"
+        app:shimmer_ribbon_padding_bottom="3dp"
+        app:shimmer_ribbon_padding_top="3dp"
+        app:shimmer_ribbon_rotation="-45"
+        app:shimmer_ribbon_text="Super Saver"
+        app:shimmer_ribbon_textColor="@android:color/black"
+        app:shimmer_ribbon_textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/ivCoin"
+        android:layout_width="@dimen/_28sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:contentDescription="Coins"
+        android:src="@drawable/coin_lowest"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvCoinText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ivCoin"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/exo_2_medium"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_22ssp"
+        app:layout_constraintEnd_toEndOf="@+id/ivCoin"
+        app:layout_constraintStart_toStartOf="@+id/ivCoin"
+        app:layout_constraintTop_toBottomOf="@+id/ivCoin"
+        tools:text="5500" />
+
+    <TextView
+        android:id="@+id/tvSaveText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tvCoinText"
+        android:layout_centerHorizontal="true"
+        android:fontFamily="@font/exo_2_medium"
+        android:text="Save 30%"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_11ssp"
+        android:visibility="visible" />
+
+    <RelativeLayout
+        android:id="@+id/constraintLayout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_below="@+id/tvSaveText"
+        android:layout_margin="@dimen/_8sdp"
+        android:background="@drawable/wallet_shape_item">
+
+        <TextView
+            android:id="@+id/tvPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/exo_2"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="$199" />
+    </RelativeLayout>
+</RelativeLayout>

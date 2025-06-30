@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:background="@color/common_background"
+    android:orientation="vertical"
+    android:layout_height="@dimen/_290sdp">
+
+    <View
+        android:background="@color/accent"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"/>
+
+    <TextView
+        android:id="@+id/tvLogin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fontFamily="@font/exo_2_bold"
+        android:text="Withdraw Money"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_18ssp"
+        android:drawablePadding="@dimen/_8sdp"
+        app:drawableStartCompat="@drawable/currency_rupee_24px"
+        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
+        app:layout_constraintStart_toEndOf="@+id/ivBack"
+        app:layout_constraintTop_toTopOf="@+id/ivBack" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/edtAmountLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:hint="Amount"
+        android:textColorHint="@color/white"
+        android:theme="@style/ThemeOverlay.AppTheme.TextInputEditText.Outlined"
+        app:boxCornerRadiusBottomEnd="@dimen/_24sdp"
+        app:boxCornerRadiusBottomStart="@dimen/_24sdp"
+        app:boxCornerRadiusTopEnd="@dimen/_24sdp"
+        app:boxCornerRadiusTopStart="@dimen/_24sdp"
+        app:boxStrokeColor="@color/text_input_layout_stroke_color"
+        app:hintTextColor="@color/white"
+        app:prefixTextAppearance="@style/phoneNumberPrefixTextAppearance"
+        app:prefixTextColor="@color/white">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionDone"
+            android:inputType="phone"
+            android:textAppearance="@style/phoneNumberPrefixTextAppearance"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white"
+            android:textCursorDrawable="@color/white"
+            android:textSize="@dimen/_13ssp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/edtUpiLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:hint="Your UPI ID"
+        android:textColorHint="@color/white"
+        android:theme="@style/ThemeOverlay.AppTheme.TextInputEditText.Outlined"
+        app:boxCornerRadiusBottomEnd="@dimen/_24sdp"
+        app:boxCornerRadiusBottomStart="@dimen/_24sdp"
+        app:boxCornerRadiusTopEnd="@dimen/_24sdp"
+        app:boxCornerRadiusTopStart="@dimen/_24sdp"
+        app:boxStrokeColor="@color/text_input_layout_stroke_color"
+        app:hintTextColor="@color/white"
+        app:prefixTextAppearance="@style/phoneNumberPrefixTextAppearance"
+        app:prefixTextColor="@color/white">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtUpi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionDone"
+            android:textAppearance="@style/phoneNumberPrefixTextAppearance"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white"
+            android:textCursorDrawable="@color/white"
+            android:textSize="@dimen/_13ssp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <live.buddy.ButtonLoading
+        android:id="@+id/btnWithdrawMoney"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_48sdp"
+        android:layout_gravity="center"
+        app:mystyleButton="normal"
+        android:layout_marginStart="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        app:mycolorBackground="#FFAE5F"
+        app:mytext="Withdraw"
+        app:myloading="false"
+        app:mytextSize="@dimen/_13sdp"
+        app:myprogressColor="@color/black"
+        app:mytextColor="#000000"
+        app:myprogressType="dots"
+        app:mycornerRadius="@dimen/_32sdp"
+        android:textSize="@dimen/_12ssp" />
+
+</LinearLayout>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:background="@color/common_background"
+    android:layout_height="@dimen/_400sdp">
+
+    <View
+        android:background="@color/accent"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_300sdp"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/gradient_overlay" />
+
+    <TextView
+        android:id="@+id/offerHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fontFamily="@font/exo_2_bold"
+        android:gravity="center"
+        android:text="Become Super Buddy"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_22ssp" />
+
+    <TextView
+        android:id="@+id/offerSubHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_below="@+id/offerHeader"
+        android:fontFamily="@font/exo_2"
+        android:gravity="center"
+        android:text="Start earning money by becoming a Super Buddy"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_13ssp" />
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieAnimationView"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_150sdp"
+        android:layout_centerInParent="true"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="false"
+        app:lottie_rawRes="@raw/super_buddy_animation" />
+
+    <live.buddy.ButtonLoading
+        android:id="@+id/btnBecomeHost"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_48sdp"
+        android:layout_gravity="center"
+        app:mystyleButton="normal"
+        android:layout_marginStart="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/_16sdp"
+        app:mycolorBackground="#FFAE5F"
+        app:mytext="Become Super Buddy"
+        app:myloading="false"
+        app:mytextSize="@dimen/_13sdp"
+        app:myprogressColor="@color/black"
+        app:mytextColor="#000000"
+        app:myprogressType="dots"
+        app:mycornerRadius="@dimen/_32sdp"
+        android:textSize="@dimen/_12ssp" />
+
+</RelativeLayout>

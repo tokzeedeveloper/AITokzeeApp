@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="preloaded_fonts" translatable="false">
+        <item>@font/exo_2</item>
+        <item>@font/exo_2_black</item>
+        <item>@font/exo_2_bold</item>
+        <item>@font/exo_2_medium</item>
+        <item>@font/exo_2_semibold</item>
+    </array>
+</resources>
