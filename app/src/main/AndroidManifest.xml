@@ -55,10 +55,10 @@
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="test633909079133881" />
+            android:value="752548403787199" />
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
-            android:value="testf38a1adc2136a166cd051b631740ee39" />
+            android:value="828b0ac07ec55f8cc6a9a106918d46e9" />
 
         <activity
             android:name="com.bestiecall.PastBookingsActivity"
@@ -207,9 +207,9 @@
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
-    
-    <!-- Required: set your sentry.io project identifier (DSN) -->
-    <meta-data android:name="io.sentry.dsn" android:value="https://test61e00b0df813e3dc20b810137918322e@o4509185218969600.ingest.us.sentry.io/test4509185219952640" />
+
+        <!-- Required: set your sentry.io project identifier (DSN) -->
+        <meta-data android:name="io.sentry.dsn" android:value="https://4a6d784dab0187e08f762f9611189398@o4509571762225152.ingest.de.sentry.io/4509571764977744" />
 
     <!-- enable automatic breadcrumbs for user interactions (clicks, swipes, scrolls) -->
     <meta-data android:name="io.sentry.traces.user-interaction.enable" android:value="true" />

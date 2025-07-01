@@ -21,7 +21,7 @@ class RetroSheet {
       .addSheet("Call Logs", "CallDate", "RoomID", "CallType", "UserID", "HostID", "Duration", "AudioRate", "VideoRate", "DurationInSec", "Language", "AppVersion")
       .addForm(
         "CallLogs",
-        "https://docs.google.com/forms/d/e/1FAIpQLScOkSGYsNCdgQac2JIgAHEaJVx9EWV0c4b6icZ56R8NQur_sg/viewform", // form link
+        "https://docs.google.com/forms/d/e/1FAIpQLSdp4PL1OxjCcdSMjMWuPFnDps900taSvlkoWBdivzobYBxXLQ/viewform", // form link
       )
       .build()
 
@@ -36,7 +36,7 @@ class RetroSheet {
     Retrofit.Builder()
       // with baseUrl as sheet's public URL
       .baseUrl(
-        "https://docs.google.com/spreadsheets/d/1TtYbBZdAMkxMwyWIoHQiDG39aZjWaiwvXu-w7xlQ6o8/"
+        "https://docs.google.com/spreadsheets/d/1T-GsZHpjAxamj7O7Nwdryi6OKNTKJeRKeh7OIqFZkAA/"
       ) // Sheet's public URL
       // and attach previously created OkHttpClient
       .client(okHttpClient)

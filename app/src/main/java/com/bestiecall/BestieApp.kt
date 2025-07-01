@@ -56,7 +56,7 @@ class BestieApp : Application(), LifecycleObserver {
     var appInBackground: Boolean = false
     var lastVisibleActivityName: String? = null
 
-    const val POSTHOG_API_KEY = "phc_h1GKqyNUUfLrMnL3DrnefMgIhVnLRnuPAMOu59AuqMP"
+    const val POSTHOG_API_KEY = "testphc_h1GKqyNUUfLrMnL3DrnefMgIhVnLRnuPAMOu59AuqMP"
     const val POSTHOG_HOST = "https://us.i.posthog.com"
   }
 

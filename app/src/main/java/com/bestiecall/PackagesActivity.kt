@@ -217,7 +217,7 @@ class PackagesActivity : AppCompatActivity(), CFCheckoutResponseCallback, Paymen
           options.put("amount", amount)
           options.put("currency", "INR")
           //DK : This is app logo
-          options.put("image", "https://res.cloudinary.com/dobwxe8tk/image/upload/v1748567427/testbuddy_az4ftj.webp")
+//          options.put("image", "https://res.cloudinary.com/dobwxe8tk/image/upload/v1748567427/testbuddy_az4ftj.webp")
           options.put("theme.color", "#1E1E1E")
 
           val retryObj = JSONObject()
@@ -227,7 +227,7 @@ class PackagesActivity : AppCompatActivity(), CFCheckoutResponseCallback, Paymen
 
           val prefill = JSONObject()
           prefill.put("contact", Storage.getUserId())
-          prefill.put("email", "dev_" + currentPurchaseItem?.coins + "@gmail.com")
+          prefill.put("email", "bestie_dev_"+ currentPurchaseItem?.coins + "@gmail.com")
 
           options.put("prefill",prefill)
           checkout?.open(this@PackagesActivity, options)
