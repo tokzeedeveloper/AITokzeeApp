@@ -82,6 +82,7 @@ android {
         groups = "bestie-testers"
       }
       isMinifyEnabled = false
+      isDebuggable = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       resValue("string", "app_name", "BestieCall - Debug")
     }
@@ -316,5 +317,13 @@ sentry {
 
     // this will upload your source code to Sentry to show it as part of the stack traces
     // disable if you don't want to expose your sources
-    includeSourceContext.set(true)
+    //includeSourceContext.set(true)
+
+    // TEST disables upload of source context
+    includeSourceContext.set(false)
+
+    // disables uploading proguard mappings, source context, native symbols, etc.
+    autoUploadProguardMapping.set(false)
+    uploadNativeSymbols.set(false)
+    autoUpload.set(false)
 }

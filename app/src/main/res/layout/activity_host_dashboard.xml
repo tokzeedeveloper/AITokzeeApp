@@ -75,7 +75,7 @@
             app:myprogressType="dots"
             app:mystyleButton="normal"
             app:mytext="Enable Permissions"
-            app:mytextColor="#000000"
+            app:mytextColor="#FFFFFF"
             app:mytextSize="@dimen/_13sdp" />
 
         <androidx.constraintlayout.widget.Guideline
@@ -144,7 +144,7 @@
             app:myprogressType="dots"
             app:mystyleButton="normal"
             app:mytext="Enable Notifications"
-            app:mytextColor="#000000"
+            app:mytextColor="#FFFFFF"
             app:mytextSize="@dimen/_13sdp" />
 
 

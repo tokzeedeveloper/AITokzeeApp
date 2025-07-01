@@ -99,7 +99,7 @@
             app:myloading="false"
             app:mytextSize="@dimen/_13sdp"
             app:myprogressColor="@color/black"
-            app:mytextColor="#000000"
+            app:mytextColor="#FFFFFF"
             app:myprogressType="dots"
             app:mycornerRadius="@dimen/_32sdp"
             android:textSize="@dimen/_12ssp" />
