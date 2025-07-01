@@ -14,7 +14,7 @@
         android:layout_marginStart="@dimen/_20sdp"
         android:layout_marginTop="@dimen/_20sdp"
         android:fontFamily="@font/exo_2_black"
-        android:text="BuddyCall"
+        android:text="BestieCall"
         android:textColor="@color/accent"
         android:textSize="@dimen/_16ssp" />
 
@@ -89,7 +89,7 @@
 
         <!-- Initial View -->
         <LinearLayout
-            android:id="@+id/layout_find_buddy"
+            android:id="@+id/layout_find_bestie"
             android:layout_width="@dimen/_130sdp"
             android:layout_height="@dimen/_36sdp"
             android:gravity="center"
@@ -102,10 +102,10 @@
             android:layout_marginEnd="@dimen/_64sdp"
             android:layout_marginBottom="@dimen/_16sdp"
             android:focusable="true"
-            android:background="@drawable/buddy_button_background">
+            android:background="@drawable/bestie_button_background">
 
             <ImageView
-                android:id="@+id/img_find_buddy"
+                android:id="@+id/img_find_bestie"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginEnd="16dp"
@@ -114,12 +114,12 @@
                 android:src="@drawable/groups_24px" />
 
             <TextView
-                android:id="@+id/txt_find_buddy"
+                android:id="@+id/txt_find_bestie"
                 android:layout_width="wrap_content"
                 android:textColor="@color/black"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Find Buddy"
+                android:text="Find Bestie"
                 android:layout_marginEnd="@dimen/_8sdp"
                 android:textSize="@dimen/_12ssp"
                 android:fontFamily="@font/exo_2_bold" />
@@ -138,7 +138,7 @@
             android:layout_marginEnd="@dimen/_64sdp"
             android:layout_marginBottom="@dimen/_16sdp"
             android:focusable="true"
-            android:background="@drawable/buddy_button_background"
+            android:background="@drawable/bestie_button_background"
             android:visibility="gone">
 
             <ImageView

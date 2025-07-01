@@ -41,7 +41,7 @@
             android:layout_toEndOf="@+id/lottieAnimationView"
             android:drawablePadding="@dimen/_8sdp"
             android:fontFamily="@font/exo_2_medium"
-            android:text="Become Super Buddy"
+            android:text="Become Super Bestie"
             android:textColor="@color/white"
             android:textSize="@dimen/_13ssp"
             android:visibility="visible"

@@ -106,7 +106,7 @@
         android:layout_marginBottom="@dimen/_16sdp"
         android:layout_alignParentBottom="true"
         android:linksClickable="true"
-        android:text="For queries or support, please mail contact@buddycall.live"
+        android:text="For queries or support, please mail support@bestiecall.com"
         android:textAlignment="center"
         android:textColor="@color/white"
         android:textSize="@dimen/_10ssp" />

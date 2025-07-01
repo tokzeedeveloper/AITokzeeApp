@@ -56,7 +56,7 @@
             app:layout_constraintTop_toBottomOf="@+id/callIcon" />
 
 
-        <live.buddy.ButtonLoading
+        <com.bestiecall.ButtonLoading
             android:id="@+id/btnEnablePermissions"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
@@ -68,7 +68,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:mycolorBackground="#FFAE5F"
+            app:mycolorBackground="#298DFF"
             app:mycornerRadius="@dimen/_32sdp"
             app:myloading="false"
             app:myprogressColor="@color/black"
@@ -124,7 +124,7 @@
             android:textSize="@dimen/_16ssp" />
 
 
-        <live.buddy.ButtonLoading
+        <com.bestiecall.ButtonLoading
             android:id="@+id/btnEnableNotifications"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
@@ -137,7 +137,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:mycolorBackground="#FFAE5F"
+            app:mycolorBackground="#298DFF"
             app:mycornerRadius="@dimen/_32sdp"
             app:myloading="false"
             app:myprogressColor="@color/black"

@@ -90,7 +90,7 @@
             android:textSize="@dimen/_13ssp" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <live.buddy.ButtonLoading
+    <com.bestiecall.ButtonLoading
         android:id="@+id/btnWithdrawMoney"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_48sdp"
@@ -100,7 +100,7 @@
         android:layout_marginTop="@dimen/_24sdp"
         android:layout_marginEnd="@dimen/_32sdp"
         android:layout_marginBottom="@dimen/_16sdp"
-        app:mycolorBackground="#FFAE5F"
+        app:mycolorBackground="#298DFF"
         app:mytext="Withdraw"
         app:myloading="false"
         app:mytextSize="@dimen/_13sdp"

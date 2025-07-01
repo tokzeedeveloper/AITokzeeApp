@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">BuddyCall</string>
+    <string name="app_name">BestieCall</string>
     <string name="continue_text">Continue</string>
     <string name="terms_and_conditions">By continuing, you agree to our Terms of Service and Privacy Policy.</string>
     <string name="login_welcome_text"><![CDATA[Make new friends on \n Audio & Video calls]]></string>

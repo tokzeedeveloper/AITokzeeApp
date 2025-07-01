@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context="live.buddy.TransactionsActivity">
+    tools:context="com.bestiecall.TransactionsActivity">
 
     <ImageView
         android:id="@+id/ivBack"

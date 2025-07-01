@@ -17,21 +17,21 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
     <application
-        android:name="live.buddy.BuddyApp"
+        android:name="com.bestiecall.BestieApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.BuddyCall"
+        android:theme="@style/Theme.BestieCall"
         tools:replace="android:allowBackup"
         android:usesCleartextTraffic="true"
         android:largeHeap="true"
         tools:targetApi="31">
 
         <receiver
-            android:name="live.buddy.SMSBroadcastReceiver"
+            android:name="com.bestiecall.SMSBroadcastReceiver"
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
@@ -41,42 +41,42 @@
 
         <meta-data
             android:name="com.bugsnag.android.API_KEY"
-            android:value="94dc3e2f10d0928e154e57b934d121c6"/>
+            android:value="test94dc3e2f10d0928e154e57b934d121c6"/>
 
-        <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="gmegpr8tmnc04vi1mn7rrlnuo_kh2vxwglql18adqps"/>
+        <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="testgmegpr8tmnc04vi1mn7rrlnuo_kh2vxwglql18adqps"/>
         <activity
-            android:name="live.buddy.ForceUpgradeActivity"
+            android:name="com.bestiecall.ForceUpgradeActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.PayoutsActivity"
+            android:name="com.bestiecall.PayoutsActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="633909079133881" />
+            android:value="test633909079133881" />
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
-            android:value="f38a1adc2136a166cd051b631740ee39" />
+            android:value="testf38a1adc2136a166cd051b631740ee39" />
 
         <activity
-            android:name="live.buddy.PastBookingsActivity"
+            android:name="com.bestiecall.PastBookingsActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.TransactionsActivity"
+            android:name="com.bestiecall.TransactionsActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
 
         <service
-            android:name="live.buddy.foregroundService.EndlessService"
+            android:name="com.bestiecall.foregroundService.EndlessService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
         <receiver
-            android:name="live.buddy.foregroundService.StartReceiver"
+            android:name="com.bestiecall.foregroundService.StartReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -85,13 +85,13 @@
         </receiver>
 
         <activity
-            android:name="live.buddy.HostVerifyActivity"
+            android:name="com.bestiecall.HostVerifyActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
-            android:value="BuddyChannel" />
+            android:value="BestieChannel" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_stat_ic_launcher_foreground" />
@@ -100,7 +100,7 @@
             android:resource="@color/accent" />
 
         <service
-            android:name="live.buddy.BuddyMessagingService"
+            android:name="com.bestiecall.BestieMessagingService"
             android:exported="false">
             <intent-filter android:priority="1">
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -108,11 +108,11 @@
         </service>
 
         <activity
-            android:name="live.buddy.OutgoingCallActivity"
+            android:name="com.bestiecall.OutgoingCallActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.CallActivity"
+            android:name="com.bestiecall.CallActivity"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
             android:exported="false"
             android:screenOrientation="portrait"
@@ -126,7 +126,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="live.buddy.CallConnectingActivity"
+            android:name="com.bestiecall.CallConnectingActivity"
             android:screenOrientation="portrait"
             android:exported="false">
             <intent-filter android:priority="1">
@@ -134,7 +134,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="live.buddy.IncomingCallActivity"
+            android:name="com.bestiecall.IncomingCallActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:showWhenLocked="true"
@@ -146,31 +146,31 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="live.buddy.HostDashboard"
+            android:name="com.bestiecall.HostDashboard"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.PackagesActivity"
+            android:name="com.bestiecall.PackagesActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.GenderActivity"
+            android:name="com.bestiecall.GenderActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.Dashboard"
+            android:name="com.bestiecall.Dashboard"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.CreateHostActivity"
+            android:name="com.bestiecall.CreateHostActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.LanguageActivity"
+            android:name="com.bestiecall.LanguageActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.LoginActivity"
+            android:name="com.bestiecall.LoginActivity"
             android:screenOrientation="portrait"
             android:exported="true"
             android:launchMode="singleTop">
@@ -182,11 +182,11 @@
 
                 <data
                     android:host="otpless"
-                    android:scheme="otpless.bjrim5e7h4lt211na2ej" />
+                    android:scheme="otpless.testbjrim5e7h4lt211na2ej" />
             </intent-filter>
         </activity>
         <activity
-            android:name="live.buddy.AppLoadingActivity"
+            android:name="com.bestiecall.AppLoadingActivity"
             android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>
@@ -196,11 +196,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="live.buddy.IntroActivity"
+            android:name="com.bestiecall.IntroActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="live.buddy.MainActivity"
+            android:name="com.bestiecall.MainActivity"
             android:screenOrientation="portrait"
             android:exported="true" />
 
@@ -209,7 +209,7 @@
             android:resource="@array/preloaded_fonts" />
     
     <!-- Required: set your sentry.io project identifier (DSN) -->
-    <meta-data android:name="io.sentry.dsn" android:value="https://61e00b0df813e3dc20b810137918322e@o4509185218969600.ingest.us.sentry.io/4509185219952640" />
+    <meta-data android:name="io.sentry.dsn" android:value="https://test61e00b0df813e3dc20b810137918322e@o4509185218969600.ingest.us.sentry.io/test4509185219952640" />
 
     <!-- enable automatic breadcrumbs for user interactions (clicks, swipes, scrolls) -->
     <meta-data android:name="io.sentry.traces.user-interaction.enable" android:value="true" />

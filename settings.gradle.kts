@@ -32,6 +32,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BuddyCall"
+rootProject.name = "BestieCall"
 include(":app")
  

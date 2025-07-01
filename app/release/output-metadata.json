@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "live.buddycall.chat",
+  "applicationId": "com.bestiecall.app",
   "variantName": "release",
   "elements": [
     {

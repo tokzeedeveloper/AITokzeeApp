@@ -1,40 +1,21 @@
 {
   "project_info": {
-    "project_number": "1023627291984",
-    "project_id": "buddycall-a51de",
-    "storage_bucket": "buddycall-a51de.firebasestorage.app"
+    "project_number": "314781134193",
+    "project_id": "bestie-call",
+    "storage_bucket": "bestie-call.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1023627291984:android:330c333a4ffc71ba1b9055",
+        "mobilesdk_app_id": "1:314781134193:android:c5ca8b12e88be21c6b1ad0",
         "android_client_info": {
-          "package_name": "live.buddy"
+          "package_name": "com.bestiecall.app"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBVuLUStyk3MeiSzee7Efzi9CUjlVWWSB4"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:1023627291984:android:144301f2e5e960d21b9055",
-        "android_client_info": {
-          "package_name": "live.buddycall.chat"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBVuLUStyk3MeiSzee7Efzi9CUjlVWWSB4"
+          "current_key": "AIzaSyCxhu03_gMnaBBO1zGY2Jd5E4lrahbZ8RY"
         }
       ],
       "services": {

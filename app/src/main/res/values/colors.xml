@@ -2,10 +2,26 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="accent">#FFAE5F</color>
-    <color name="off_white">#808080</color>
 
+    <color name="gradient_start">#00CFFF</color> <!-- Sky Blue -->
+    <color name="accent">#298DFF</color> <!-- Azure Blue -->
+    <color name="gradient_end">#6C4DFF</color> <!-- Indigo Purple -->
+    <!-- Neutrals -->
+    <color name="off_white">#808080</color>
     <color name="common_background">#111111</color>
     <color name="host_card_background">#1E1E1E</color>
 
+
+    <!-- Brand Colors
+    <color name="accent">#FF8661</color>
+    <color name="accent_dark">#F26C4F</color>
+    <color name="accent">#F1538A</color>
+    <color name="accent_light">#FF7CA8</color>
+    <color name="accent_dark">#DA3C74</color>
+
+      FFAE5F
+    -->
+
+
 </resources>
+

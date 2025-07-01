@@ -24,7 +24,7 @@ bytemaskConfig {
 }
 
 android {
-  namespace = "live.buddycall.chat"
+  namespace = "com.bestiecall.app"
   compileSdk = 35
 
   buildFeatures { buildConfig = true }
@@ -34,7 +34,7 @@ android {
   buildFeatures { compose = true }
 
   defaultConfig {
-    applicationId = "live.buddycall.chat"
+    applicationId = "com.bestiecall.app"
     minSdk = 24
     targetSdk = 35
     versionCode = 55
@@ -78,26 +78,26 @@ android {
       configure<CrashlyticsExtension> { nativeSymbolUploadEnabled = true }
       firebaseAppDistribution {
         artifactType = "APK"
-        releaseNotesFile = "/Users/veeresh/StudioProjects/BuddyCall/release.txt"
-        groups = "buddy-testers"
+        releaseNotesFile = "/Users/punitbhansali/StudioProjects/BestieCall/release.txt"
+        groups = "bestie-testers"
       }
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      resValue("string", "app_name", "BuddyCall - Debug")
+      resValue("string", "app_name", "BestieCall - Debug")
     }
 
     create("preprod") {
       configure<CrashlyticsExtension> { nativeSymbolUploadEnabled = true }
       firebaseAppDistribution {
         artifactType = "APK"
-        releaseNotesFile = "/Users/veeresh/StudioProjects/BuddyCall/release.txt"
-        groups = "buddy-testers"
+        releaseNotesFile = "/Users/punitbhansali/StudioProjects/BestieCall/release.txt"
+        groups = "bestie-testers"
       }
       isDebuggable = false
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      resValue("string", "app_name", "BuddyCall - PreProd")
+      resValue("string", "app_name", "BestieCall - PreProd")
       signingConfig = signingConfigs.getByName("debug")
     }
 
@@ -105,8 +105,8 @@ android {
       configure<CrashlyticsExtension> { nativeSymbolUploadEnabled = true }
       firebaseAppDistribution {
         artifactType = "APK"
-        releaseNotesFile = "/Users/veeresh/StudioProjects/BuddyCall/release.txt"
-        groups = "buddy-testers"
+        releaseNotesFile = "/Users/punitbhansali/StudioProjects/BestieCall/release.txt"
+        groups = "bestie-testers"
       }
       isMinifyEnabled = true
       isShrinkResources = true
@@ -311,7 +311,7 @@ tasks.register("printReleaseSHA") {
 
 
 sentry {
-    org.set("nexconnect")
+    org.set("bestiecall")
     projectName.set("android")
 
     // this will upload your source code to Sentry to show it as part of the stack traces

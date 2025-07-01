@@ -44,7 +44,7 @@
         android:layout_marginEnd="@dimen/_32sdp"
         android:alpha="0.6"
         android:fontFamily="@font/exo_2"
-        android:text="We'll match you with a Buddy based on the language you speak."
+        android:text="We'll match you with a Bestie based on the language you speak."
         android:textColor="@color/white"
         android:textSize="@dimen/_11ssp" />
 
@@ -70,7 +70,7 @@
         android:layout_alignParentBottom="true"
         android:orientation="vertical">
 
-        <live.buddy.ButtonLoading
+        <com.bestiecall.ButtonLoading
             android:id="@+id/btnContinue"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
@@ -80,7 +80,7 @@
             android:layout_marginTop="@dimen/_24sdp"
             android:layout_marginEnd="@dimen/_32sdp"
             android:layout_marginBottom="@dimen/_16sdp"
-            app:mycolorBackground="#FFAE5F"
+            app:mycolorBackground="#298DFF"
             app:mytext="Continue"
             app:myloading="false"
             app:mytextSize="@dimen/_13sdp"

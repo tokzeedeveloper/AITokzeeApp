@@ -42,7 +42,7 @@
                     android:layout_marginTop="@dimen/_16sdp"
                     android:layout_toEndOf="@+id/ivBack"
                     android:fontFamily="@font/exo_2_bold"
-                    android:text="Super Buddy Profile"
+                    android:text="Super Bestie Profile"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_18ssp"
                     app:layout_constraintBottom_toBottomOf="@+id/ivBack"
@@ -334,7 +334,7 @@
         android:layout_alignParentBottom="true"
         android:orientation="vertical">
 
-        <live.buddy.ButtonLoading
+        <com.bestiecall.ButtonLoading
             android:id="@+id/btnSubmit"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
@@ -344,7 +344,7 @@
             android:layout_marginTop="@dimen/_24sdp"
             android:layout_marginEnd="@dimen/_32sdp"
             android:layout_marginBottom="@dimen/_16sdp"
-            app:mycolorBackground="#FFAE5F"
+            app:mycolorBackground="#298DFF"
             app:mytext="Submit"
             app:myloading="false"
             app:mytextSize="@dimen/_13sdp"
