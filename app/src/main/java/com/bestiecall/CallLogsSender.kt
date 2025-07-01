@@ -44,7 +44,7 @@ object CallLogsSender {
           functions.createExecution(
             functionId = "6828cd07002f3bbb8bac",
             headers =
-              mapOf("message" to "$header %0A%0A$subHeader%0AEnv: $env", "chat-id" to "-4658587396"),
+              mapOf("message" to "$header %0A%0A$subHeader%0AEnv: $env", "chat-id" to "-test4658587396"),
           )
         if (response.status == "failed" || response.responseStatusCode == 500L) {
           Timber.e("Could not send failure message to server")
@@ -65,7 +65,7 @@ object CallLogsSender {
           functions.createExecution(
             functionId = "6828cd07002f3bbb8bac",
             headers =
-              mapOf("message" to "$header %0A%0A$subHeader%0AEnv: $env", "chat-id" to "-4809566597"),
+              mapOf("message" to "$header %0A%0A$subHeader%0AEnv: $env", "chat-id" to "-4910439540"),
           )
         if (response.status == "failed" || response.responseStatusCode == 500L) {
           Timber.e("Could not send failure message to server")
@@ -86,7 +86,7 @@ object CallLogsSender {
           functions.createExecution(
             functionId = "6828cd07002f3bbb8bac",
             headers =
-              mapOf("message" to "$header %0A%0A$subHeader%0AEnv: $env", "chat-id" to "-4643575619"),
+              mapOf("message" to "$header %0A%0A$subHeader%0AEnv: $env", "chat-id" to "-4849428744"),
           )
         if (response.status == "failed" || response.responseStatusCode == 500L) {
           Timber.e("Could not send failure message to server")

@@ -10,7 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import com.bestiecall.BestieApp.Companion.BestieDatabase
+import com.bestiecall.BestieApp.Companion.bestieDatabase
 import timber.log.Timber
 
 object RecentCallsManager {
@@ -51,7 +51,7 @@ object RecentCallsManager {
   fun addToRecentCalls(recentCall: RecentCall) {
     scope.launch {
       try {
-        BestieDatabase.recentCallDao().insertRecentCall(recentCall)
+        bestieDatabase.recentCallDao().insertRecentCall(recentCall)
         Timber.i("Inserted recent call: $recentCall")
       } catch (e: Exception) {
         Timber.e(e)
