@@ -231,7 +231,7 @@ class EndlessService : Service() {
         "Audio - ₹${HostDashboard.audioPrice}/min & Video - ₹${HostDashboard.videoPrice}/min"
       )
       .setContentIntent(pendingIntent)
-      .setSmallIcon(R.drawable.ic_stat_app_logo)
+      .setSmallIcon(R.mipmap.ic_launcher_foreground)
       .build()
   }
 }

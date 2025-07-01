@@ -70,7 +70,7 @@ class NotificationPullWorker(val context: Context, params: WorkerParameters) :
 
     val notification =
       NotificationCompat.Builder(context, channelId)
-        .setSmallIcon(R.drawable.ic_stat_ic_launcher_foreground)
+        .setSmallIcon(R.mipmap.ic_launcher_foreground)
         .setContentTitle(title)
         .setContentText(subTitle)
         .setAutoCancel(true)
