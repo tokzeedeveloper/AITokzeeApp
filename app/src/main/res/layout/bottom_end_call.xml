@@ -43,7 +43,7 @@
         app:mytext="End Call"
         app:myloading="false"
         app:mytextSize="@dimen/_13sdp"
-        app:myprogressColor="@color/black"
+        app:myprogressColor="@color/white"
         app:mytextColor="#FFFFFF"
         app:myprogressType="dots"
         app:mycornerRadius="@dimen/_32sdp"

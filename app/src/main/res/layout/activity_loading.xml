@@ -12,9 +12,8 @@
         android:layout_width="300dp"
         android:visibility="visible"
         android:layout_height="300dp"
-        android:scaleType="centerCrop"
         android:layout_centerInParent="true"
-        android:src="@drawable/splash_logo" />
+        android:src="@mipmap/ic_launcher_foreground" />
 
     <ProgressBar
         android:layout_width="match_parent"

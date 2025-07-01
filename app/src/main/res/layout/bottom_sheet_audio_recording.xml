@@ -78,7 +78,7 @@
             android:layout_marginBottom="@dimen/_32sdp"
             android:textAllCaps="true"
             android:backgroundTint="@color/accent"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             android:fontFamily="@font/exo_2_medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>

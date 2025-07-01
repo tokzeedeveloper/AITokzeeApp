@@ -110,13 +110,13 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="16dp"
                 android:layout_marginStart="@dimen/_8sdp"
-                android:tint="@color/black"
+                android:tint="@color/white"
                 android:src="@drawable/groups_24px" />
 
             <TextView
                 android:id="@+id/txt_find_bestie"
                 android:layout_width="wrap_content"
-                android:textColor="@color/black"
+                android:textColor="@color/white"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="Find Bestie"
