@@ -82,7 +82,7 @@ class ProfileFragment : Fragment() {
     if (Storage.isFemaleUser()) {
       ivImage.setImageResource(R.drawable.host_avt_1)
     } else {
-      ivImage.setImageResource(R.drawable.host_avt_4)
+      ivImage.setImageResource(R.drawable.ic_male_profile)
     }
 
     val appVersion = getAppVersion(requireContext())
