@@ -21,7 +21,7 @@ class RetroSheet {
       .addSheet("Call Logs", "CallDate", "RoomID", "CallType", "UserID", "HostID", "Duration", "AudioRate", "VideoRate", "DurationInSec", "Language", "AppVersion")
       .addForm(
         "CallLogs",
-        "https://docs.google.com/forms/d/e/1FAIpQLSdp4PL1OxjCcdSMjMWuPFnDps900taSvlkoWBdivzobYBxXLQ/viewform", // form link
+        "https://docs.google.com/forms/d/e/1FAIpQLSdouQkmL4Z9zaUzodIPrDwQvTw3oA9XkQYN6g0nXwCAZKoK4w/viewform", // form link
       )
       .build()
 
