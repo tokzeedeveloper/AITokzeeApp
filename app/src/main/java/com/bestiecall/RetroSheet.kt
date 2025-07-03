@@ -18,7 +18,8 @@ class RetroSheet {
   private val retrosheetInterceptor =
     RetrosheetInterceptor.Builder()
       .setLogging(false)
-      .addSheet("Call Logs", "CallDate", "RoomID", "CallType", "UserID", "HostID", "Duration", "AudioRate", "VideoRate", "DurationInSec", "Language", "AppVersion")
+      .addSheet("Call Logs", "CallDate", "RoomID", "CallType","HostName", "Duration", "AudioRate", "VideoRate", "DurationInSec", "Language", "AppVersion",
+        "CallStartTime","CallEndTime","IsFromRandom","UserName","UserID", "UserCoinsSpent","HostAmountEarned")
       .addForm(
         "CallLogs",
         "https://docs.google.com/forms/d/e/1FAIpQLSdouQkmL4Z9zaUzodIPrDwQvTw3oA9XkQYN6g0nXwCAZKoK4w/viewform", // form link
@@ -59,7 +60,7 @@ class RetroSheet {
 }
 
 interface ApiInterface {
-  @Write @POST("CallLogs") suspend fun addCallLog(@Body callRecord: CallLogs): CallLogs
+  @Write @POST("https://docs.google.com/spreadsheets/d/1T-GsZHpjAxamj7O7Nwdryi6OKNTKJeRKeh7OIqFZkAA/CallLogs") suspend fun addCallLog(@Body callRecord: CallLogs): CallLogs
 }
 
 @JsonClass(generateAdapter = true)
