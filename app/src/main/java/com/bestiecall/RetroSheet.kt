@@ -22,7 +22,7 @@ class RetroSheet {
         "CallStartTime","CallEndTime","IsFromRandom","UserName","UserID", "UserCoinsSpent","HostAmountEarned")
       .addForm(
         "CallLogs",
-        "https://docs.google.com/forms/d/e/1FAIpQLSdouQkmL4Z9zaUzodIPrDwQvTw3oA9XkQYN6g0nXwCAZKoK4w/viewform", // form link
+        "https://docs.google.com/forms/d/e/1FAIpQLSfW8rbcL8p0UMr_E9ZueaCletA8M9r2lgA3WeivBhYLMGqSGA/viewform", // form link
       )
       .build()
 
