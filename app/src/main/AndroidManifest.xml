@@ -43,7 +43,7 @@
             android:name="com.bugsnag.android.API_KEY"
             android:value="test94dc3e2f10d0928e154e57b934d121c6"/>
 
-        <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="testgmegpr8tmnc04vi1mn7rrlnuo_kh2vxwglql18adqps"/>
+        <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="x319k8lyitqbooyg5hfo7a1ssou1dgssjvcqoivwc3e"/>
         <activity
             android:name="com.bestiecall.ForceUpgradeActivity"
             android:screenOrientation="portrait"
