@@ -446,7 +446,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
     val formBody =
         FormBody.Builder()
             .add("grant_type", "authorization_code")
-            .add("client_id", "testgmegpr8tmnc04vi1mn7rrlnuo_kh2vxwglql18adqps")
+            .add("client_id", "x319k8lyitqbooyg5hfo7a1ssou1dgssjvcqoivwc3e")
             .add("code", authorizationCode)
             .add("code_verifier", codeVerifier)
             .build()
