@@ -27,41 +27,41 @@
             <LinearLayout
                 android:id="@+id/carouselRoot"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@color/host_card_background">
+                android:layout_height="496dp"
+                android:background="@color/host_card_background"
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:orientation="horizontal"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_16sdp"
-                    android:layout_height="wrap_content">
+                    android:orientation="horizontal">
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/ivImage"
                         android:layout_width="@dimen/_48sdp"
                         android:layout_height="@dimen/_48sdp"
-                        android:scaleType="centerCrop"
                         android:layout_marginStart="@dimen/_20sdp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/host_avt_1"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        android:src="@drawable/host_avt_1"
-                        app:shapeAppearanceOverlay="@style/roundedImageView"/>
+                        app:shapeAppearanceOverlay="@style/roundedImageView" />
 
                     <TextView
                         android:id="@+id/tvName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_gravity="center"
                         android:layout_marginStart="@dimen/_16sdp"
                         android:fontFamily="@font/exo_2_bold"
-                        tools:text="Roby-Scallop-85"
-                        android:layout_gravity="center"
                         android:textColor="@color/white"
                         android:textSize="@dimen/_13ssp"
                         android:visibility="visible"
                         app:layout_constraintStart_toEndOf="@+id/lottieAnimationView"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="Roby-Scallop-85" />
                 </LinearLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -69,10 +69,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginEnd="@dimen/_16sdp"
                     android:layout_marginTop="@dimen/_16sdp"
-                    android:padding="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
                     android:orientation="horizontal"
+                    android:padding="@dimen/_4sdp"
                     android:weightSum="1">
 
                     <ImageView
@@ -109,10 +109,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginEnd="@dimen/_16sdp"
                     android:layout_marginTop="@dimen/_8sdp"
-                    android:padding="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
                     android:orientation="horizontal"
+                    android:padding="@dimen/_4sdp"
                     android:weightSum="1">
 
                     <ImageView
@@ -149,10 +149,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginEnd="@dimen/_16sdp"
                     android:layout_marginTop="@dimen/_8sdp"
-                    android:padding="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
                     android:orientation="horizontal"
+                    android:padding="@dimen/_4sdp"
                     android:weightSum="1">
 
                     <ImageView
@@ -189,10 +189,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginEnd="@dimen/_16sdp"
                     android:layout_marginTop="@dimen/_8sdp"
-                    android:padding="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
                     android:orientation="horizontal"
+                    android:padding="@dimen/_4sdp"
                     android:weightSum="1">
 
                     <ImageView
@@ -225,15 +225,56 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/termsLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/_4sdp"
+                    android:weightSum="1">
+
+                    <ImageView
+                        android:id="@+id/ivTerms"
+                        android:layout_width="@dimen/_32sdp"
+                        android:layout_height="@dimen/_32sdp"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="8dp"
+                        android:padding="@dimen/_4sdp"
+                        android:src="@drawable/baseline_privacy_tip_24"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvTerms"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight=".8"
+                        android:fontFamily="@font/exo_2_medium"
+                        android:text="Terms and Conditions"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/ivTerms"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/deleteLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginEnd="@dimen/_16sdp"
                     android:layout_marginTop="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
                     android:layout_marginBottom="@dimen/_16sdp"
-                    android:padding="@dimen/_4sdp"
                     android:orientation="horizontal"
+                    android:padding="@dimen/_4sdp"
                     android:weightSum="1">
 
                     <ImageView

@@ -25,6 +25,7 @@ class ProfileFragment : Fragment() {
   private lateinit var languageLayout: ConstraintLayout
   private lateinit var helpLayout: ConstraintLayout
   private lateinit var policyLayout: ConstraintLayout
+  private lateinit var termsLayout: ConstraintLayout
   private lateinit var deleteLayout: ConstraintLayout
 
   companion object {
@@ -44,6 +45,7 @@ class ProfileFragment : Fragment() {
     languageLayout = view.findViewById(R.id.languageLayout)
     helpLayout = view.findViewById(R.id.helpLayout)
     policyLayout = view.findViewById(R.id.policyLayout)
+    termsLayout = view.findViewById(R.id.termsLayout)
     deleteLayout = view.findViewById(R.id.deleteLayout)
 
     deleteLayout.setOnClickListener {
@@ -56,6 +58,10 @@ class ProfileFragment : Fragment() {
 
     policyLayout.setOnClickListener {
       IntroUtil.openUrlInBrowser(requireContext(), "https://www.bestiecall.com/privacypolicy")
+    }
+
+    termsLayout.setOnClickListener {
+      IntroUtil.openUrlInBrowser(requireContext(), "https://www.bestiecall.com/tnc")
     }
 
     helpLayout.setOnClickListener {
