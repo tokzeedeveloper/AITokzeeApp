@@ -6,165 +6,95 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:animateLayoutChanges="true"
-    android:fitsSystemWindows="true"
-    tools:context=".GenderActivity">
+    android:background="@color/color_surface"
+    android:fitsSystemWindows="true">
 
     <ImageView
         android:id="@+id/ivBack"
-        android:layout_width="@dimen/_20sdp"
-        android:layout_height="@dimen/_20sdp"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="@dimen/_20sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/round_arrow_back_ios_new_24" />
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:src="@drawable/ic_back"
+        tools:ignore="ContentDescription" />
 
     <TextView
         android:id="@+id/tvHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_toEndOf="@+id/ivBack"
-        android:fontFamily="@font/exo_2_bold"
-        android:text="Select Your Gender"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/_80sdp"
+        android:fontFamily="@font/euclid_circular_a_bold"
+        android:text="What’s Your Gender?"
         android:textColor="@color/white"
         android:textSize="@dimen/_18ssp"
-        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-        app:layout_constraintStart_toEndOf="@+id/ivBack"
-        app:layout_constraintTop_toTopOf="@+id/ivBack" />
-
+        tools:ignore="HardcodedText" />
 
     <TextView
         android:id="@+id/tvSubHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/tvHeader"
-        android:layout_marginStart="@dimen/_28sdp"
-        android:layout_marginTop="@dimen/_36sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        android:alpha="0.6"
-        android:fontFamily="@font/exo_2"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_11ssp" />
+        android:layout_marginHorizontal="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/euclid_circular_a_regular"
+        android:gravity="center"
+        android:text="Tell us about your gender"
+        android:textColor="@color/color_gray_light"
+        android:textSize="@dimen/_11ssp"
+        tools:ignore="HardcodedText" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/maleRoot"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/tvSubHeader"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginTop="@dimen/_12sdp"
-        android:layout_marginEnd="@dimen/_24sdp"
-        android:background="@drawable/language_border"
-        android:orientation="horizontal"
-        android:weightSum="1">
-
-        <ImageView
-            android:id="@+id/ivCheckMale"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginStart="@dimen/_18sdp"
-            android:src="@drawable/round_check_circle_24"
-            android:visibility="visible"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/tvMale"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginStart="@dimen/_18sdp"
-            android:layout_weight=".8"
-            android:fontFamily="@font/exo_2_medium"
-            android:text="Male"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_14ssp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/ivMale"
-            app:layout_constraintStart_toEndOf="@+id/ivCheckMale"
-            app:layout_constraintTop_toTopOf="parent" />
+        android:layout_marginTop="@dimen/_40sdp"
+        android:orientation="vertical">
 
         <ImageView
             android:id="@+id/ivMale"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_48sdp"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="@dimen/_100sdp"
             android:layout_gravity="center"
-            android:padding="@dimen/_6sdp"
-            android:src="@drawable/male"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/guidelineMale" />
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guidelineMale"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.75" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/femaleRoot"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/maleRoot"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginTop="@dimen/_12sdp"
-        android:layout_marginEnd="@dimen/_24sdp"
-        android:background="@drawable/language_border_disabled"
-        android:orientation="horizontal"
-        android:weightSum="1">
-
-        <ImageView
-            android:id="@+id/ivCheckFemale"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginStart="24dp"
-            android:src="@drawable/round_check_circle_24"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:background="@drawable/edt_bg_default"
+            android:padding="1dp"
+            android:src="@drawable/ic_male"
+            tools:ignore="ContentDescription" />
 
         <TextView
-            android:id="@+id/tvFemale"
-            android:layout_width="0dp"
+            android:id="@+id/tvMale"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginStart="24dp"
-            android:layout_weight=".8"
-            android:fontFamily="@font/exo_2_medium"
-            android:text="Female"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:text="Male"
             android:textColor="@color/white"
-            android:textSize="16sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/ivFemale"
-            app:layout_constraintStart_toEndOf="@+id/ivCheckFemale"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:textSize="@dimen/_14ssp"
+            tools:ignore="HardcodedText" />
 
         <ImageView
             android:id="@+id/ivFemale"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_48sdp"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="@dimen/_100sdp"
             android:layout_gravity="center"
-            android:padding="@dimen/_6sdp"
-            android:src="@drawable/female"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/guidelineFemale" />
+            android:layout_marginTop="@dimen/_16sdp"
+            android:background="@drawable/edt_bg_default"
+            android:padding="1dp"
+            android:src="@drawable/ic_female"
+            tools:ignore="ContentDescription" />
 
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guidelineFemale"
+        <TextView
+            android:id="@+id/tvFemale"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.75" />
+            android:layout_gravity="center"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:text="Female"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14ssp"
+            tools:ignore="HardcodedText" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -177,20 +107,17 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
             android:layout_gravity="center"
-            app:mystyleButton="normal"
-            android:layout_marginStart="@dimen/_32sdp"
-            android:layout_marginTop="@dimen/_24sdp"
-            android:layout_marginEnd="@dimen/_32sdp"
-            android:layout_marginBottom="@dimen/_16sdp"
-            app:mycolorBackground="#298DFF"
-            app:mytext="Continue"
-            app:myloading="false"
-            app:mytextSize="@dimen/_13sdp"
-            app:myprogressColor="@color/white"
-            app:mytextColor="#FFFFFF"
-            app:myprogressType="dots"
+            android:layout_margin="@dimen/_16sdp"
+            android:textSize="@dimen/_12ssp"
+            app:mycolorBackground="#7F39FB"
+            app:mycolorStroke="#7F39FB"
             app:mycornerRadius="@dimen/_32sdp"
-            android:textSize="@dimen/_12ssp" />
-
+            app:myloading="false"
+            app:myprogressColor="@color/white"
+            app:myprogressType="dots"
+            app:mystyleButton="normal"
+            app:mytext="Continue"
+            app:mytextColor="#FFFFFF"
+            app:mytextSize="@dimen/_13sdp" />
     </LinearLayout>
 </RelativeLayout>

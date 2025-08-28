@@ -5,208 +5,133 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:context=".LoginActivity">
-
-    <ImageView
-        android:id="@+id/ivBack"
-        android:layout_width="@dimen/_20sdp"
-        android:layout_height="@dimen/_20sdp"
-        android:layout_marginStart="@dimen/_28sdp"
-        android:layout_marginTop="@dimen/_20sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/round_arrow_back_ios_new_24" />
+    android:background="@color/color_surface"
+    android:fitsSystemWindows="true">
 
     <TextView
         android:id="@+id/tvLogin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_toEndOf="@+id/ivBack"
-        android:fontFamily="@font/exo_2_bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/_100sdp"
+        android:fontFamily="@font/euclid_circular_a_bold"
         android:text="Login"
         android:textColor="@color/white"
         android:textSize="@dimen/_18ssp"
-        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-        app:layout_constraintStart_toEndOf="@+id/ivBack"
-        app:layout_constraintTop_toTopOf="@+id/ivBack" />
+        tools:ignore="HardcodedText" />
 
     <TextView
         android:id="@+id/tvLoginHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/tvLogin"
-        android:layout_marginStart="@dimen/_28sdp"
-        android:layout_marginTop="@dimen/_36sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        android:alpha="0.6"
-        android:fontFamily="@font/exo_2"
+        android:layout_marginHorizontal="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/euclid_circular_a_regular"
+        android:gravity="center"
         android:text="We only use your phone number to make sure everyone on BestieCall is real."
-        android:textColor="@color/white"
-        android:textSize="@dimen/_11ssp" />
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/edtPhoneNumberLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/tvLoginHeader"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        android:hint="Enter Phone Number"
-        android:textColorHint="@color/white"
-        android:theme="@style/ThemeOverlay.AppTheme.TextInputEditText.Outlined"
-        app:boxCornerRadiusBottomEnd="@dimen/_24sdp"
-        app:boxCornerRadiusBottomStart="@dimen/_24sdp"
-        app:boxCornerRadiusTopEnd="@dimen/_24sdp"
-        app:boxCornerRadiusTopStart="@dimen/_24sdp"
-        app:boxStrokeColor="@color/text_input_layout_stroke_color"
-        app:hintTextColor="@color/white"
-        app:prefixText="+91  "
-        app:prefixTextAppearance="@style/phoneNumberPrefixTextAppearance"
-        app:prefixTextColor="@color/white">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/edtPhoneNumber"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:imeOptions="actionDone"
-            android:inputType="phone"
-            android:maxLength="10"
-            android:textAppearance="@style/phoneNumberPrefixTextAppearance"
-            android:textColor="@color/white"
-            android:textColorHint="@color/white"
-            android:textCursorDrawable="@color/white"
-            android:textSize="@dimen/_13ssp" />
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/edtPhoneOTPLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/edtPhoneNumberLayout"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        android:hint="6 Digit OTP"
-        android:textColorHint="@color/white"
-        android:theme="@style/ThemeOverlay.AppTheme.TextInputEditText.Outlined"
-        app:boxCornerRadiusBottomEnd="@dimen/_24sdp"
-        app:boxCornerRadiusBottomStart="@dimen/_24sdp"
-        app:boxCornerRadiusTopEnd="@dimen/_24sdp"
-        app:boxCornerRadiusTopStart="@dimen/_24sdp"
-        app:boxStrokeColor="@color/text_input_layout_stroke_color"
-        app:hintTextColor="@color/white"
-        app:prefixTextAppearance="@style/phoneNumberPrefixTextAppearance"
-        app:prefixTextColor="@color/white">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/edtOTP"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="6"
-            android:imeOptions="actionDone"
-            android:inputType="phone"
-            android:maxLength="6"
-            android:textAppearance="@style/phoneNumberPrefixTextAppearance"
-            android:textColor="@color/white"
-            android:textColorHint="@color/white"
-            android:textSize="@dimen/_13ssp"
-            android:visibility="gone" />
-    </com.google.android.material.textfield.TextInputLayout>
+        android:textColor="@color/color_gray_light"
+        android:textSize="@dimen/_11ssp"
+        tools:ignore="HardcodedText" />
 
     <LinearLayout
-        android:id="@+id/bottomLayout"
+        android:id="@+id/llPhoneNumber"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:orientation="vertical">
+        android:layout_height="@dimen/_46sdp"
+        android:layout_below="@id/tvLoginHeader"
+        android:layout_marginHorizontal="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_40sdp"
+        android:background="@drawable/edt_bg_default"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/flag_icon"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:src="@drawable/flag_india"
+            tools:ignore="ContentDescription" />
 
         <TextView
-            android:id="@+id/tvLockHint"
-            android:layout_width="match_parent"
+            android:id="@+id/country_code"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_36sdp"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:layout_marginEnd="@dimen/_36sdp"
-            android:layout_marginBottom="@dimen/_12sdp"
-            android:alpha="0.6"
-            android:drawablePadding="@dimen/_8sdp"
-            android:fontFamily="@font/exo_2"
-            android:text="We never share this with anyone and it won't be on your profile."
+            android:layout_marginStart="@dimen/_4sdp"
+            android:fontFamily="@font/inter_regular"
+            android:text="+91"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/_14ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/flag_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="HardcodedText" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="@dimen/_6sdp"
+            android:layout_marginVertical="@dimen/_12sdp"
+            android:alpha=".8"
+            android:background="@color/white" />
+
+        <EditText
+            android:id="@+id/edtPhoneNumber"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginVertical="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/_25sdp"
+            android:background="@color/color_gray_dark"
+            android:fontFamily="@font/inter_regular"
+            android:gravity="center_vertical"
+            android:hint="Enter phone number"
+            android:inputType="number"
+            android:maxLength="10"
             android:textColor="@color/white"
-            android:textSize="@dimen/_10ssp"
-            app:drawableStartCompat="@drawable/round_lock_24" />
+            android:textColorHint="@color/off_white"
+            android:textCursorDrawable="@drawable/edt_cursor"
+            android:textSize="@dimen/_14ssp"
+            tools:ignore="Autofill,HardcodedText,TextFields" />
+
     </LinearLayout>
 
-
-    <RelativeLayout
-        android:id="@+id/onOTPLayout"
+    <CheckBox
+        android:id="@+id/cbLockHint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/edtPhoneOTPLayout"
-        android:visibility="invisible">
-
-        <TextView
-            android:id="@+id/tvAutoReadOTP"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_28sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:alpha="0.6"
-            android:textSize="@dimen/_11ssp"
-            android:fontFamily="@font/exo_2"
-            android:text="Auto fetching OTP"
-            android:textColor="@color/white" />
-
-        <ProgressBar
-            android:id="@+id/otpProgressBar"
-            style="@android:style/Widget.DeviceDefault.ProgressBar.Small"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/edtPhoneOTPLayout"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:layout_toEndOf="@+id/tvAutoReadOTP"
-            android:indeterminateTint="@color/accent" tools:ignore="NotSibling"/>
-
-        <TextView
-            android:id="@+id/btnResendOTP"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:layout_marginEnd="@dimen/_30sdp"
-            android:alpha="0.6"
-            android:textSize="@dimen/_11ssp"
-            android:enabled="false"
-            android:fontFamily="@font/exo_2"
-            android:text="Resend in 20s"
-            android:textColor="@color/white" />
-
-    </RelativeLayout>
-
+        android:layout_above="@id/btnRequestOTP"
+        android:layout_marginHorizontal="@dimen/_16sdp"
+        android:drawablePadding="@dimen/_8sdp"
+        android:drawableTint="@color/color_theme"
+        android:fontFamily="@font/euclid_circular_a_regular"
+        android:text="By continuing, you agree to our Terms of Service and Privacy Policy."
+        android:textColor="@color/color_gray_light"
+        android:textSize="@dimen/_10ssp"
+        tools:ignore="HardcodedText" />
 
     <com.bestiecall.ButtonLoading
-        android:id="@+id/btnContinue"
+        android:id="@+id/btnRequestOTP"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_48sdp"
+        android:layout_alignParentBottom="true"
         android:layout_gravity="center"
-        android:layout_above="@+id/bottomLayout"
-        app:mystyleButton="normal"
-        android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        app:mycolorBackground="#298DFF"
-        app:mytext="Request OTP"
-        app:myloading="false"
-        app:mytextSize="@dimen/_13sdp"
-        app:myprogressColor="@color/white"
-        app:mytextColor="#FFFFFF"
-        app:myprogressType="dots"
+        android:layout_marginHorizontal="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        android:textSize="@dimen/_12ssp"
+        app:mycolorBackground="#7F39FB"
+        app:mycolorStroke="#7F39FB"
         app:mycornerRadius="@dimen/_32sdp"
-        android:textSize="@dimen/_12ssp" />
+        app:myloading="false"
+        app:myprogressColor="@color/white"
+        app:myprogressType="dots"
+        app:mystyleButton="normal"
+        app:mytext="Request OTP"
+        app:mytextColor="#FFFFFF"
+        app:mytextSize="@dimen/_13sdp" />
+
+    <include
+        android:id="@+id/onOTPLayout"
+        layout="@layout/layout_otp"
+        android:visibility="gone" />
+
 </RelativeLayout>

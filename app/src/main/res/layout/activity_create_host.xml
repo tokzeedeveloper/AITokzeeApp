@@ -103,7 +103,7 @@
                 android:layout_marginEnd="@dimen/_32sdp"
                 android:alpha="0.8"
                 android:background="@null"
-                android:drawableStart="@drawable/round_call_24"
+                android:drawableStart="@drawable/ic_call"
                 android:drawablePadding="@dimen/_8sdp"
                 android:fontFamily="@font/exo_2"
                 android:maxLength="10"

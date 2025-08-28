@@ -83,7 +83,7 @@
             android:layout_marginTop="@dimen/_26sdp"
             android:layout_marginEnd="@dimen/_24sdp"
             android:layout_centerVertical="true"
-            android:src="@drawable/round_call_24"
+            android:src="@drawable/ic_call"
             android:layout_width="@dimen/_18sdp"
             android:layout_height="@dimen/_18sdp"/>
 
@@ -93,9 +93,10 @@
             android:layout_centerInParent="true"
             android:layout_marginEnd="@dimen/_16sdp"
             android:layout_marginTop="@dimen/_16sdp"
-            android:src="@drawable/round_videocam_24"
+            android:src="@drawable/ic_video"
             android:layout_width="@dimen/_22sdp"
-            android:layout_height="@dimen/_22sdp"/>
+            android:layout_height="@dimen/_22sdp"
+            tools:ignore="ContentDescription" />
 
 
     </RelativeLayout>

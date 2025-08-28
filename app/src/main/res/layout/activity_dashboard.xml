@@ -5,52 +5,69 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/color_surface"
     android:fitsSystemWindows="true">
 
-    <TextView
-        android:id="@+id/tvAppName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_20sdp"
-        android:layout_marginTop="@dimen/_20sdp"
-        android:fontFamily="@font/exo_2_black"
-        android:text="BestieCall"
-        android:textColor="@color/accent"
-        android:textSize="@dimen/_16ssp" />
-
-
     <LinearLayout
-        android:id="@+id/walletLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="@dimen/_28sdp"
-        android:layout_alignParentEnd="true"
-        android:layout_marginTop="@dimen/_20sdp"
-        android:layout_marginEnd="@dimen/_20sdp"
-        android:background="@drawable/wallet_shape"
-        android:orientation="horizontal"
-        android:padding="@dimen/_2sdp"
-        android:weightSum="1">
+        android:id="@+id/llHeader"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:gravity="center_vertical">
 
         <ImageView
-            android:id="@+id/walletIcon"
-            android:layout_width="@dimen/_14sdp"
-            android:layout_height="@dimen/_14sdp"
-            android:layout_gravity="center"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:layout_weight="0.5"
-            android:src="@drawable/coin_wallet" />
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
+            android:layout_marginStart="@dimen/_16sdp"
+            android:src="@drawable/ic_user_home" />
 
         <TextView
-            android:id="@+id/tvWallet"
+            android:id="@+id/tvAppName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:fontFamily="@font/euclid_circular_a_semibold"
+            android:text="BestieCall"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_16ssp"
+            tools:ignore="HardcodedText" />
+
+        <LinearLayout
+            android:id="@+id/walletLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/_8sdp"
-            android:fontFamily="@font/exo_2_bold"
-            android:paddingTop="@dimen/_3sdp"
-            android:text="0"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_12ssp" />
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:background="@drawable/wallet_shape"
+            android:backgroundTint="@color/color_theme"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_2sdp"
+            android:paddingVertical="@dimen/_4sdp"
+            android:weightSum="1"
+            tools:ignore="ObsoleteLayoutParam">
+
+            <ImageView
+                android:id="@+id/walletIcon"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_weight="0.5"
+                android:src="@drawable/coin_wallet" />
+
+            <TextView
+                android:id="@+id/tvWallet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_8sdp"
+                android:fontFamily="@font/inter_medium"
+                android:text="0"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="HardcodedText" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
@@ -59,70 +76,62 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/bottomNav"
-        android:layout_below="@+id/walletLayout"
-        android:layout_marginTop="@dimen/_8sdp" />
+        android:layout_below="@+id/llHeader" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_above="@+id/bottomNav"
-        android:background="@color/white" />
-
-    <me.ibrahimsn.lib.SmoothBottomBar
+    <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
+        android:layout_height="?attr/actionBarSize"
         android:layout_alignParentBottom="true"
-        app:backgroundColor="@color/common_background"
-        app:iconSize="@dimen/_16sdp"
-        app:iconTintActive="@color/white"
-        app:itemFontFamily="@font/exo_2_medium"
-        app:menu="@menu/menu_bottom"
-        app:textColor="@color/white"
-        app:textSize="@dimen/_11ssp" />
-
+        android:background="@color/common_background"
+        app:elevation="@dimen/_8sdp"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemIconTint="@color/color_theme_selector"
+        app:itemRippleColor="@null"
+        app:itemTextColor="@color/color_theme_selector"
+        app:menu="@menu/menu_bottom" />
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/bottomNav">
+        android:layout_above="@+id/bottomNav"
+        android:layout_marginBottom="@dimen/_8sdp">
 
         <!-- Initial View -->
         <LinearLayout
             android:id="@+id/layout_find_bestie"
-            android:layout_width="@dimen/_130sdp"
+            android:layout_width="wrap_content"
             android:layout_height="@dimen/_36sdp"
-            android:gravity="center"
-            android:visibility="visible"
-            android:layout_centerHorizontal="true"
-            android:orientation="horizontal"
-            android:clickable="true"
-            android:padding="@dimen/_8sdp"
-            android:layout_marginStart="@dimen/_64sdp"
-            android:layout_marginEnd="@dimen/_64sdp"
+            android:layout_centerInParent="true"
             android:layout_marginBottom="@dimen/_16sdp"
+            android:background="@drawable/selector_bg_focused"
+            android:backgroundTint="@color/color_theme"
+            android:clickable="true"
+            android:elevation="@dimen/_16sdp"
             android:focusable="true"
-            android:background="@drawable/bestie_button_background">
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/_8sdp"
+            android:visibility="visible">
 
             <ImageView
                 android:id="@+id/img_find_bestie"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginStart="@dimen/_8sdp"
-                android:tint="@color/white"
-                android:src="@drawable/groups_24px" />
+                android:src="@drawable/ic_shuffle"
+                app:tint="@color/white" />
 
             <TextView
                 android:id="@+id/txt_find_bestie"
                 android:layout_width="wrap_content"
-                android:textColor="@color/white"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:fontFamily="@font/exo_2_bold"
                 android:gravity="center"
                 android:text="Find Bestie"
-                android:layout_marginEnd="@dimen/_8sdp"
+                android:textColor="@color/white"
                 android:textSize="@dimen/_12ssp"
-                android:fontFamily="@font/exo_2_bold" />
+                android:visibility="gone" />
         </LinearLayout>
 
         <!-- Call Options (Initially GONE) -->
@@ -130,48 +139,50 @@
             android:id="@+id/layout_call_options"
             android:layout_width="@dimen/_130sdp"
             android:layout_height="@dimen/_32sdp"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:layout_centerHorizontal="true"
-            android:padding="@dimen/_4sdp"
+            android:layout_centerInParent="true"
             android:layout_marginStart="@dimen/_64sdp"
             android:layout_marginEnd="@dimen/_64sdp"
             android:layout_marginBottom="@dimen/_16sdp"
-            android:focusable="true"
             android:background="@drawable/bestie_button_background"
+            android:backgroundTint="@color/color_theme"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/_4sdp"
             android:visibility="gone">
 
             <ImageView
                 android:id="@+id/btnAudioRandom"
-                android:layout_width="@dimen/_22sdp"
-                android:layout_height="@dimen/_22sdp"
-                android:src="@drawable/round_call_24"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
                 android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
-                app:tint="@color/black" />
+                android:src="@drawable/ic_call"
+                app:tint="@color/white" />
 
             <View
                 android:id="@+id/callDivider"
                 android:layout_width="1dp"
-                android:padding="@dimen/_4sdp"
                 android:layout_height="@dimen/_13sdp"
-                android:background="@color/black"
-                android:visibility="visible"
                 android:alpha="0.5"
+                android:background="@color/white"
+                android:padding="@dimen/_4sdp"
+                android:visibility="visible"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 tools:layout_editor_absoluteY="11dp" />
 
             <ImageView
                 android:id="@+id/btnVideoRandom"
-                android:layout_width="@dimen/_24sdp"
-                android:layout_height="@dimen/_24sdp"
-                android:src="@drawable/round_videocam_24"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
                 android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
-                app:tint="@color/black" />
+                android:src="@drawable/ic_video"
+                app:tint="@color/white"
+                tools:ignore="ContentDescription" />
         </LinearLayout>
     </RelativeLayout>
 

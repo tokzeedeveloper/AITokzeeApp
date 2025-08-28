@@ -130,7 +130,7 @@ class PackagesActivity : AppCompatActivity(), CFCheckoutResponseCallback, Paymen
     progressBar = findViewById(R.id.progressBar)
     paymentLoadingLayout = findViewById(R.id.paymentLoading)
     paymentSuccessLayout = findViewById(R.id.paymentSuccessLayout)
-    tvPaymentStatusMessage = findViewById(R.id.tvPaymentStatusMessage)
+    tvPaymentStatusMessage = findViewById(R.id.tvPaymentStatus)
 
     IntroUtil.setSupportLink(tvSupport, this)
 

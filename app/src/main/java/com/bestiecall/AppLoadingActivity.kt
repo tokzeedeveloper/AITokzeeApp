@@ -1,5 +1,7 @@
 package com.bestiecall
 
+import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -17,6 +19,13 @@ class AppLoadingActivity : AppCompatActivity() {
 
   private val timeout = 3000L
   private val throttler = Throttler(timeout)
+
+  companion object {
+    fun start(context: Context) {
+      val intent = Intent(context, AppLoadingActivity::class.java)
+      context.startActivity(intent)
+    }
+  }
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)

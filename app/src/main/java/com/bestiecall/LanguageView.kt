@@ -3,6 +3,7 @@ package com.bestiecall
 import android.graphics.Color
 import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -33,16 +34,13 @@ abstract class LanguageView : EpoxyModelWithHolder<LanguageView.Holder>() {
       holder.ivCheck.animate().alpha(0f).setDuration(300).start()
     }
 
-    // Set text color with animation
-    holder.tvLanguage.setTextColor(if (language.isSelected) Color.BLACK else Color.WHITE)
-
     // Animate background change
     val backgroundResource =
-      if (language.isSelected) R.drawable.language_border else R.drawable.language_border_disabled
+      if (language.isSelected) R.drawable.selector_bg_focused else R.drawable.selector_bg_default
     holder.languageRoot.background = AppCompatResources.getDrawable(context, backgroundResource)
 
     // Set the language name and image
-    holder.tvLanguage.text = language.name.capitalize() + "\n" + language.getLanguageName()
+    holder.tvLanguage.text = /*language.name.capitalize() + "\n" +*/ language.getLanguageName()
     holder.ivLanguage.setImageResource(language.getLanguageImage(language.name))
 
     holder.languageRoot.setOnClickListener(clickListener)
@@ -51,7 +49,7 @@ abstract class LanguageView : EpoxyModelWithHolder<LanguageView.Holder>() {
   class Holder : KotlinEpoxyHolder() {
     val ivLanguage by bind<ImageView>(R.id.ivLanguage)
     val tvLanguage by bind<TextView>(R.id.tvLanguage)
-    val languageRoot by bind<ConstraintLayout>(R.id.languageRoot)
+    val languageRoot by bind<LinearLayout>(R.id.languageRoot)
     val ivCheck by bind<ImageView>(R.id.ivCheck)
   }
 }

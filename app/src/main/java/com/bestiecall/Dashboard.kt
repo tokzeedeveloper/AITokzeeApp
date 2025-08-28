@@ -25,6 +25,7 @@ import com.permissionx.guolindev.PermissionX
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.bestiecall.app.R
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import me.ibrahimsn.lib.SmoothBottomBar
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
@@ -40,13 +41,14 @@ class Dashboard : AppCompatActivity() {
   private lateinit var viewPagerAdapter: ViewPagerAdapter
   private lateinit var rootView: RelativeLayout
   private lateinit var walletLayout: LinearLayout
-  private lateinit var bottomNav: SmoothBottomBar
-
+  private lateinit var bottomNav: BottomNavigationView
   private lateinit var tvWallet: TextView
   private lateinit var btnAudioRandom: ImageView
   private lateinit var btnVideoRandom: ImageView
   private lateinit var btnFindBestie: LinearLayout
   private lateinit var callOptions: LinearLayout
+  private val navMap = mapOf(R.id.item0 to 0, R.id.item1 to 1, R.id.item2 to 2)
+  private lateinit var llHeader: LinearLayout
 
   companion object {
     fun start(context: Context) {
@@ -267,6 +269,7 @@ class Dashboard : AppCompatActivity() {
   }
 
   private fun initUI() {
+    llHeader = findViewById(R.id.llHeader)
     viewPager = findViewById(R.id.viewPager)
     bottomNav = findViewById(R.id.bottomNav)
     viewPagerAdapter = ViewPagerAdapter(supportFragmentManager, lifecycle)
@@ -341,11 +344,23 @@ class Dashboard : AppCompatActivity() {
       }
     }
 
-    bottomNav.onItemSelected = {
-      if (it == 1) {
-        EventBus.getDefault().post(RecentCallsFragment.RecentCallCallbacks.RefreshRecentCalls)
-      }
-      viewPager.setCurrentItem(it, true)
+    bottomNav.setOnItemSelectedListener { item ->
+      navMap[item.itemId]?.let { pos ->
+        llHeader.visible()
+        btnFindBestie.visible()
+        callOptions.invisible()
+        if (pos == 0) {
+          EventBus.getDefault()
+            .post(RecentCallsFragment.RecentCallCallbacks.RefreshRecentCalls)
+        }
+        if (pos == 2) {
+          llHeader.gone()
+          btnFindBestie.gone()
+          callOptions.invisible()
+        }
+        viewPager.setCurrentItem(pos, true)
+        true
+      } ?: false
     }
   }
 

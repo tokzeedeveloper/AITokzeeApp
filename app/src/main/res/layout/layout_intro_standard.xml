@@ -1,85 +1,90 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/color_surface">
 
-    <TextView
-        android:id="@+id/tvHeader"
+    <ImageView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_80sdp"
-        android:layout_centerHorizontal="true"
-        android:gravity="center"
-        android:elevation="@dimen/_4sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        android:fontFamily="@font/exo_2_black"
-        android:text="BestieCall"
-        android:textColor="@color/accent"
-        android:textSize="@dimen/_20ssp" />
+        android:layout_above="@id/tvWelcome"
+        android:layout_alignParentTop="true"
+        android:adjustViewBounds="true"
+        android:src="@drawable/iv_onboard"
+        tools:ignore="ContentDescription" />
 
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/lottieAnimationView"
-        android:layout_below="@+id/tvHeader"
-        android:layout_marginTop="@dimen/_50sdp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_300sdp"
+        android:layout_marginTop="@dimen/_56sdp"
+        android:visibility="gone"
         app:lottie_autoPlay="true"
         app:lottie_loop="false"
-        app:lottie_speed="1.5"
-        app:lottie_rawRes="@raw/onboarding" />
-
-    <TextView
-        android:id="@+id/tvTC"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginStart="@dimen/_64sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_64sdp"
-        android:layout_marginBottom="@dimen/_22sdp"
-        android:alpha="0.6"
-        android:background="@null"
-        android:fontFamily="@font/exo_2"
-        android:linksClickable="true"
-        android:text="@string/terms_and_conditions"
-        android:textAlignment="center"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_10ssp" />
+        app:lottie_rawRes="@raw/onboarding"
+        app:lottie_speed="1.5" />
 
     <TextView
         android:id="@+id/tvWelcome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/btnContinue"
+        android:layout_above="@+id/tvQuote"
         android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_32sdp"
         android:layout_marginEnd="@dimen/_32sdp"
-        android:layout_marginBottom="@dimen/_18sdp"
-        android:fontFamily="@font/exo_2"
+        android:layout_marginBottom="@dimen/_32sdp"
+        android:fontFamily="@font/euclid_circular_a_bold"
         android:gravity="center"
         android:text="@string/login_welcome_text"
-        android:textColor="@color/accent"
-        android:textSize="@dimen/_18ssp" />
+        android:textColor="@color/white"
+        android:textSize="@dimen/_20ssp" />
 
-    <com.bestiecall.ButtonLoading
-        android:id="@+id/btnContinue"
+    <TextView
+        android:id="@+id/tvQuote"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_48sdp"
-        android:layout_gravity="center"
-        app:mystyleButton="normal"
-        android:layout_above="@+id/tvTC"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/rlContinue"
         android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_24sdp"
         android:layout_marginEnd="@dimen/_32sdp"
-        android:layout_marginBottom="@dimen/_16sdp"
-        app:mycolorBackground="#298DFF"
-        app:mytext="Continue"
-        app:myloading="false"
-        app:mytextSize="@dimen/_13sdp"
-        app:myprogressColor="@color/white"
-        app:mytextColor="#FFFFFF"
-        app:myprogressType="dots"
-        app:mycornerRadius="@dimen/_32sdp"
-        android:textSize="@dimen/_12ssp" />
+        android:layout_marginBottom="@dimen/_32sdp"
+        android:fontFamily="@font/euclid_circular_a_regular"
+        android:gravity="center"
+        android:text="Bringing you closer to new\npeople one call at a time"
+        android:textColor="@color/color_gray_light"
+        android:textSize="@dimen/_12ssp"
+        tools:ignore="HardcodedText" />
+
+    <RelativeLayout
+        android:id="@+id/rlContinue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
+
+        <com.example.swipebutton_library.SwipeButton
+            android:id="@+id/btnContinue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            app:button_background_drawable="@android:color/transparent"
+            app:button_background_padding="2dp"
+            app:button_background_src="@drawable/call_circular_bg"
+            app:button_background_tint="@color/color_theme"
+            app:button_height="52dp"
+            app:button_width="52dp"
+            app:has_active_status="false"
+            app:has_finish_animation="false"
+            app:inner_text="Continue"
+            app:inner_text_color="@color/white"
+            app:inner_text_gravity="end"
+            app:inner_text_padding="8dp"
+            app:inner_text_size="@dimen/_13ssp"
+            app:outer_background_drawable="@drawable/edt_bg_default"
+            app:outer_background_height="52dp"
+            app:outer_background_tint="@color/color_theme"
+            app:trail_background_tint="@color/white"
+            app:trail_enabled="true" />
+
+    </RelativeLayout>
+
 </RelativeLayout>

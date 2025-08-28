@@ -1,131 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:background="@color/common_background"
-    android:layout_height="@dimen/_450sdp">
-
-    <View
-        android:background="@color/accent"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"/>
-
-    <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/lottieAnimationView1"
-        android:layout_width="match_parent"
-        android:layout_centerHorizontal="true"
-        android:layout_height="match_parent"
-        android:layout_above="@+id/offerHeader"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="true"
-        app:lottie_speed="1"
-        app:lottie_rawRes="@raw/offers_1" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_300sdp"
-        android:layout_alignParentBottom="true"
-        android:background="@drawable/gradient_overlay_darker" />
-
-    <TextView
-        android:id="@+id/offerHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_above="@+id/offerSubHeader"
-        android:fontFamily="@font/exo_2_bold"
-        android:gravity="center"
-        android:text="50% OFF"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_22ssp" />
-
-    <TextView
-        android:id="@+id/offerSubHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_above="@+id/offerDetails"
-        android:layout_centerInParent="true"
-        android:layout_margin="@dimen/_8sdp"
-        android:fontFamily="@font/exo_2"
-        android:gravity="center"
-        android:text="One time offer, only for new user"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_13ssp" />
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet">
 
     <LinearLayout
-        android:id="@+id/offerDetails"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_above="@+id/btnPurchase"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:background="@drawable/offer_details_background"
-        android:orientation="horizontal"
-        android:weightSum="1">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/offerHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:fontFamily="@font/euclid_circular_a_bold"
+            android:gravity="center"
+            android:text="FLAT 0 OFF !"
+            android:textColor="@color/color_theme"
+            android:textSize="@dimen/_22ssp"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:visibility="gone"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@drawable/edt_bg_focused"
+            android:backgroundTint="@color/white"
+            android:drawablePadding="@dimen/_4sdp"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:paddingVertical="@dimen/_4sdp"
+            android:text="04h : 03m : 42s left"
+            android:textColor="@color/color_gray_dark"
+            android:textSize="@dimen/_10ssp"
+            app:drawableStartCompat="@drawable/ic_clock"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/offerSubHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:gravity="center"
+            android:text="LIMITED TIME OFFER"
+            android:textColor="@color/color_gray_light"
+            android:textSize="@dimen/_12ssp"
+            tools:ignore="HardcodedText" />
 
         <ImageView
-            android:id="@+id/coins"
-            android:layout_width="@dimen/_18sdp"
-            android:layout_height="@dimen/_18sdp"
-            android:layout_gravity="center"
-            android:layout_marginStart="@dimen/_16sdp"
-            android:src="@drawable/coin_wallet" />
+            android:layout_width="@dimen/_80sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_coins_"
+            tools:ignore="ContentDescription" />
 
         <TextView
             android:id="@+id/tvCoinAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:layout_weight="0.7"
-            android:fontFamily="@font/exo_2_bold"
-            android:text="100"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/euclid_circular_a_bold"
+            android:gravity="center"
+            android:text="0 COINS"
             android:textColor="@color/white"
-            android:textSize="@dimen/_13ssp" />
+            android:textSize="@dimen/_20ssp"
+            tools:ignore="HardcodedText" />
 
-        <TextView
-            android:id="@+id/tvInitialPrice"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center|end"
-            android:alpha="0.6"
-            android:fontFamily="@font/exo_2_medium"
-            android:text="$166"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_10ssp" />
+            android:layout_gravity="center_horizontal">
 
-        <TextView
-            android:id="@+id/tvFinalPrice"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            <TextView
+                android:id="@+id/tvInitialPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="@font/euclid_circular_a_regular"
+                android:gravity="center"
+                android:text="₹ 0"
+                android:textColor="@color/color_gray_light"
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvFinalPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:fontFamily="@font/euclid_circular_a_bold"
+                android:gravity="center"
+                android:text="₹ 0"
+                android:textColor="@color/color_theme"
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="HardcodedText" />
+
+        </LinearLayout>
+
+        <com.bestiecall.ButtonLoading
+            android:id="@+id/btnPurchase"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
             android:layout_gravity="center"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:fontFamily="@font/exo_2_medium"
-            android:text="$70"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_13ssp" />
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            android:textSize="@dimen/_12ssp"
+            app:mycolorBackground="#7F39FB"
+            app:mycolorStroke="#7F39FB"
+            app:mycornerRadius="@dimen/_32sdp"
+            app:myloading="false"
+            app:myprogressColor="@color/white"
+            app:myprogressType="dots"
+            app:mystyleButton="normal"
+            app:mytext="Add Coins"
+            app:mytextColor="#FFFFFF"
+            app:mytextSize="@dimen/_13sdp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/color_surface" />
 
     </LinearLayout>
 
-
-    <com.bestiecall.ButtonLoading
-        android:id="@+id/btnPurchase"
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_48sdp"
-        android:layout_gravity="center"
-        app:mystyleButton="normal"
-        android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_120sdp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_eclipse_left"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_48sdp"
         android:layout_marginEnd="@dimen/_32sdp"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="@dimen/_16sdp"
-        app:mycolorBackground="#298DFF"
-        app:mytext="Get Now"
-        app:myloading="false"
-        app:mytextSize="@dimen/_13sdp"
-        app:myprogressColor="@color/white"
-        app:mytextColor="#FFFFFF"
-        app:myprogressType="dots"
-        app:mycornerRadius="@dimen/_32sdp"
-        android:textSize="@dimen/_12ssp" />
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_eclipse_center"
+        tools:ignore="ContentDescription" />
 
 </RelativeLayout>

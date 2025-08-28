@@ -5,62 +5,59 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:context=".LanguageActivity">
+    android:background="@color/color_surface"
+    android:fitsSystemWindows="true">
 
     <ImageView
         android:id="@+id/ivBack"
-        android:layout_width="@dimen/_20sdp"
-        android:layout_height="@dimen/_20sdp"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="@dimen/_20sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/round_arrow_back_ios_new_24" />
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:src="@drawable/ic_back"
+        tools:ignore="ContentDescription" />
 
     <TextView
         android:id="@+id/tvHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_toEndOf="@+id/ivBack"
-        android:fontFamily="@font/exo_2_bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/_80sdp"
+        android:fontFamily="@font/euclid_circular_a_bold"
         android:text="Select Language"
         android:textColor="@color/white"
         android:textSize="@dimen/_18ssp"
-        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-        app:layout_constraintStart_toEndOf="@+id/ivBack"
-        app:layout_constraintTop_toTopOf="@+id/ivBack" />
-
+        tools:ignore="HardcodedText" />
 
     <TextView
         android:id="@+id/tvSubHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/tvHeader"
-        android:layout_marginStart="@dimen/_28sdp"
-        android:layout_marginTop="@dimen/_36sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        android:alpha="0.6"
-        android:fontFamily="@font/exo_2"
-        android:text="We'll match you with a Bestie based on the language you speak."
-        android:textColor="@color/white"
-        android:textSize="@dimen/_11ssp" />
+        android:layout_marginHorizontal="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/euclid_circular_a_regular"
+        android:gravity="center"
+        android:text="We’ll match you with a Buddy based on the language you Speak"
+        android:textColor="@color/color_gray_light"
+        android:textSize="@dimen/_11ssp"
+        tools:ignore="HardcodedText" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/linearLayout"
         android:layout_below="@+id/tvSubHeader"
-        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginHorizontal="@dimen/_12sdp"
+        android:layout_marginTop="@dimen/_36sdp"
         android:orientation="vertical">
 
         <com.airbnb.epoxy.EpoxyRecyclerView
             android:id="@+id/rvLanguages"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="8dp" />
+            app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
+            app:spanCount="2" />
     </LinearLayout>
 
     <LinearLayout
@@ -75,22 +72,18 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
             android:layout_gravity="center"
-            app:mystyleButton="normal"
-            android:layout_marginStart="@dimen/_32sdp"
-            android:layout_marginTop="@dimen/_24sdp"
-            android:layout_marginEnd="@dimen/_32sdp"
-            android:layout_marginBottom="@dimen/_16sdp"
-            app:mycolorBackground="#298DFF"
-            app:mytext="Continue"
-            app:myloading="false"
-            app:mytextSize="@dimen/_13sdp"
-            app:myprogressColor="@color/white"
-            app:mytextColor="#FFFFFF"
-            app:myprogressType="dots"
+            android:layout_margin="@dimen/_16sdp"
+            android:textSize="@dimen/_12ssp"
+            app:mycolorBackground="#7F39FB"
+            app:mycolorStroke="#7F39FB"
             app:mycornerRadius="@dimen/_32sdp"
-            android:textSize="@dimen/_12ssp" />
-
+            app:myloading="false"
+            app:myprogressColor="@color/white"
+            app:myprogressType="dots"
+            app:mystyleButton="normal"
+            app:mytext="Continue"
+            app:mytextColor="#FFFFFF"
+            app:mytextSize="@dimen/_13sdp" />
     </LinearLayout>
-
 
 </RelativeLayout>

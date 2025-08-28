@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/_72sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_logoff"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginHorizontal="@dimen/_24sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:gravity="center"
+            android:text="Are you sure you want to Log Out?"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_20ssp"
+            tools:ignore="HardcodedText" />
+
+        <com.bestiecall.ButtonLoading
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            android:textSize="@dimen/_12ssp"
+            app:mycolorBackground="#7F39FB"
+            app:mycolorStroke="#7F39FB"
+            app:mycornerRadius="@dimen/_32sdp"
+            app:myloading="false"
+            app:myprogressColor="@color/white"
+            app:myprogressType="dots"
+            app:mystyleButton="normal"
+            app:mytext="Log Out"
+            app:mytextColor="#FFFFFF"
+            app:mytextSize="@dimen/_13sdp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/color_surface" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_120sdp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_eclipse_left"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_48sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_eclipse_center"
+        tools:ignore="ContentDescription" />
+</RelativeLayout>

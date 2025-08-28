@@ -53,51 +53,28 @@ class GenderActivity : AppCompatActivity() {
     initUI()
   }
 
-  private fun initUI() {
-    val maleLayout = findViewById<ConstraintLayout>(R.id.maleRoot)
-    val femaleLayout = findViewById<ConstraintLayout>(R.id.femaleRoot)
+    private fun initUI() {
+        val maleLayout = findViewById<ImageView>(R.id.ivMale)
+        val femaleLayout = findViewById<ImageView>(R.id.ivFemale)
 
-    val maleTextView = findViewById<TextView>(R.id.tvMale)
-    val femaleTextView = findViewById<TextView>(R.id.tvFemale)
+        btnContinue = findViewById(R.id.btnContinue)
 
-    val ivCheckMale = findViewById<ImageView>(R.id.ivCheckMale)
-    val ivCheckFemale = findViewById<ImageView>(R.id.ivCheckFemale)
+        btnContinue?.enableWithAlpha()
 
-    btnContinue = findViewById<ButtonLoading>(R.id.btnContinue)
+        maleLayout.setOnClickListener {
+            maleLayout.setBackgroundResource(R.drawable.edt_bg_focused)
+            femaleLayout.setBackgroundResource(R.drawable.edt_bg_default)
+            btnContinue?.enableWithAlpha()
+            selectedGender = "male"
+        }
 
-    btnContinue?.enableWithAlpha()
+        femaleLayout.setOnClickListener {
+            maleLayout.setBackgroundResource(R.drawable.edt_bg_default)
+            femaleLayout.setBackgroundResource(R.drawable.edt_bg_focused)
+            btnContinue?.enableWithAlpha()
 
-    maleLayout.setOnClickListener {
-      maleLayout.background =
-        AppCompatResources.getDrawable(this, getSelectedBackgroundResource(true))
-      maleTextView.setTextColor(Color.BLACK)
-      ivCheckMale.visibility = View.VISIBLE
-
-      femaleLayout.background =
-        AppCompatResources.getDrawable(this, getSelectedBackgroundResource(false))
-      femaleTextView.setTextColor(Color.WHITE)
-      ivCheckFemale.visibility = View.GONE
-
-      btnContinue?.enableWithAlpha()
-
-      selectedGender = "male"
-    }
-
-    femaleLayout.setOnClickListener {
-      femaleLayout.background =
-        AppCompatResources.getDrawable(this, getSelectedBackgroundResource(true))
-      femaleTextView.setTextColor(Color.BLACK)
-      ivCheckFemale.visibility = View.VISIBLE
-
-      maleLayout.background =
-        AppCompatResources.getDrawable(this, getSelectedBackgroundResource(false))
-      maleTextView.setTextColor(Color.WHITE)
-      ivCheckMale.visibility = View.GONE
-
-      btnContinue?.enableWithAlpha()
-
-      selectedGender = "female"
-    }
+            selectedGender = "female"
+        }
 
     btnContinue?.setOnClickListener {
       lifecycleScope.launch {

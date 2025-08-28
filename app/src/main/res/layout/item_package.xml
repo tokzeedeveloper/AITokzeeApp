@@ -3,10 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root"
-    android:layout_width="@dimen/_94sdp"
-    android:layout_height="@dimen/_140sdp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
     android:layout_margin="@dimen/_4sdp"
-    android:background="@drawable/wallet_shape_root">
+    android:background="@drawable/selector_bg_default">
 
     <com.skydoves.androidribbon.ShimmerRibbonView
         android:id="@+id/ribbon"
@@ -17,7 +17,7 @@
         app:shimmer_base_alpha="1.0"
         app:shimmer_highlight_alpha="0.5"
         app:shimmer_highlight_color="@color/black"
-        app:shimmer_ribbon_background_color="@color/accent"
+        app:shimmer_ribbon_background_color="@color/color_theme"
         app:shimmer_ribbon_padding_bottom="3dp"
         app:shimmer_ribbon_padding_top="3dp"
         app:shimmer_ribbon_rotation="-45"
@@ -27,15 +27,16 @@
 
     <ImageView
         android:id="@+id/ivCoin"
-        android:layout_width="@dimen/_28sdp"
-        android:layout_height="@dimen/_28sdp"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_24sdp"
         android:contentDescription="Coins"
-        android:src="@drawable/coin_lowest"
+        android:src="@drawable/ic_coin"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="HardcodedText" />
 
     <TextView
         android:id="@+id/tvCoinText"
@@ -44,46 +45,86 @@
         android:layout_below="@+id/ivCoin"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="4dp"
-        android:fontFamily="@font/exo_2_medium"
+        android:fontFamily="@font/euclid_circular_a_bold"
         android:textColor="@color/white"
-        android:textSize="@dimen/_22ssp"
+        android:textSize="@dimen/_12ssp"
         app:layout_constraintEnd_toEndOf="@+id/ivCoin"
         app:layout_constraintStart_toStartOf="@+id/ivCoin"
         app:layout_constraintTop_toBottomOf="@+id/ivCoin"
         tools:text="5500" />
 
+    <LinearLayout
+        android:id="@+id/llAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvCoinText"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginHorizontal="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_12sdp">
+
+        <TextView
+            android:id="@+id/tvInitialPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:ellipsize="end"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:gravity="center"
+            android:maxLines="1"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:text="₹2,500"
+            android:textColor="@color/color_gray_light"
+            android:textSize="@dimen/_10ssp"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/tvFinalPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:ellipsize="end"
+            android:fontFamily="@font/euclid_circular_a_bold"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="₹2,000"
+            android:textColor="@color/color_theme"
+            android:textSize="@dimen/_10ssp"
+            tools:ignore="HardcodedText" />
+
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tvSaveText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/tvCoinText"
+        android:layout_below="@+id/llAmount"
         android:layout_centerHorizontal="true"
-        android:fontFamily="@font/exo_2_medium"
+        android:fontFamily="@font/euclid_circular_a_regular"
         android:text="Save 30%"
+        android:layout_marginBottom="@dimen/_12sdp"
         android:textColor="@color/white"
         android:textSize="@dimen/_11ssp"
-        android:visibility="visible" />
+        android:visibility="gone"
+        tools:ignore="HardcodedText" />
 
     <RelativeLayout
-        android:id="@+id/constraintLayout"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_28sdp"
-        android:layout_below="@+id/tvSaveText"
-        android:layout_margin="@dimen/_8sdp"
-        android:background="@drawable/wallet_shape_item">
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true">
 
         <TextView
             android:id="@+id/tvPrice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:fontFamily="@font/exo_2"
+            android:layout_margin="@dimen/_4sdp"
+            android:background="@drawable/wallet_shape_item"
+            android:backgroundTint="@color/color_theme"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:padding="@dimen/_2sdp"
             android:textColor="@color/white"
-            android:textSize="@dimen/_12ssp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="$199" />
+            android:textSize="@dimen/_8ssp"
+            android:visibility="gone"
+            tools:text="Popular" />
     </RelativeLayout>
 </RelativeLayout>

@@ -28,15 +28,15 @@ data class Language(
 
   fun getLanguageImage(language: String): Int {
     return when (language.capitalize(Locale.ROOT)) {
-      "Telugu" -> R.drawable.telugu
+      "Telugu" -> R.drawable.lang_telugu
       "Hindi" -> R.drawable.hindi
-      "Tamil" -> R.drawable.tamil
+      "Tamil" -> R.drawable.lang_tamil
       "Kannada" -> R.drawable.kannada
-      "Malayalam" -> R.drawable.malayalam
+      "Malayalam" -> R.drawable.lang_malyalam
       "Bengali" -> R.drawable.bengali
       "Marathi" -> R.drawable.marathi
       "Oriya" -> R.drawable.oriya
-      else -> R.drawable.eng
+      else -> R.drawable.lang_english
     }
   }
 }

@@ -241,7 +241,7 @@ dependencies {
   implementation("com.google.android.gms:play-services-auth:20.7.0")
   implementation("com.posthog:posthog-android:3.+")
   implementation("com.github.tapadoo:alerter:7.2.4")
-
+  implementation("com.github.mhdmoh:swipe-button:1.0.2")
 }
 
 tasks.register("printDebugSHA") {

@@ -2,8 +2,8 @@ package com.bestiecall
 
 import android.annotation.SuppressLint
 import android.view.View
-import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import com.airbnb.epoxy.EpoxyAttribute
 import com.airbnb.epoxy.EpoxyModelClass
 import com.airbnb.epoxy.EpoxyModelWithHolder
@@ -21,33 +21,37 @@ abstract class UserTransactionsView : EpoxyModelWithHolder<UserTransactionsView.
     return R.layout.item_user_transaction
   }
 
-  @SuppressLint("SetTextI18n")
-  override fun bind(holder: Holder) {
-    holder.tvTimestamp.text = formatDateTime(userTransaction.createdAtTimestamp)
-    holder.tvCoins.text = userTransaction.coins + " " + "Coins"
-    holder.tvTransactionId.text = userTransaction.id
+    @SuppressLint("SetTextI18n")
+    override fun bind(holder: Holder) {
+        holder.tvTimestamp.text = "Date: " + formatDateTime(userTransaction.createdAtTimestamp)
+        holder.tvCoins.text = userTransaction.coins + " " + "Coins"
+        holder.tvTransactionId.text = "Transaction ID: " + userTransaction.id
+        val context = holder.tvStatus.context
+        holder.tvAmount.text = "₹ " + userTransaction.amount.toString()
 
-    when (userTransaction.status.toLowerCase(Locale.ROOT)) {
-      "success" -> {
-        holder.ivStatus.setImageResource(R.drawable.round_check_circle_outline_24)
-        holder.tvAmount.text = "₹ " + userTransaction.amount.toString() + " " + " Successful"
-      }
-      "pending" -> {
-        holder.ivStatus.setImageResource(R.drawable.history_2_24px)
-        holder.tvAmount.text = "₹ " + userTransaction.amount.toString() + " " + " Pending"
-      }
-      else -> {
-        holder.ivStatus.setImageResource(R.drawable.round_cancel_24)
-        holder.tvAmount.text = "₹ " + userTransaction.amount.toString() + " " + " Failed"
-      }
+        when (userTransaction.status.lowercase(Locale.ROOT)) {
+            "success" -> {
+                holder.tvStatus.text = "Successful"
+                holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_green))
+            }
+
+            "pending" -> {
+                holder.tvStatus.text = "Pending"
+                holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_yellow))
+            }
+
+            else -> {
+                holder.tvStatus.text = "Failed"
+                holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_red))
+            }
+        }
     }
-  }
 
-  class Holder : KotlinEpoxyHolder() {
-    val tvTransactionId by bind<TextView>(R.id.tvTransactionId)
-    val tvTimestamp by bind<TextView>(R.id.tvTimestamp)
-    val tvAmount by bind<TextView>(R.id.tvAmount)
-    val tvCoins by bind<TextView>(R.id.tvCoins)
-    val ivStatus by bind<ImageView>(R.id.ivStatus)
-  }
+    class Holder : KotlinEpoxyHolder() {
+        val tvTransactionId by bind<TextView>(R.id.tvTransactionId)
+        val tvTimestamp by bind<TextView>(R.id.tvTimestamp)
+        val tvAmount by bind<TextView>(R.id.tvAmount)
+        val tvCoins by bind<TextView>(R.id.tvCoins)
+        val tvStatus by bind<TextView>(R.id.tvStatus)
+    }
 }
