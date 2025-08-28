@@ -100,10 +100,12 @@
         android:layout_height="wrap_content"
         android:layout_above="@id/btnRequestOTP"
         android:layout_marginHorizontal="@dimen/_16sdp"
+        android:checked="true"
         android:drawablePadding="@dimen/_8sdp"
         android:drawableTint="@color/color_theme"
+        android:linksClickable="true"
         android:fontFamily="@font/euclid_circular_a_regular"
-        android:text="By continuing, you agree to our Terms of Service and Privacy Policy."
+        android:text="@string/terms_and_conditions"
         android:textColor="@color/color_gray_light"
         android:textSize="@dimen/_10ssp"
         tools:ignore="HardcodedText" />

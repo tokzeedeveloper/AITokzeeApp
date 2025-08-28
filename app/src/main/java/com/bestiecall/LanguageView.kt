@@ -40,7 +40,7 @@ abstract class LanguageView : EpoxyModelWithHolder<LanguageView.Holder>() {
     holder.languageRoot.background = AppCompatResources.getDrawable(context, backgroundResource)
 
     // Set the language name and image
-    holder.tvLanguage.text = /*language.name.capitalize() + "\n" +*/ language.getLanguageName()
+    holder.tvLanguage.text = language.name.capitalize() //+ "\n" + language.getLanguageName()
     holder.ivLanguage.setImageResource(language.getLanguageImage(language.name))
 
     holder.languageRoot.setOnClickListener(clickListener)

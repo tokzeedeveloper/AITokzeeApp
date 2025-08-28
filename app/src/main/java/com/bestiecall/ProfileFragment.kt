@@ -1,6 +1,7 @@
 package com.bestiecall
 
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -18,6 +19,12 @@ import com.bestiecall.app.BuildConfig
 import com.bestiecall.app.R
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.tencent.mmkv.MMKV
+import io.appwrite.services.Account
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import timber.log.Timber
+import androidx.core.content.edit
 
 class ProfileFragment : Fragment() {
 
@@ -161,14 +168,62 @@ class ProfileFragment : Fragment() {
 
         btnLogout?.setOnClickListener {
             logoutBottomSheet?.dismiss()
-            MMKV.defaultMMKV().clearAll()
+            logoutUser(requireActivity())
             AppLoadingActivity.start(requireActivity())
+            requireActivity().finishAffinity()
         }
 
         logoutBottomSheet?.setOnDismissListener {
             rootView.animate().alpha(1f).setDuration(1000).start()
         }
         rootView.animate().alpha(0.5f).setDuration(1000).start()
+    }
+
+    fun logoutUser(context: Context) {
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                MMKV.defaultMMKV().clearAll()
+
+                // 1. Appwrite Account (delete all sessions)
+                try {
+                    BestieApp.account.deleteSessions()
+                } catch (e: Exception) {
+                    Timber.e(e, "❌ Account clear failed")
+                }
+
+                // 2. Clear App Database (Room)
+                try {
+                    BestieApp.bestieDatabase.clearAllTables()
+                    Timber.i("✅ Local DB cleared")
+                } catch (e: Exception) {
+                    Timber.e(e, "❌ DB clear failed")
+                }
+
+                // 3. Clear SharedPreferences
+                try {
+                    val prefs = context.getSharedPreferences(
+                        context.packageName + "_preferences",
+                        Context.MODE_PRIVATE
+                    )
+                    prefs.edit { clear() }
+                    Timber.i("✅ SharedPreferences cleared")
+                } catch (e: Exception) {
+                    Timber.e(e, "❌ SharedPreferences clear failed")
+                }
+
+                // 4. Clear Cache
+                try {
+                    context.cacheDir.deleteRecursively()
+                    context.externalCacheDir?.deleteRecursively()
+                    Timber.i("✅ Cache cleared")
+                } catch (e: Exception) {
+                    Timber.e(e, "❌ Cache clear failed")
+                }
+
+            } catch (e: Exception) {
+                Timber.e(e, "❌ Logout failed")
+            }
+        }
     }
 
     private fun getBuildType(): String {

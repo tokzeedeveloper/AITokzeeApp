@@ -44,6 +44,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.bestiecall.BestieApp.Companion.client
+import com.bestiecall.IntroUtil.setPrivacyPolicyLink
 import com.bestiecall.Validator.validatePhoneNumber
 import com.bestiecall.app.BuildConfig
 import com.bestiecall.app.BytemaskConfig
@@ -231,6 +232,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
         tvPhone = findViewById(R.id.tvPhone)
         checkBox = findViewById(R.id.cbLockHint)
 
+        setPrivacyPolicyLink(checkBox, this)
         //findViewById<ImageView>(R.id.ivBack).setOnClickListener { finish() }
     }
 
@@ -288,16 +290,18 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
 
         btnResendOTP.setOnClickListener {
             // Handle resend OTP click
-            AnalyticsWrapper.clickedResendOTPEvent(edtPhoneNumber.text.toString().trim())
-            validateAndRequestOTP()
-            shortToast("OTP resent")
+            if (btnResendOTP.text.toString().equals(getString(R.string.resend_code))) {
+                AnalyticsWrapper.clickedResendOTPEvent(edtPhoneNumber.text.toString().trim())
+                btnResendOTP.text = ""
+                validateAndRequestOTP()
+                shortToast("OTP resent")
+            }
         }
 
         btnVerify?.setOnClickListener {
             if (otpValues.all { it.isEmpty() }) {
                 shortToast("Please enter OTP")
             } else {
-                btnRequestOTP?.setLoading(true)
                 verifyOTP()
             }
         }
@@ -328,7 +332,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
             return
         }
 
-        tvPhone.setText("+91 "+edtPhoneNumber.text.toString())
+        tvPhone.setText("+91 " + edtPhoneNumber.text.toString())
 
         AnalyticsWrapper.loginInitiatedEvent(edtPhoneNumber.text.toString().trim())
 
@@ -352,6 +356,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
             if (JSONObject(result).optString("type") == "error") {
                 shortToast("Failed to send OTP")
                 btnRequestOTP?.setLoading(false)
+                btnResendOTP.text = getString(R.string.resend_code)
                 return@launch
             }
 
@@ -359,10 +364,10 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
                 messageId = JSONObject(result).optString("message")
             }
 
-            delay(2000)
+            //delay(2000)
             //otpView.slideVisibility(true)
 
-            btnRequestOTP?.setText("Verify")
+            //btnRequestOTP?.setText("Verify")
             btnRequestOTP?.setLoading(false)
             otpView1.requestFocus()
 
@@ -372,7 +377,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
 
             startOTPCountdown()
 
-            delay(1000)
+            //delay(1000)
             otpView1.requestFocus()
         }
     }
@@ -385,12 +390,12 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
                     btnResendOTP.text =
                         if (it == 19) {
                             btnResendOTP.setTextColor(getColor(R.color.color_theme))
-                            btnResendOTP.isEnabled = true
                             getString(R.string.resend_code)
                         } else {
                             btnResendOTP.setTextColor(getColor(R.color.white))
                             "Resend in ${20 - it}s"
                         }
+                    btnResendOTP.isEnabled = true
                 }
             }
     }
@@ -434,12 +439,12 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
                     )
 
                 if (response.status == "failed" || response.responseStatusCode == 500L) {
+                    btnVerify?.setLoading(false)
                     Timber.e(
                         "Server could not process your request for login, Please try again later: $phoneNumber"
                     )
                     shortToast("Server could not process your request, Please try again later.")
                     //btnRequestOTP.revertAnimation()
-                    btnVerify?.setLoading(false)
                     AnalyticsWrapper.loginFailedEvent(
                         edtPhoneNumber.text.toString().trim(),
                         "Server could not process your request for login, Please try again later: $phoneNumber",
@@ -456,7 +461,9 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
                     this@LoginActivity,
                     isTruecaller
                 )
+                btnVerify?.setLoading(false)
             } catch (e: Exception) {
+                btnVerify?.setLoading(false)
                 AnalyticsWrapper.loginFailedEvent(
                     edtPhoneNumber.text.toString().trim(),
                     e.message.toString(),

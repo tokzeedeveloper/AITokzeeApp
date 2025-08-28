@@ -27,6 +27,7 @@ import com.bestiecall.UserManager.Host
 import com.bestiecall.app.BuildConfig
 import com.bestiecall.app.BytemaskConfig
 import com.bestiecall.app.R
+import com.tencent.mmkv.MMKV
 import org.greenrobot.eventbus.EventBus
 import timber.log.Timber
 
@@ -40,6 +41,9 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
     private val throttler = Throttler(1000)
     private val paginationThrottler = Throttler(3000)
     val hostList = mutableListOf<UserManager.Host>()
+
+    private lateinit var ivBannerMale: ImageView
+    private lateinit var ivBannerFemale: ImageView
 
     companion object {
         @JvmStatic
@@ -55,12 +59,22 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
         progressBar = view.findViewById(R.id.progressBar)
         lottieAnimationViewEmpty = view.findViewById(R.id.lottieAnimationViewEmpty)
         swipeRefresh = view.findViewById(R.id.swipeRefresh)
+        ivBannerMale = view.findViewById(R.id.ivBannerMale)
+        ivBannerFemale = view.findViewById(R.id.ivBannerFemale)
 
         swipeRefresh.setOnRefreshListener {
             AnalyticsWrapper.userSwipedToRefresh(true)
             initHosts()
         }
 
+        BestieApp
+        if (MMKV.defaultMMKV().decodeString(Storage.GENDER, "").equals("male")) {
+            ivBannerMale.visible()
+            ivBannerFemale.gone()
+        } else {
+            ivBannerMale.gone()
+            ivBannerFemale.visible()
+        }
 
         /*view.findViewById<ImageView>(R.id.ivHelpCall).setOnClickListener {
           sendSupportEmailViaMailto(
@@ -149,6 +163,8 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
                         hostList.add(host)
                     }
                     hostsController.addPaginatedList(hostList)
+                } else {
+                    lottieAnimationViewEmpty.visible()
                 }
             } catch (exception: Exception) {
                 Timber.i("Exception getting more hosts: ${exception.message}")

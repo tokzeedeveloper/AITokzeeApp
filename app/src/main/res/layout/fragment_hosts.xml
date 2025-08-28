@@ -8,24 +8,24 @@
     <RelativeLayout
         android:id="@+id/rlBanner"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp">
 
         <ImageView
-            android:id="@+id/ivBanner"
+            android:id="@+id/ivBannerMale"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:layout_marginStart="@dimen/_16sdp"
-            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_marginStart="@dimen/_8sdp"
             android:adjustViewBounds="true"
             android:src="@drawable/img_home_banner"
+            android:visibility="gone"
             tools:ignore="ContentDescription" />
 
         <ImageView
-            android:id="@+id/ivBannerBestie"
+            android:id="@+id/ivBannerFemale"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginHorizontal="@dimen/_8sdp"
             android:adjustViewBounds="true"
             android:src="@drawable/img_bestie_banner"
             android:visibility="gone"
@@ -61,7 +61,6 @@
         android:layout_width="@dimen/_200sdp"
         android:layout_height="@dimen/_200sdp"
         android:layout_centerInParent="true"
-        android:visibility="gone"
         app:lottie_autoPlay="true"
         app:lottie_loop="true"
         app:lottie_rawRes="@raw/no_host_found"

@@ -305,7 +305,7 @@
         android:layout_marginBottom="@dimen/_16sdp"
         android:alpha="0.6"
         android:background="@null"
-        android:fontFamily="@font/exo_2"
+        android:fontFamily="@font/euclid_circular_a_regular"
         android:linksClickable="true"
         android:text="For queries or support, please mail support@bestiecall.com"
         android:textAlignment="center"

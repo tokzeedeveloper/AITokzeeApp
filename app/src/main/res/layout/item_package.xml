@@ -44,14 +44,14 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/ivCoin"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="@dimen/_4sdp"
         android:fontFamily="@font/euclid_circular_a_bold"
         android:textColor="@color/white"
         android:textSize="@dimen/_12ssp"
         app:layout_constraintEnd_toEndOf="@+id/ivCoin"
         app:layout_constraintStart_toStartOf="@+id/ivCoin"
         app:layout_constraintTop_toBottomOf="@+id/ivCoin"
-        tools:text="5500" />
+        tools:text="0 Coins" />
 
     <LinearLayout
         android:id="@+id/llAmount"
@@ -59,37 +59,36 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/tvCoinText"
         android:layout_centerHorizontal="true"
-        android:layout_gravity="center_horizontal"
+        android:layout_gravity="bottom"
         android:layout_marginHorizontal="@dimen/_2sdp"
-        android:layout_marginBottom="@dimen/_12sdp">
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginBottom="@dimen/_16sdp">
 
         <TextView
             android:id="@+id/tvInitialPrice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
+            android:layout_marginEnd="@dimen/_4sdp"
             android:ellipsize="end"
             android:fontFamily="@font/euclid_circular_a_regular"
             android:gravity="center"
             android:maxLines="1"
-            android:layout_marginEnd="@dimen/_4sdp"
             android:text="₹2,500"
             android:textColor="@color/color_gray_light"
-            android:textSize="@dimen/_10ssp"
+            android:textSize="@dimen/_9ssp"
             tools:ignore="HardcodedText" />
 
         <TextView
             android:id="@+id/tvFinalPrice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:ellipsize="end"
-            android:fontFamily="@font/euclid_circular_a_bold"
+            android:fontFamily="@font/euclid_circular_a_regular"
             android:gravity="center"
             android:maxLines="1"
             android:text="₹2,000"
-            android:textColor="@color/color_theme"
-            android:textSize="@dimen/_10ssp"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp"
             tools:ignore="HardcodedText" />
 
     </LinearLayout>
@@ -100,9 +99,9 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/llAmount"
         android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/_12sdp"
         android:fontFamily="@font/euclid_circular_a_regular"
         android:text="Save 30%"
-        android:layout_marginBottom="@dimen/_12sdp"
         android:textColor="@color/white"
         android:textSize="@dimen/_11ssp"
         android:visibility="gone"

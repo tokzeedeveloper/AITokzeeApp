@@ -237,7 +237,7 @@ class Dashboard : AppCompatActivity() {
 
     offerHeader?.text = lowBalanceData.header
     offerSubHeader?.text = lowBalanceData.subHeader
-    tvCoinAmount?.text = lowBalanceData.coins.toString()
+    tvCoinAmount?.text = lowBalanceData.coins.toString()+" Coins"
     tvInitialPrice?.text = "\u20B9" + lowBalanceData.initialPrice.toString()
     tvFinalPrice?.text = "\u20B9" + lowBalanceData.finalPrice.toString()
     btnPurchase?.setText(lowBalanceData.ctaText)

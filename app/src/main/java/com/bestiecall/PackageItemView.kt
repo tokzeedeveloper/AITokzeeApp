@@ -31,7 +31,7 @@ abstract class PackageItemView : EpoxyModelWithHolder<PackageItemView.Holder>() 
     override fun bind(holder: Holder) {
         holder.tvCoinText.text = "${packageItem.coins} Coins"
 
-        holder.tvFinalPrice.text = "\u20B9 ${packageItem.final_price}"
+        holder.tvFinalPrice.text = "\u20B9${packageItem.final_price}"
 
         if (packageItem.save_text.isEmpty()) {
             holder.tvInitialPrice.visibility = View.GONE
@@ -43,13 +43,15 @@ abstract class PackageItemView : EpoxyModelWithHolder<PackageItemView.Holder>() 
         if (packageItem.highlight_text.isNotEmpty()) {
             holder.ribbon.visibility = View.VISIBLE
             holder.ribbon.ribbon.text = packageItem.highlight_text
+            holder.root.setBackgroundResource(R.drawable.selector_bg_focused)
         } else {
             holder.ribbon.visibility = View.INVISIBLE
+            holder.root.setBackgroundResource(R.drawable.selector_bg_default)
         }
 
-        holder.ivCoinImage.setImageResource(R.drawable.ic_coin)
+        holder.ivCoinImage.setImageResource(packageItem.getImageDrawable())
 
-        holder.tvInitialPrice.text = "\u20B9 " + calculateActualPrice(
+        holder.tvInitialPrice.text = "\u20B9" + calculateActualPrice(
             packageItem.final_price, packageItem.save_text
         ).toInt().toString()
         holder.tvInitialPrice.showStrikeThrough(true)
