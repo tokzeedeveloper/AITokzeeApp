@@ -1,92 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rootView"
-    android:visibility="gone"
     android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:layout_height="match_parent">
+    android:visibility="gone">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_oval_bg"
+        tools:ignore="ContentDescription" />
+
+    <RelativeLayout
+        android:id="@+id/rlImage"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_300sdp">
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieAnimationView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:visibility="visible"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            app:lottie_rawRes="@raw/call_loading" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivHostImage"
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="@dimen/_150sdp"
+            android:layout_centerInParent="true"
+            android:src="@drawable/host_avt_1_cropped"
+            app:shapeAppearanceOverlay="@style/roundedImageView" />
+
+    </RelativeLayout>
 
     <TextView
         android:id="@+id/tvHostName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_48sdp"
-        android:layout_marginEnd="@dimen/_48sdp"
+        android:layout_below="@id/rlImage"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="@dimen/_100sdp"
-        android:fontFamily="@font/exo_2_medium"
-        android:text="Connecting with Maggie"
+        android:layout_marginHorizontal="@dimen/_32sdp"
+        android:fontFamily="@font/euclid_circular_a_medium"
         android:gravity="center"
-        android:textColor="@color/accent"
-        android:textSize="@dimen/_16ssp" />
+        android:text="Connecting with Maggie"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_14ssp"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id="@+id/tvConnectionStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvHostName"
+        android:layout_centerHorizontal="true"
+        android:layout_marginHorizontal="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/euclid_circular_a_regular"
+        android:gravity="center"
+        android:text="Please wait while we are connecting you with Karthick_02_03"
+        android:textColor="@color/color_gray_light"
+        android:textSize="@dimen/_10ssp"
+        tools:ignore="HardcodedText" />
 
     <ImageView
         android:id="@+id/blurBackground"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="centerCrop" />
+        android:scaleType="centerCrop"
+        tools:ignore="ContentDescription" />
 
-    <RelativeLayout
-        android:id="@+id/safetyLayout"
-        android:background="@color/host_card_background"
-        android:layout_width="match_parent"
-        android:layout_above="@+id/btnCancel"
-        android:layout_height="wrap_content">
-
-        <TextView
-            android:id="@+id/tvSafetyHint"
-            android:layout_width="match_parent"
-            android:gravity="center"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_margin="@dimen/_8sdp"
-            android:alpha="0.6"
-            android:fontFamily="@font/exo_2_medium"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_12ssp"
-            android:text="Please remember to be nice and report anything inappropriate" />
-
-    </RelativeLayout>
-    <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/lottieAnimationView"
+    <TextView
+        android:id="@+id/tvSafetyHint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="true"
-        android:visibility="visible"
-        app:lottie_rawRes="@raw/call_loading" />
-
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/ivHostImage"
-        android:layout_width="@dimen/_150sdp"
-        android:layout_height="@dimen/_150sdp"
-        app:shapeAppearanceOverlay="@style/roundedImageView"
-        android:layout_marginTop="@dimen/_64sdp"
-        android:layout_centerInParent="true"
-        android:src="@drawable/host_avt_1_cropped" />
-
+        android:layout_above="@+id/btnCancel"
+        android:layout_marginHorizontal="@dimen/_32sdp"
+        android:fontFamily="@font/euclid_circular_a_regular"
+        android:gravity="center"
+        android:text="Please remember to be nice and report anything inappropriate"
+        android:textColor="@color/color_gray_light"
+        android:textSize="@dimen/_10ssp"
+        tools:ignore="HardcodedText" />
 
     <com.bestiecall.ButtonLoading
         android:id="@+id/btnCancel"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_48sdp"
-        android:layout_gravity="center"
-        app:mystyleButton="normal"
-        android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="@dimen/_16sdp"
-        app:mycolorBackground="#298DFF"
-        app:mytext="Cancel"
-        app:myloading="false"
-        app:mytextSize="@dimen/_13sdp"
-        app:myprogressColor="@color/white"
-        app:mytextColor="#FFFFFF"
-        app:myprogressType="dots"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/_16sdp"
+        android:textSize="@dimen/_12ssp"
+        app:mycolorBackground="#7F39FB"
+        app:mycolorStroke="#7F39FB"
         app:mycornerRadius="@dimen/_32sdp"
-        android:textSize="@dimen/_12ssp" />
+        app:myloading="false"
+        app:myprogressColor="@color/white"
+        app:myprogressType="dots"
+        app:mystyleButton="normal"
+        app:mytext="Cancel"
+        app:mytextColor="#FFFFFF"
+        app:mytextSize="@dimen/_13sdp" />
 
 </RelativeLayout>
