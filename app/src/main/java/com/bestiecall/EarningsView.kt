@@ -3,6 +3,7 @@ package com.bestiecall
 import android.annotation.SuppressLint
 import android.view.View
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import com.airbnb.epoxy.EpoxyAttribute
 import com.airbnb.epoxy.EpoxyModelClass
 import com.airbnb.epoxy.EpoxyModelWithHolder
@@ -22,11 +23,28 @@ abstract class EarningsView : EpoxyModelWithHolder<EarningsView.Holder>() {
 
   @SuppressLint("SetTextI18n")
   override fun bind(holder: Holder) {
-    holder.tvTimestamp.text = formatDateTime(earnings.createdAtTimestamp)
+    holder.tvTimestamp.text = "Date: "+formatDateTime(earnings.createdAtTimestamp)
     holder.tvStatus.text = earnings.status.capitalize(Locale.ROOT)
-    holder.tvTransactionId.text = earnings.transferId
-    holder.tvVpa.text = earnings.beneficiaryVpa
+    holder.tvTransactionId.text = "Transaction ID: "+earnings.transferId
+    holder.tvVpa.text = "Beneficiary: "+earnings.beneficiaryVpa
     holder.tvAmount.text = "\u20B9 "+ earnings.amount.toString()
+
+    when (earnings.status.lowercase(Locale.ROOT)) {
+      "success" -> {
+        holder.tvStatus.text = "Successful"
+        holder.tvStatus.setTextColor(ContextCompat.getColor(holder.tvStatus.context, R.color.color_green))
+      }
+
+      "pending" -> {
+        holder.tvStatus.text = "Pending"
+        holder.tvStatus.setTextColor(ContextCompat.getColor(holder.tvStatus.context, R.color.color_yellow))
+      }
+
+      else -> {
+        holder.tvStatus.text = "Failed"
+        holder.tvStatus.setTextColor(ContextCompat.getColor(holder.tvStatus.context, R.color.color_red))
+      }
+    }
   }
 
   class Holder : KotlinEpoxyHolder() {
