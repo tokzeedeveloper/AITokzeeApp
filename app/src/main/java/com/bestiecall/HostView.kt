@@ -40,7 +40,7 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
             Storage.getRechargeCount() == 0 -> {
                 holder.ivAudioCall.enableWithAlphaVisible()
                 holder.ivVideoCall.enableWithAlphaVisible()
-                //holder.callLayout.enableWithAlphaVisible()
+                holder.callLayout.enableWithAlphaVisible()
 
                 holder.tvUnavailable.gone()
                 //holder.callDivider.visible()
@@ -52,13 +52,13 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
                 holder.tvUnavailable.visible()
                 holder.tvUnavailable.text = "Busy"
                 //holder.callDivider.gone()
-                //holder.callLayout.disableWithAlphaVisible4()
+                holder.callLayout.disableWithAlphaVisible4()
             }
 
             host.audioEnabled && host.videoEnabled -> {
                 holder.ivAudioCall.enableWithAlphaVisible()
                 holder.ivVideoCall.enableWithAlphaVisible()
-                //holder.callLayout.enableWithAlphaVisible()
+                holder.callLayout.enableWithAlphaVisible()
 
                 holder.tvUnavailable.gone()
                 //holder.callDivider.visible()
@@ -70,7 +70,7 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
                 //holder.callDivider.visible()
                 holder.ivAudioCall.enableWithAlphaVisible()
                 holder.ivVideoCall.disableWithAlphaVisible()
-                //holder.callLayout.enableWithAlphaVisible()
+                holder.callLayout.enableWithAlphaVisible()
 
                 holder.tvUnavailable.gone()
             }
@@ -81,7 +81,7 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
                 //holder.callDivider.visible()
                 holder.ivAudioCall.disableWithAlphaVisible()
                 holder.ivVideoCall.enableWithAlphaVisible()
-                //holder.callLayout.enableWithAlphaVisible()
+                holder.callLayout.enableWithAlphaVisible()
                 holder.tvUnavailable.gone()
             }
 
@@ -91,7 +91,7 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
                 holder.tvUnavailable.visible()
                 holder.tvUnavailable.text = "Unavailable"
                 //holder.callDivider.gone()
-                //holder.callLayout.disableWithAlphaVisible4()
+                holder.callLayout.disableWithAlphaVisible4()
             }
         }
 
@@ -126,6 +126,6 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
         val ivVideoCall by bind<LinearLayout>(R.id.llVideoCall)
         val tvUnavailable by bind<TextView>(R.id.tvUnavailable)
         //val callDivider by bind<View>(R.id.callDivider)
-        //val callLayout by bind<ConstraintLayout>(R.id.tvVideoCallLayout)
+        val callLayout by bind<ConstraintLayout>(R.id.layoutRates)
     }
 }

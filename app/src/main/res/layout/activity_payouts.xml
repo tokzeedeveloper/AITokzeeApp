@@ -5,126 +5,182 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:context="com.bestiecall.PayoutsActivity">
+    android:background="@color/color_surface"
+    android:fitsSystemWindows="true">
 
-    <ProgressBar
-        android:id="@+id/progressBar"
-        android:visibility="visible"
-        android:indeterminate="true"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="@dimen/_minus7sdp"
-        style="?android:attr/progressBarStyleHorizontal"
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_oval_bg"
+        tools:ignore="ContentDescription" />
 
     <ImageView
         android:id="@+id/ivBack"
-        android:layout_width="@dimen/_20sdp"
-        android:layout_height="@dimen/_20sdp"
-        android:layout_marginStart="@dimen/_28sdp"
-        android:layout_marginTop="@dimen/_20sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/round_arrow_back_ios_new_24" />
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:src="@drawable/ic_back"
+        tools:ignore="ContentDescription" />
 
     <TextView
         android:id="@+id/tvHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_alignTop="@id/ivBack"
+        android:layout_alignBottom="@id/ivBack"
+        android:layout_centerHorizontal="true"
         android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_toEndOf="@+id/ivBack"
-        android:fontFamily="@font/exo_2_bold"
+        android:layout_toEndOf="@id/ivBack"
+        android:fontFamily="@font/euclid_circular_a_bold"
+        android:gravity="center_vertical"
         android:text="Earnings"
         android:textColor="@color/white"
         android:textSize="@dimen/_18ssp"
-        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-        app:layout_constraintStart_toEndOf="@+id/ivBack"
-        app:layout_constraintTop_toTopOf="@+id/ivBack" />
+        tools:ignore="HardcodedText" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/_minus7sdp"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/color_theme"
+        android:visibility="visible" />
 
     <RelativeLayout
         android:id="@+id/payoutsLayout"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_170sdp"
-        android:orientation="vertical"
-        android:layout_marginTop="@dimen/_32sdp"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:visibility="visible"
+        android:layout_height="wrap_content"
         android:layout_below="@+id/tvHeader"
-        android:background="@drawable/cards">
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <ImageView
+            android:id="@+id/ivEarning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:src="@drawable/bg_earning" />
+
+        <TextView
+            android:id="@+id/balance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:fontFamily="@font/exo_2_bold"
+            android:gravity="center"
+            android:text="Current Balance"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp"
+            tools:ignore="HardcodedText" />
 
         <TextView
             android:id="@+id/tvTotalAmountEarned"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_28sdp"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:layout_marginEnd="@dimen/_32sdp"
+            android:layout_below="@id/balance"
+            android:layout_marginHorizontal="@dimen/_16sdp"
             android:fontFamily="@font/exo_2_bold"
-            android:text="\u20B90"
             android:gravity="center"
+            android:text="\u20B90"
             android:textColor="@color/white"
-            android:textSize="@dimen/_32ssp" />
+            android:textSize="@dimen/_32ssp"
+            tools:ignore="HardcodedText" />
 
         <TextView
             android:id="@+id/tvSubHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/tvTotalAmountEarned"
-            android:layout_marginStart="@dimen/_28sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:layout_marginEnd="@dimen/_32sdp"
-            android:alpha="0.6"
-            android:gravity="center"
+            android:layout_below="@+id/ivEarning"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:background="@drawable/selector_bg_default"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/_8sdp"
             android:fontFamily="@font/exo_2"
-            android:text="Minimun \u20B910 required to withdraw"
+            android:gravity="top"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:paddingVertical="@dimen/_8sdp"
+            android:text="Balance should be at least ₹100 to withdraw"
             android:textColor="@color/white"
-            android:textSize="@dimen/_11ssp" />
+            android:textSize="@dimen/_10ssp"
+            app:drawableStartCompat="@drawable/cf_ic_round_info"
+            app:drawableTint="@color/color_gray_light"
+            tools:ignore="HardcodedText,UseCompatTextViewDrawableXml" />
 
         <com.bestiecall.ButtonLoading
             android:id="@+id/btnWithdraw"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
+            android:layout_alignParentBottom="true"
             android:layout_gravity="center"
-            app:mystyleButton="normal"
             android:layout_marginStart="@dimen/_32sdp"
             android:layout_marginTop="@dimen/_24sdp"
             android:layout_marginEnd="@dimen/_32sdp"
-            android:layout_alignParentBottom="true"
             android:layout_marginBottom="@dimen/_16sdp"
+            android:textSize="@dimen/_12ssp"
+            android:visibility="gone"
             app:mycolorBackground="#298DFF"
-            app:mytext="Withdraw"
-            app:myloading="false"
-            app:mytextSize="@dimen/_13sdp"
-            app:myprogressColor="@color/white"
-            app:mytextColor="#FFFFFF"
-            app:myprogressType="dots"
             app:mycornerRadius="@dimen/_32sdp"
-            android:textSize="@dimen/_12ssp" />
+            app:myloading="false"
+            app:myprogressColor="@color/white"
+            app:myprogressType="dots"
+            app:mystyleButton="normal"
+            app:mytext="Withdraw"
+            app:mytextColor="#FFFFFF"
+            app:mytextSize="@dimen/_13sdp" />
     </RelativeLayout>
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/payoutsLayout"
+        android:layout_marginBottom="@dimen/_64sdp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
 
-    <TextView
-        android:id="@+id/tvRecentEarnings"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_22sdp"
-        android:layout_marginTop="@dimen/_22sdp"
-        android:fontFamily="@font/exo_2_bold"
-        android:layout_below="@+id/payoutsLayout"
-        android:text="Recent Earnings"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_18ssp"
-        app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-        app:layout_constraintStart_toEndOf="@+id/ivBack"
-        app:layout_constraintTop_toTopOf="@+id/ivBack" />
+        <ImageView
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="@dimen/_100sdp"
+            android:padding="@dimen/_8sdp"
+            android:src="@drawable/ic_coin_drop"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/euclid_circular_a_bold"
+            android:text="No Earnings!"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_18ssp"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/tvSubTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_64sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:gravity="center"
+            android:text="Got no cash? Use a video or audio call to start earning!"
+            android:textColor="@color/color_gray_light"
+            android:textSize="@dimen/_11ssp"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
 
     <com.airbnb.epoxy.EpoxyRecyclerView
         android:id="@+id/rvEarnings"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/tvRecentEarnings"
+        android:layout_below="@id/payoutsLayout"
         android:layout_marginTop="@dimen/_16sdp" />
 </RelativeLayout>

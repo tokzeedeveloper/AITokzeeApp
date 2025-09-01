@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -41,9 +42,10 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
     private val throttler = Throttler(1000)
     private val paginationThrottler = Throttler(3000)
     val hostList = mutableListOf<UserManager.Host>()
-
     private lateinit var ivBannerMale: ImageView
     private lateinit var ivBannerFemale: ImageView
+    private lateinit var ivAddFund: ImageView
+    private lateinit var llFemale: LinearLayout
 
     companion object {
         @JvmStatic
@@ -61,6 +63,8 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
         swipeRefresh = view.findViewById(R.id.swipeRefresh)
         ivBannerMale = view.findViewById(R.id.ivBannerMale)
         ivBannerFemale = view.findViewById(R.id.ivBannerFemale)
+        llFemale = view.findViewById(R.id.ll_female)
+        ivAddFund = view.findViewById(R.id.iv_add_balance)
 
         swipeRefresh.setOnRefreshListener {
             AnalyticsWrapper.userSwipedToRefresh(true)
@@ -68,12 +72,12 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
         }
 
         BestieApp
-        if (MMKV.defaultMMKV().decodeString(Storage.GENDER, "").equals("male")) {
+        if (!Storage.isFemaleUser()) {
             ivBannerMale.visible()
-            ivBannerFemale.gone()
+            llFemale.gone()
         } else {
             ivBannerMale.gone()
-            ivBannerFemale.visible()
+            llFemale.visible()
         }
 
         /*view.findViewById<ImageView>(R.id.ivHelpCall).setOnClickListener {
@@ -98,6 +102,10 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
           Storage.getAudioPrice().toString() + "/min"
         view.findViewById<TextView>(R.id.tvVideoCallRate).text =
           Storage.getVideoPrice().toString() + "/min"*/
+
+        ivBannerFemale.setOnClickListener {
+            CreateHostActivity.start(requireActivity())
+        }
         initHostsController(view)
         return view
     }

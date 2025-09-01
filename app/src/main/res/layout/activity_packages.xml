@@ -303,13 +303,12 @@
         android:layout_marginTop="@dimen/_10sdp"
         android:layout_marginEnd="@dimen/_64sdp"
         android:layout_marginBottom="@dimen/_16sdp"
-        android:alpha="0.6"
         android:background="@null"
         android:fontFamily="@font/euclid_circular_a_regular"
         android:linksClickable="true"
         android:text="For queries or support, please mail support@bestiecall.com"
         android:textAlignment="center"
-        android:textColor="@color/white"
+        android:textColor="@color/color_gray_light"
         android:textSize="@dimen/_10ssp"
         tools:ignore="HardcodedText" />
 </RelativeLayout>

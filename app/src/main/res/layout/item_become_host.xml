@@ -9,6 +9,7 @@
     android:layout_marginEnd="@dimen/_8sdp"
     android:layout_marginTop="@dimen/_4sdp"
     app:cardCornerRadius="16dp"
+    android:visibility="gone"
     app:cardElevation="4dp"
     app:cardBackgroundColor="@android:color/transparent"
     app:cardUseCompatPadding="true">

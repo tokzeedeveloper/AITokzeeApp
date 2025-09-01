@@ -14,6 +14,7 @@ class SMSBroadcastReceiver : BroadcastReceiver() {
     data class OTP(val otp: String)
 
     override fun onReceive(context: Context, intent: Intent) {
+        shortToast("")
         if (SmsRetriever.SMS_RETRIEVED_ACTION == intent.action) {
             val extras = intent.extras
             val status = extras?.get(SmsRetriever.EXTRA_STATUS) as Status

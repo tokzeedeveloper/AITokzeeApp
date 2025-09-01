@@ -22,7 +22,8 @@
         app:shimmer_ribbon_padding_top="3dp"
         app:shimmer_ribbon_rotation="-45"
         app:shimmer_ribbon_text="Super Saver"
-        app:shimmer_ribbon_textColor="@android:color/black"
+        app:shimmer_ribbon_textSize="4sp"
+        app:shimmer_ribbon_textColor="@color/white"
         app:shimmer_ribbon_textStyle="bold" />
 
     <ImageView

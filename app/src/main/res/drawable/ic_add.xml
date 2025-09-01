@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="23dp"
+    android:height="23dp"
+    android:viewportWidth="23"
+    android:viewportHeight="23">
+  <path
+      android:pathData="M6,0.5L17,0.5A5.5,5.5 0,0 1,22.5 6L22.5,17A5.5,5.5 0,0 1,17 22.5L6,22.5A5.5,5.5 0,0 1,0.5 17L0.5,6A5.5,5.5 0,0 1,6 0.5z"
+      android:fillColor="@color/color_theme"
+      android:fillAlpha="0.12"/>
+  <path
+      android:strokeWidth="1"
+      android:pathData="M6,0.5L17,0.5A5.5,5.5 0,0 1,22.5 6L22.5,17A5.5,5.5 0,0 1,17 22.5L6,22.5A5.5,5.5 0,0 1,0.5 17L0.5,6A5.5,5.5 0,0 1,6 0.5z"
+      android:fillColor="#00000000"
+      android:strokeColor="@color/color_theme"/>
+  <path
+      android:pathData="M16.25,12.094H6.75C6.425,12.094 6.156,11.825 6.156,11.5C6.156,11.175 6.425,10.906 6.75,10.906H16.25C16.575,10.906 16.844,11.175 16.844,11.5C16.844,11.825 16.575,12.094 16.25,12.094Z"
+      android:fillColor="@color/color_theme" />
+  <path
+      android:pathData="M11.5,16.844C11.175,16.844 10.906,16.575 10.906,16.25V6.75C10.906,6.425 11.175,6.156 11.5,6.156C11.825,6.156 12.094,6.425 12.094,6.75V16.25C12.094,16.575 11.825,16.844 11.5,16.844Z"
+      android:fillColor="@color/color_theme" />
+</vector>

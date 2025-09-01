@@ -3,13 +3,48 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:fitsSystemWindows="true"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/color_surface"
+    android:fitsSystemWindows="true">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_oval_bg"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:id="@+id/ivBack"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:src="@drawable/ic_back"
+        tools:ignore="ContentDescription" />
+
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@id/ivBack"
+        android:layout_alignBottom="@id/ivBack"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_toEndOf="@id/ivBack"
+        android:fontFamily="@font/euclid_circular_a_bold"
+        android:gravity="center_vertical"
+        android:text="Super Bestie Profile"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_18ssp"
+        tools:ignore="HardcodedText" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_above="@+id/submitLayout"
         android:layout_height="match_parent"
+        android:layout_above="@+id/btnSubmit"
+        android:layout_below="@id/tvHeader"
+        android:layout_marginTop="@dimen/_16sdp"
         android:fillViewport="true">
 
         <LinearLayout
@@ -19,118 +54,138 @@
             android:fitsSystemWindows="true"
             android:orientation="vertical">
 
-            <RelativeLayout
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_edt_name"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:ignore="UselessParent">
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:textColorHint="@color/off_white"
+                app:boxBackgroundColor="@color/color_gray_dark"
+                app:boxCornerRadiusBottomEnd="@dimen/_24sdp"
+                app:boxCornerRadiusBottomStart="@dimen/_24sdp"
+                app:boxCornerRadiusTopEnd="@dimen/_24sdp"
+                app:boxCornerRadiusTopStart="@dimen/_24sdp"
+                app:boxStrokeColor="@color/color_focus_selector"
+                app:boxStrokeErrorColor="@color/color_red"
+                app:endIconMode="clear_text"
+                app:errorIconTint="@color/color_red"
+                app:errorTextColor="@color/color_red">
 
-                <ImageView
-                    android:id="@+id/ivBack"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:layout_marginStart="32dp"
-                    android:layout_marginTop="@dimen/_20sdp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/round_arrow_back_ios_new_24" />
-
-                <TextView
-                    android:id="@+id/tvHeader"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginTop="@dimen/_16sdp"
-                    android:layout_toEndOf="@+id/ivBack"
-                    android:fontFamily="@font/exo_2_bold"
-                    android:text="Super Bestie Profile"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/ti_edt_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_46sdp"
+                    android:fontFamily="@font/euclid_circular_a_regular"
+                    android:hint="Enter your name"
+                    android:inputType="textCapSentences"
+                    android:maxLength="50"
+                    android:paddingHorizontal="@dimen/_20sdp"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_18ssp"
-                    app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-                    app:layout_constraintStart_toEndOf="@+id/ivBack"
-                    app:layout_constraintTop_toTopOf="@+id/ivBack" />
-            </RelativeLayout>
+                    android:textSize="@dimen/_14ssp"
+                    tools:ignore="HardcodedText" />
 
-            <EditText
-                android:id="@+id/edtHostName"
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_edt_age"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_30sdp"
-                android:layout_marginTop="@dimen/_32sdp"
-                android:layout_marginEnd="@dimen/_32sdp"
-                android:alpha="0.8"
-                android:background="@null"
-                android:backgroundTint="@color/off_white"
-                android:drawableStart="@drawable/round_account_circle_24"
-                android:drawablePadding="@dimen/_8sdp"
-                android:fontFamily="@font/exo_2"
-                android:hint="Enter Your Name"
-                android:inputType="textCapWords"
-                android:maxLength="20"
-                android:singleLine="true"
-                android:textColor="@color/white"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_8sdp"
                 android:textColorHint="@color/off_white"
-                android:textSize="@dimen/_14ssp" />
+                app:boxBackgroundColor="@color/color_gray_dark"
+                app:boxCornerRadiusBottomEnd="@dimen/_24sdp"
+                app:boxCornerRadiusBottomStart="@dimen/_24sdp"
+                app:boxCornerRadiusTopEnd="@dimen/_24sdp"
+                app:boxCornerRadiusTopStart="@dimen/_24sdp"
+                app:boxStrokeColor="@color/color_focus_selector"
+                app:boxStrokeErrorColor="@color/color_red"
+                app:endIconMode="clear_text"
+                app:errorIconTint="@color/color_red"
+                app:errorTextColor="@color/color_red">
 
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/ti_edt_age"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_46sdp"
+                    android:fontFamily="@font/euclid_circular_a_regular"
+                    android:hint="Enter your age"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:paddingHorizontal="@dimen/_20sdp"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_14ssp"
+                    tools:ignore="HardcodedText" />
 
-            <EditText
-                android:id="@+id/edtAge"
-                android:layout_width="match_parent"
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/tvVoiceSample"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_30sdp"
-                android:layout_marginTop="@dimen/_24sdp"
-                android:layout_marginEnd="@dimen/_32sdp"
-                android:drawableStart="@drawable/baseline_calendar_month_24"
-                android:alpha="0.8"
-                android:background="@null"
-                android:backgroundTint="@color/off_white"
-                android:drawablePadding="@dimen/_8sdp"
-                android:fontFamily="@font/exo_2"
-                android:hint="Your Age"
-                android:inputType="phone"
-                android:maxLength="2"
-                android:singleLine="true"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:fontFamily="@font/euclid_circular_a_regular"
+                android:text="Record your Voice Sample"
                 android:textColor="@color/white"
-                android:textColorHint="@color/off_white"
-                android:textSize="@dimen/_14ssp" />
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvRecordAudio"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_46sdp"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/selector_bg_default"
+                android:fontFamily="@font/euclid_circular_a_regular"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingVertical="@dimen/_8sdp"
+                android:text="Record Audio"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                app:drawableEndCompat="@drawable/ic_mike"
+                tools:ignore="HardcodedText" />
 
             <TextView
                 android:id="@+id/tvPhoneNumber"
                 android:layout_width="match_parent"
-                android:visibility="gone"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_30sdp"
-                android:layout_marginTop="@dimen/_24sdp"
-                android:layout_marginEnd="@dimen/_32sdp"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_20sdp"
                 android:alpha="0.8"
                 android:background="@null"
                 android:drawableStart="@drawable/ic_call"
                 android:drawablePadding="@dimen/_8sdp"
-                android:fontFamily="@font/exo_2"
+                android:fontFamily="@font/euclid_circular_a_regular"
                 android:maxLength="10"
                 android:singleLine="true"
+                android:drawableTint="@color/white"
                 android:text="9988776655"
                 android:textColor="@color/white"
                 android:textColorHint="@color/off_white"
-                android:textSize="@dimen/_14ssp" />
-
+                android:textSize="@dimen/_14ssp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/tvHeaderLanguage"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_32sdp"
-                android:layout_marginTop="@dimen/_26sdp"
-                android:layout_marginEnd="@dimen/_32sdp"
-                android:alpha="0.6"
-                android:fontFamily="@font/exo_2"
-                android:text="Choose your language"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:fontFamily="@font/euclid_circular_a_regular"
+                android:text="Choose your Language"
                 android:textColor="@color/white"
-                android:textSize="@dimen/_12ssp" />
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="HardcodedText" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_32sdp"
+                android:layout_marginHorizontal="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_4sdp"
                 android:orientation="horizontal">
 
@@ -151,168 +206,178 @@
                             android:id="@+id/cbTamil"
                             style="@style/Widget.MaterialComponents.Chip.Filter"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/_56sdp"
+                            android:drawableTint="@color/color_theme"
                             android:text="Tamil"
-                            android:visibility="gone"
                             android:textAppearance="@style/interestChips"
-                            app:chipBackgroundColor="@color/bg_chip_state_list"
-                            app:chipCornerRadius="@dimen/_16sdp"
+                            android:textColor="@color/white"
+                            android:visibility="gone"
+                            app:checkedIcon="@drawable/round_check_circle_24"
+                            app:checkedIconTint="@color/color_theme"
+                            app:chipBackgroundColor="@color/color_gray_dark"
+                            app:chipCornerRadius="@dimen/_8sdp"
                             app:chipEndPadding="@dimen/_8sdp"
-                            app:chipSpacingVertical="14dp"
-                            app:chipStartPadding="@dimen/_8sdp" />
+                            app:chipStartPadding="@dimen/_8sdp"
+                            app:chipStrokeColor="@color/color_focus_selector"
+                            app:chipStrokeWidth="1dp"
+                            tools:ignore="HardcodedText" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/cbTelugu"
                             style="@style/Widget.MaterialComponents.Chip.Filter"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/_56sdp"
+                            android:drawableTint="@color/color_theme"
                             android:text="Telugu"
-                            android:visibility="gone"
                             android:textAppearance="@style/interestChips"
-                            app:chipBackgroundColor="@color/bg_chip_state_list"
-                            app:chipCornerRadius="@dimen/_16sdp"
+                            android:textColor="@color/white"
+                            android:visibility="gone"
+                            app:checkedIcon="@drawable/round_check_circle_24"
+                            app:checkedIconTint="@color/color_theme"
+                            app:chipBackgroundColor="@color/color_gray_dark"
+                            app:chipCornerRadius="@dimen/_8sdp"
                             app:chipEndPadding="@dimen/_8sdp"
-                            app:chipSpacingVertical="14dp"
-                            app:chipStartPadding="@dimen/_8sdp" />
+                            app:chipStartPadding="@dimen/_8sdp"
+                            app:chipStrokeColor="@color/color_focus_selector"
+                            app:chipStrokeWidth="1dp"
+                            tools:ignore="HardcodedText" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/cbMalayalam"
                             style="@style/Widget.MaterialComponents.Chip.Filter"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/_56sdp"
+                            android:drawableTint="@color/color_theme"
                             android:text="Malayalam"
-                            android:visibility="gone"
                             android:textAppearance="@style/interestChips"
-                            app:chipBackgroundColor="@color/bg_chip_state_list"
-                            app:chipCornerRadius="@dimen/_16sdp"
+                            android:textColor="@color/white"
+                            android:visibility="gone"
+                            app:checkedIcon="@drawable/round_check_circle_24"
+                            app:checkedIconTint="@color/color_theme"
+                            app:chipBackgroundColor="@color/color_gray_dark"
+                            app:chipCornerRadius="@dimen/_8sdp"
                             app:chipEndPadding="@dimen/_8sdp"
-                            app:chipSpacingVertical="14dp"
-                            app:chipStartPadding="@dimen/_8sdp" />
+                            app:chipStartPadding="@dimen/_8sdp"
+                            app:chipStrokeColor="@color/color_focus_selector"
+                            app:chipStrokeWidth="1dp"
+                            tools:ignore="HardcodedText" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/cbKannada"
                             style="@style/Widget.MaterialComponents.Chip.Filter"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:visibility="gone"
+                            android:layout_height="@dimen/_56sdp"
+                            android:drawableTint="@color/color_theme"
                             android:text="Kannada"
                             android:textAppearance="@style/interestChips"
-                            app:chipBackgroundColor="@color/bg_chip_state_list"
-                            app:chipCornerRadius="@dimen/_16sdp"
+                            android:textColor="@color/white"
+                            android:visibility="gone"
+                            app:checkedIcon="@drawable/round_check_circle_24"
+                            app:checkedIconTint="@color/color_theme"
+                            app:chipBackgroundColor="@color/color_gray_dark"
+                            app:chipCornerRadius="@dimen/_8sdp"
                             app:chipEndPadding="@dimen/_8sdp"
-                            app:chipSpacingVertical="14dp"
-                            app:chipStartPadding="@dimen/_8sdp" />
+                            app:chipStartPadding="@dimen/_8sdp"
+                            app:chipStrokeColor="@color/color_focus_selector"
+                            app:chipStrokeWidth="1dp"
+                            tools:ignore="HardcodedText" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/cbHindi"
                             style="@style/Widget.MaterialComponents.Chip.Filter"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/_56sdp"
+                            android:drawableTint="@color/color_theme"
                             android:text="Hindi"
+                            android:textAppearance="@style/interestChips"
+                            android:textColor="@color/white"
                             android:visibility="gone"
-                            app:chipBackgroundColor="@color/bg_chip_state_list"
-                            app:chipCornerRadius="@dimen/_16sdp"
+                            app:checkedIcon="@drawable/round_check_circle_24"
+                            app:checkedIconTint="@color/color_theme"
+                            app:chipBackgroundColor="@color/color_gray_dark"
+                            app:chipCornerRadius="@dimen/_8sdp"
                             app:chipEndPadding="@dimen/_8sdp"
-                            app:chipSpacingVertical="14dp"
-                            app:chipStartPadding="@dimen/_8sdp" />
+                            app:chipStartPadding="@dimen/_8sdp"
+                            app:chipStrokeColor="@color/color_focus_selector"
+                            app:chipStrokeWidth="1dp"
+                            tools:ignore="HardcodedText" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/cbGujurati"
                             style="@style/Widget.MaterialComponents.Chip.Filter"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/_56sdp"
+                            android:drawableTint="@color/color_theme"
                             android:text="Gujurati"
-                            android:visibility="gone"
                             android:textAppearance="@style/interestChips"
-                            app:chipBackgroundColor="@color/bg_chip_state_list"
-                            app:chipCornerRadius="@dimen/_16sdp"
+                            android:textColor="@color/white"
+                            android:visibility="gone"
+                            app:checkedIcon="@drawable/round_check_circle_24"
+                            app:checkedIconTint="@color/color_theme"
+                            app:chipBackgroundColor="@color/color_gray_dark"
+                            app:chipCornerRadius="@dimen/_8sdp"
                             app:chipEndPadding="@dimen/_8sdp"
-                            app:chipSpacingVertical="14dp"
-                            app:chipStartPadding="@dimen/_8sdp" />
+                            app:chipStartPadding="@dimen/_8sdp"
+                            app:chipStrokeColor="@color/color_focus_selector"
+                            app:chipStrokeWidth="1dp"
+                            tools:ignore="HardcodedText" />
 
                     </com.google.android.material.chip.ChipGroup>
 
                 </HorizontalScrollView>
 
-
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tvHeaderAvatar"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_32sdp"
+                android:layout_marginHorizontal="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_20sdp"
-                android:layout_marginEnd="@dimen/_32sdp"
-                android:alpha="0.6"
-                android:fontFamily="@font/exo_2"
-                android:text="Choose your avatar"
+                android:fontFamily="@font/euclid_circular_a_regular"
+                android:text="Choose your Avatar"
                 android:textColor="@color/white"
-                android:textSize="@dimen/_12ssp" />
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="HardcodedText" />
 
             <com.airbnb.epoxy.EpoxyRecyclerView
                 android:id="@+id/rvHosts"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_28sdp"
+                android:layout_marginStart="@dimen/_12sdp"
                 android:layout_marginTop="@dimen/_4sdp"
-                android:layout_marginEnd="@dimen/_32sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
                 android:orientation="horizontal"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
-            <TextView
-                android:id="@+id/tvVoiceSample"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_32sdp"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:layout_marginEnd="@dimen/_32sdp"
-                android:alpha="0.6"
-                android:fontFamily="@font/exo_2"
-                android:text="Record your voice sample"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_12ssp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipRecordAudio"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_32sdp"
-                    android:layout_marginTop="@dimen/_8sdp"
-                    android:text="Record Audio"
-                    android:textAppearance="@style/interestChips"
-                    app:chipBackgroundColor="@color/bg_chip_state_list"
-                    app:chipCornerRadius="@dimen/_16sdp"
-                    app:chipEndPadding="@dimen/_8sdp"
-                    app:chipSpacingVertical="14dp"
-                    app:chipStartPadding="@dimen/_8sdp" />
-
                 <RelativeLayout
                     android:id="@+id/savedVoiceSampleLayout"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_24sdp"
+                    android:layout_height="@dimen/_46sdp"
                     android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginTop="@dimen/_4sdp"
-                    android:layout_marginEnd="@dimen/_16sdp"
-                    android:background="@drawable/call_circular_border_shape"
-                    android:visibility="gone">
+                    android:layout_margin="@dimen/_16sdp"
+                    android:layout_marginBottom="@dimen/_16sdp"
+                    android:background="@drawable/selector_bg_default"
+                    android:paddingHorizontal="@dimen/_16sdp"
+                    android:paddingVertical="@dimen/_10sdp"
+                    android:visibility="gone"
+                    tools:ignore="UselessParent">
 
                     <TextView
                         android:id="@+id/tvSavedVoiceSample"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:layout_marginStart="@dimen/_8sdp"
-                        android:fontFamily="@font/exo_2"
-                        android:text="Play your sample"
+                        android:fontFamily="@font/euclid_circular_a_regular"
+                        android:text="Play your Sample"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/_10ssp" />
+                        android:textSize="@dimen/_12ssp"
+                        tools:ignore="HardcodedText" />
 
                     <ImageView
                         android:id="@+id/ivPlay"
@@ -327,31 +392,22 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <LinearLayout
-        android:id="@+id/submitLayout"
+    <com.bestiecall.ButtonLoading
+        android:id="@+id/btnSubmit"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/_48sdp"
         android:layout_alignParentBottom="true"
-        android:orientation="vertical">
-
-        <com.bestiecall.ButtonLoading
-            android:id="@+id/btnSubmit"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_48sdp"
-            android:layout_gravity="center"
-            app:mystyleButton="normal"
-            android:layout_marginStart="@dimen/_32sdp"
-            android:layout_marginTop="@dimen/_24sdp"
-            android:layout_marginEnd="@dimen/_32sdp"
-            android:layout_marginBottom="@dimen/_16sdp"
-            app:mycolorBackground="#298DFF"
-            app:mytext="Submit"
-            app:myloading="false"
-            app:mytextSize="@dimen/_13sdp"
-            app:myprogressColor="@color/white"
-            app:mytextColor="#FFFFFF"
-            app:myprogressType="dots"
-            app:mycornerRadius="@dimen/_32sdp"
-            android:textSize="@dimen/_12ssp" />
-    </LinearLayout>
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/_16sdp"
+        android:textSize="@dimen/_12ssp"
+        app:mycolorBackground="#7F39FB"
+        app:mycolorStroke="#7F39FB"
+        app:mycornerRadius="@dimen/_32sdp"
+        app:myloading="false"
+        app:myprogressColor="@color/white"
+        app:myprogressType="dots"
+        app:mystyleButton="normal"
+        app:mytext="Submit"
+        app:mytextColor="#FFFFFF"
+        app:mytextSize="@dimen/_13sdp" />
 </RelativeLayout>

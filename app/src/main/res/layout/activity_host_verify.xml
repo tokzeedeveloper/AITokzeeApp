@@ -5,31 +5,102 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".HostVerifyActivity">
+    android:background="@color/color_surface">
 
-    <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/lottieAnimationView"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_500sdp"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="true"
-        app:lottie_rawRes="@raw/verify_host" />
+    <ImageView
+        android:id="@+id/ivBack"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:src="@drawable/ic_back"
+        tools:ignore="ContentDescription" />
 
-    <TextView
-        android:id="@+id/offerSubHeader"
+    <ImageView
+        android:id="@+id/ivIcon"
+        android:layout_width="@dimen/_80sdp"
+        android:layout_height="@dimen/_80sdp"
+        android:layout_below="@id/ivBack"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/_32sdp"
+        android:src="@drawable/icon_pin"
+        tools:ignore="ContentDescription" />
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="@dimen/_200sdp"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:fontFamily="@font/exo_2_medium"
-        android:layout_centerInParent="true"
-        android:gravity="center"
-        android:text="Profile under verification, please check after sometime!"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_16ssp" />
+        android:layout_above="@id/tvContact"
+        android:layout_below="@id/ivIcon"
+        android:background="@color/color_surface">
 
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginHorizontal="@dimen/_24sdp"
+            android:layout_marginTop="@dimen/_80sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            android:fontFamily="@font/euclid_circular_a_medium"
+            android:gravity="center"
+            android:linksClickable="true"
+            android:text="Under Verification!"
+            android:textColor="@color/color_theme"
+            android:textSize="@dimen/_16ssp"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/offerSubHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvStatus"
+            android:layout_centerHorizontal="true"
+            android:layout_marginHorizontal="@dimen/_32sdp"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:gravity="center"
+            android:linksClickable="true"
+            android:text="Profile Under Verification,\nPlease check after sometime!"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10ssp"
+            tools:ignore="HardcodedText" />
+
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tvContact"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginHorizontal="@dimen/_32sdp"
+        android:layout_marginBottom="@dimen/_48sdp"
+        android:fontFamily="@font/euclid_circular_a_regular"
+        android:gravity="center"
+        android:linksClickable="true"
+        android:text="@string/help"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_10ssp"
+        tools:ignore="HardcodedText" />
+
+    <com.bestiecall.ButtonLoading
+        android:id="@+id/btnClose"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_48sdp"
+        android:layout_alignParentBottom="true"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/_16sdp"
+        android:textSize="@dimen/_12ssp"
+        android:visibility="gone"
+        app:mycolorBackground="#7F39FB"
+        app:mycolorStroke="#7F39FB"
+        app:mycornerRadius="@dimen/_32sdp"
+        app:myloading="false"
+        app:myprogressColor="@color/white"
+        app:myprogressType="dots"
+        app:mystyleButton="normal"
+        app:mytext="Close"
+        app:mytextColor="#FFFFFF"
+        app:mytextSize="@dimen/_13sdp" />
 
 </RelativeLayout>

@@ -1,75 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:background="@color/common_background"
-    android:layout_height="@dimen/_400sdp">
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet">
 
-    <View
-        android:background="@color/accent"
-        android:layout_width="match_parent"
-        android:layout_height="2dp"/>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_300sdp"
-        android:layout_alignParentBottom="true"
-        android:background="@drawable/gradient_overlay" />
-
-    <TextView
-        android:id="@+id/offerHeader"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:fontFamily="@font/exo_2_bold"
-        android:gravity="center"
-        android:text="Become Super Bestie"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_22ssp" />
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/offerSubHeader"
+        <TextView
+            android:id="@+id/offerHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:fontFamily="@font/euclid_circular_a_bold"
+            android:gravity="center"
+            android:text="Become a Super Bestie!"
+            android:textColor="@color/color_theme"
+            android:textSize="@dimen/_22ssp"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/offerSubHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:gravity="center"
+            android:text="LIMITED TIME OFFER"
+            android:textColor="@color/color_gray_light"
+            android:textSize="@dimen/_12ssp"
+            tools:ignore="HardcodedText" />
+
+        <ImageView
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_bestie"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/tvCoinAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/euclid_circular_a_bold"
+            android:gravity="center"
+            android:text="₹2,00,000"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_20ssp"
+            tools:ignore="HardcodedText" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/tvInitialPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="@font/euclid_circular_a_regular"
+                android:gravity="center"
+                android:text="Per Month"
+                android:textColor="@color/color_gray_light"
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="HardcodedText" />
+
+        </LinearLayout>
+
+        <com.bestiecall.ButtonLoading
+            android:id="@+id/btnBecomeHost"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            android:textSize="@dimen/_12ssp"
+            app:mycolorBackground="#7F39FB"
+            app:mycolorStroke="#7F39FB"
+            app:mycornerRadius="@dimen/_32sdp"
+            app:myloading="false"
+            app:myprogressColor="@color/white"
+            app:myprogressType="dots"
+            app:mystyleButton="normal"
+            app:mytext="Start Now"
+            app:mytextColor="#FFFFFF"
+            app:mytextSize="@dimen/_13sdp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/color_surface" />
+    </LinearLayout>
+
+    <ImageView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_4sdp"
-        android:layout_below="@+id/offerHeader"
-        android:fontFamily="@font/exo_2"
-        android:gravity="center"
-        android:text="Start earning money by becoming a Super Bestie"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_13ssp" />
+        android:layout_marginStart="@dimen/_120sdp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_eclipse_left"
+        tools:ignore="ContentDescription" />
 
-    <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/lottieAnimationView"
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_150sdp"
-        android:layout_centerInParent="true"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="false"
-        app:lottie_rawRes="@raw/super_bestie_animation" />
-
-    <com.bestiecall.ButtonLoading
-        android:id="@+id/btnBecomeHost"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_48sdp"
-        android:layout_gravity="center"
-        app:mystyleButton="normal"
-        android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_48sdp"
         android:layout_marginEnd="@dimen/_32sdp"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="@dimen/_16sdp"
-        app:mycolorBackground="#298DFF"
-        app:mytext="Become Super Bestie"
-        app:myloading="false"
-        app:mytextSize="@dimen/_13sdp"
-        app:myprogressColor="@color/white"
-        app:mytextColor="#FFFFFF"
-        app:myprogressType="dots"
-        app:mycornerRadius="@dimen/_32sdp"
-        android:textSize="@dimen/_12ssp" />
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_eclipse_center"
+        tools:ignore="ContentDescription" />
 
 </RelativeLayout>

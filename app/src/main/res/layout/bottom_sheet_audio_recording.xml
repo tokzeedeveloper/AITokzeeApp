@@ -1,89 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/_300sdp"
-    android:background="@color/common_background"
-    xmlns:tools="http://schemas.android.com/tools">
-
-    <View
-        android:background="@color/accent"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"/>
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet">
 
     <ImageView
         android:id="@+id/ivClose"
-        android:visibility="visible"
-        android:src="@drawable/baseline_cancel_24"
-        android:layout_alignParentEnd="true"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
         android:layout_width="@dimen/_18sdp"
-        android:layout_height="@dimen/_18sdp"/>
-
-    <TextView
-        android:id="@+id/voiceSampleHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/exo_2_black"
-        android:gravity="start"
-        android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        tools:text="अपना परिचय रिकॉर्ड करें"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_11ssp" />
-
-    <TextView
-        android:id="@+id/voiceSampleQuestion"
-        android:layout_below="@+id/voiceSampleHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/exo_2"
-        android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_12sdp"
-        android:layout_marginEnd="@dimen/_64sdp"
-        android:gravity="start"
-        tools:text="मान लीजिए कि आप किसी नए व्यक्ति से अपना परिचय करा रहे हैं। अपने बारे में थोड़ा बताइए, जैसे आपका पसंदीदा शौक या कोई मजेदार तथ्य।"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_11ssp" />
-
-    <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/lottieAnimationView"
-        android:layout_below="@+id/voiceSampleQuestion"
-        android:layout_above="@+id/recordLayout"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="true"
-        android:visibility="invisible"
-        app:lottie_speed="1"
-        app:lottie_rawRes="@raw/record" />
+        android:layout_height="@dimen/_18sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="@dimen/_16sdp"
+        android:src="@drawable/baseline_cancel_24"
+        android:visibility="visible"
+        app:tint="@color/color_theme"
+        tools:ignore="ContentDescription" />
 
     <LinearLayout
-        android:id="@+id/recordLayout"
         android:layout_width="match_parent"
-        android:layout_alignParentBottom="true"
-        android:orientation="horizontal"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btnStartRecord"
-            android:text="Record"
-            android:layout_weight=".8"
-            android:layout_marginStart="@dimen/_24sdp"
-            android:layout_marginEnd="@dimen/_24sdp"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:layout_marginBottom="@dimen/_32sdp"
-            android:textAllCaps="true"
-            android:backgroundTint="@color/accent"
-            android:textColor="@color/white"
-            android:fontFamily="@font/exo_2_medium"
+        <TextView
+            android:id="@+id/voiceSampleHeader"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginEnd="@dimen/_32sdp"
+            android:fontFamily="@font/euclid_circular_a_bold"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14ssp"
+            tools:ignore="HardcodedText"
+            tools:text="अपना परिचय रिकॉर्ड करें" />
+
+        <TextView
+            android:id="@+id/voiceSampleQuestion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:text="Congratulations! You have been\nawarded 100 free coins."
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp"
+            tools:ignore="HardcodedText"
+            tools:text="मान लीजिए कि आप किसी नए व्यक्ति से अपना परिचय करा रहे हैं। अपने बारे में थोड़ा बताइए, जैसे आपका पसंदीदा शौक या कोई मजेदार तथ्य।" />
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieAnimationView"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginVertical="@dimen/_8sdp"
+            android:visibility="invisible"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            app:lottie_rawRes="@raw/record"
+            app:lottie_speed="1" />
+
+        <com.bestiecall.ButtonLoading
+            android:id="@+id/btnStartRecord"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            android:textSize="@dimen/_12ssp"
+            app:mycolorBackground="#7F39FB"
+            app:mycolorStroke="#7F39FB"
+            app:mycornerRadius="@dimen/_32sdp"
+            app:myloading="false"
+            app:myprogressColor="@color/white"
+            app:myprogressType="dots"
+            app:mystyleButton="normal"
+            app:mytext="Record"
+            app:mytextColor="#FFFFFF"
+            app:mytextSize="@dimen/_13sdp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/color_surface" />
 
     </LinearLayout>
 
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_120sdp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_eclipse_left"
+        tools:ignore="ContentDescription" />
 
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_48sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/ic_eclipse_center"
+        tools:ignore="ContentDescription" />
 </RelativeLayout>
