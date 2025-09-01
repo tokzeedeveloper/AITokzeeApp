@@ -38,7 +38,7 @@
         android:layout_marginTop="@dimen/_8sdp"
         android:fontFamily="@font/euclid_circular_a_regular"
         android:gravity="center"
-        android:text="We’ll match you with a Buddy based on the language you Speak"
+        android:text="We’ll match you with a Bestie based on the language you speak"
         android:textColor="@color/color_gray_light"
         android:textSize="@dimen/_11ssp"
         tools:ignore="HardcodedText" />

@@ -207,9 +207,9 @@
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/_8sdp"
             android:enabled="false"
-            android:fontFamily="@font/euclid_circular_a_regular"
             android:textColor="@color/white"
             android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
             tools:ignore="HardcodedText"
             tools:text="Resend OTP" />
 

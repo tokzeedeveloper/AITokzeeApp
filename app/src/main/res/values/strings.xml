@@ -3,7 +3,7 @@
     <string name="continue_text">Continue</string>
     <string name="terms_and_conditions">By continuing, you agree to our Terms of Service and Privacy Policy.</string>
     <string name="login_welcome_text">Make new friends on \n Audio &amp; Video calls</string>
-    <string name="resend_code"><font color='#7F39FB'><u>Resend OTP</u></font></string>
+    <string name="resend_code">Resend OTP</string>
     <string name="help">For any queries please contact <b><font color='#7F39FB'>+91 8946020616</font></b></string>
     <string name="usage_audio_video">Audio <font color="#7F39FB">10/Min</font>,  Video <font color="#7F39FB">20/Min</font></string>
 </resources>

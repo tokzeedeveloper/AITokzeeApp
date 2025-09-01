@@ -34,10 +34,18 @@ abstract class PackageItemView : EpoxyModelWithHolder<PackageItemView.Holder>() 
         holder.tvFinalPrice.text = "\u20B9${packageItem.final_price}"
 
         if (packageItem.save_text.isEmpty()) {
+            holder.tvSaver.visibility = View.GONE
+        } else {
+            holder.tvSaver.visibility = View.VISIBLE
+            holder.tvSaver.text = packageItem.save_text
+        }
+
+        if (packageItem.initial_price == 0) {
             holder.tvInitialPrice.visibility = View.GONE
         } else {
             holder.tvInitialPrice.visibility = View.VISIBLE
-            holder.tvSaver.text = packageItem.save_text
+            holder.tvInitialPrice.text = "\u20B9" + packageItem.initial_price
+            holder.tvInitialPrice.showStrikeThrough(true)
         }
 
         if (packageItem.highlight_text.isNotEmpty()) {
@@ -51,27 +59,9 @@ abstract class PackageItemView : EpoxyModelWithHolder<PackageItemView.Holder>() 
 
         holder.ivCoinImage.setImageResource(packageItem.getImageDrawable())
 
-        holder.tvInitialPrice.text = "\u20B9" + calculateActualPrice(
-            packageItem.final_price, packageItem.save_text
-        ).toInt().toString()
-        holder.tvInitialPrice.showStrikeThrough(true)
+
 
         holder.root.setOnClickListener(onClickListener)
-    }
-
-    fun calculateActualPrice(sellingPrice: Int, discountPercent: String): Double {
-        try {
-            val regex = Regex("\\d+")
-            val match = regex.find(discountPercent)
-            val discount = match?.value?.toIntOrNull() ?: 0
-            return if (discount in 1..99) {
-                sellingPrice.toDouble() * 100 / (100 - discount)
-            } else {
-                sellingPrice.toDouble()
-            }
-        } catch (_: Exception) {
-        }
-        return 0.0
     }
 
 

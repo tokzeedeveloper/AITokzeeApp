@@ -12,15 +12,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <ImageView
-            android:id="@+id/ivBannerMale"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:adjustViewBounds="true"
-            android:src="@drawable/img_home_banner"
-            tools:ignore="ContentDescription" />
-
         <LinearLayout
             android:id="@+id/ll_female"
             android:layout_width="match_parent"

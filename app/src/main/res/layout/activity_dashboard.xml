@@ -15,10 +15,10 @@
         android:gravity="center_vertical">
 
         <ImageView
-            android:layout_width="@dimen/_28sdp"
-            android:layout_height="@dimen/_28sdp"
+            android:layout_width="@dimen/_32sdp"
+            android:layout_height="@dimen/_32sdp"
             android:layout_marginStart="@dimen/_16sdp"
-            android:src="@drawable/ic_user_home" />
+            android:src="@drawable/splash_logo" />
 
         <TextView
             android:id="@+id/tvAppName"

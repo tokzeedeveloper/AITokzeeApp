@@ -42,7 +42,6 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
     private val throttler = Throttler(1000)
     private val paginationThrottler = Throttler(3000)
     val hostList = mutableListOf<UserManager.Host>()
-    private lateinit var ivBannerMale: ImageView
     private lateinit var ivBannerFemale: ImageView
     private lateinit var ivAddFund: ImageView
     private lateinit var llFemale: LinearLayout
@@ -61,7 +60,6 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
         progressBar = view.findViewById(R.id.progressBar)
         lottieAnimationViewEmpty = view.findViewById(R.id.lottieAnimationViewEmpty)
         swipeRefresh = view.findViewById(R.id.swipeRefresh)
-        ivBannerMale = view.findViewById(R.id.ivBannerMale)
         ivBannerFemale = view.findViewById(R.id.ivBannerFemale)
         llFemale = view.findViewById(R.id.ll_female)
         ivAddFund = view.findViewById(R.id.iv_add_balance)
@@ -71,12 +69,9 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
             initHosts()
         }
 
-        BestieApp
         if (!Storage.isFemaleUser()) {
-            ivBannerMale.visible()
             llFemale.gone()
         } else {
-            ivBannerMale.gone()
             llFemale.visible()
         }
 
