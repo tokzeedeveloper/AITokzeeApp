@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/ivAppLogo"
         android:layout_margin="@dimen/_84sdp"
-        android:indeterminateTint="@color/white"
+        android:indeterminateTint="@color/color_theme"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
