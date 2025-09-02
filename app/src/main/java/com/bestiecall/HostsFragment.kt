@@ -43,8 +43,6 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
     private val paginationThrottler = Throttler(3000)
     val hostList = mutableListOf<UserManager.Host>()
     private lateinit var ivBannerFemale: ImageView
-    private lateinit var ivAddFund: ImageView
-    private lateinit var llFemale: LinearLayout
 
     companion object {
         @JvmStatic
@@ -61,8 +59,6 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
         lottieAnimationViewEmpty = view.findViewById(R.id.lottieAnimationViewEmpty)
         swipeRefresh = view.findViewById(R.id.swipeRefresh)
         ivBannerFemale = view.findViewById(R.id.ivBannerFemale)
-        llFemale = view.findViewById(R.id.ll_female)
-        ivAddFund = view.findViewById(R.id.iv_add_balance)
 
         swipeRefresh.setOnRefreshListener {
             AnalyticsWrapper.userSwipedToRefresh(true)
@@ -70,9 +66,9 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
         }
 
         if (!Storage.isFemaleUser()) {
-            llFemale.gone()
+            ivBannerFemale.gone()
         } else {
-            llFemale.visible()
+            ivBannerFemale.visible()
         }
 
         /*view.findViewById<ImageView>(R.id.ivHelpCall).setOnClickListener {

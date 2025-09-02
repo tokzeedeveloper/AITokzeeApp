@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.text.HtmlCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.permissionx.guolindev.PermissionX
@@ -29,6 +30,7 @@ import com.bestiecall.app.R
 import com.bestiecall.foregroundService.Actions
 import com.bestiecall.foregroundService.EndlessService
 import com.bestiecall.foregroundService.log
+import com.google.android.material.materialswitch.MaterialSwitch
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -39,11 +41,11 @@ import www.sanju.motiontoast.MotionToastStyle
 class HostDashboard : AppCompatActivity() {
 
   lateinit var tvName: TextView
-  lateinit var availableSwitchAudio: SwitchCompat
-  lateinit var availableSwitchVideo: SwitchCompat
+  lateinit var availableSwitchAudio: MaterialSwitch
+  lateinit var availableSwitchVideo: MaterialSwitch
   lateinit var tvTotalTalkTimeInSec: TextView
-  lateinit var availableSwitchTextAudio: TextView
-  lateinit var availableSwitchTextVideo: TextView
+  //lateinit var availableSwitchTextAudio: TextView
+  //lateinit var availableSwitchTextVideo: TextView
   lateinit var tvAvailabilityHintAudio: TextView
   lateinit var tvAvailabilityHintVideo: TextView
   lateinit var tvWallet: TextView
@@ -102,8 +104,8 @@ class HostDashboard : AppCompatActivity() {
     tvTotalTalkTimeInSec = findViewById(R.id.tvTotalTalkTimeInSec)
     tvAvailabilityHintAudio = findViewById(R.id.tvAvailabilityHintAudio)
     tvAvailabilityHintVideo = findViewById(R.id.tvAvailabilityHintVideo)
-    availableSwitchTextAudio = findViewById(R.id.availableSwitchTextAudio)
-    availableSwitchTextVideo = findViewById(R.id.availableSwitchTextVideo)
+    //availableSwitchTextAudio = findViewById(R.id.availableSwitchTextAudio)
+    //availableSwitchTextVideo = findViewById(R.id.availableSwitchTextVideo)
     callHistoryLayout = findViewById(R.id.callHistoryLayout)
     payoutsLayout = findViewById(R.id.payoutsLayout)
     tvWallet = findViewById(R.id.tvWallet)
@@ -426,8 +428,15 @@ class HostDashboard : AppCompatActivity() {
         updateVideoAvailability(host.videoEnabled)
 
         tvTotalTalkTimeInSec.text = host.getTalkTimeInMin()
-        tvAvailabilityHintAudio.text = "Audio - ₹${host.audioPrice}/min"
-        tvAvailabilityHintVideo.text = "Video - ₹${host.videoPrice}/min"
+        val priceColor = String.format("#%06X", 0xFFFFFF and getColor(R.color.color_theme))
+        tvAvailabilityHintAudio.text = HtmlCompat.fromHtml(
+          "Audio <font color='$priceColor'>₹${host.audioPrice}/min, </font>",
+          HtmlCompat.FROM_HTML_MODE_LEGACY
+        )
+        tvAvailabilityHintVideo.text = HtmlCompat.fromHtml(
+          "Video <font color='$priceColor'>₹${host.videoPrice}/min</font>",
+          HtmlCompat.FROM_HTML_MODE_LEGACY
+        )
 
         audioPrice = host.audioPrice.toString()
         videoPrice = host.videoPrice.toString()
@@ -452,11 +461,11 @@ class HostDashboard : AppCompatActivity() {
   private fun updateAudioAvailability(isAvailable: Boolean) {
     lifecycleScope.launch {
       if (isAvailable) {
-        availableSwitchTextAudio.text = "Online"
+        //availableSwitchTextAudio.text = "Online"
         availableSwitchAudio.isChecked = true
         startForegroundService()
       } else {
-        availableSwitchTextAudio.text = "Off"
+        //availableSwitchTextAudio.text = "Off"
         availableSwitchAudio.isChecked = false
 
         if (!availableSwitchAudio.isChecked && !availableSwitchVideo.isChecked) {
@@ -469,11 +478,11 @@ class HostDashboard : AppCompatActivity() {
   private fun updateVideoAvailability(isAvailable: Boolean) {
     lifecycleScope.launch {
       if (isAvailable) {
-        availableSwitchTextVideo.text = "Online"
+        //availableSwitchTextVideo.text = "Online"
         availableSwitchVideo.isChecked = true
         startForegroundService()
       } else {
-        availableSwitchTextVideo.text = "Off"
+        //availableSwitchTextVideo.text = "Off"
         availableSwitchVideo.isChecked = false
 
         if (!availableSwitchAudio.isChecked && !availableSwitchVideo.isChecked) {
