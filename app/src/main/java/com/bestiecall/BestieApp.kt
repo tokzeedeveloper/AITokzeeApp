@@ -244,14 +244,14 @@ class BestieApp : Application(), LifecycleObserver {
 
                 // 1. Appwrite Account (delete all sessions)
                 try {
-                    BestieApp.account.deleteSessions()
+                    account.deleteSessions()
                 } catch (e: Exception) {
                     Timber.e(e, "❌ Account clear failed")
                 }
 
                 // 2. Clear App Database (Room)
                 try {
-                    BestieApp.bestieDatabase.clearAllTables()
+                    bestieDatabase.clearAllTables()
                     Timber.i("✅ Local DB cleared")
                 } catch (e: Exception) {
                     Timber.e(e, "❌ DB clear failed")

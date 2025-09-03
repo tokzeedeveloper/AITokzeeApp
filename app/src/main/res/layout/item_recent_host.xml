@@ -5,12 +5,11 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/_8sdp"
-    android:layout_marginEnd="@dimen/_8sdp"
-    app:cardBackgroundColor="@color/host_card_background"
+    android:layout_marginHorizontal="@dimen/_8sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    app:cardBackgroundColor="@color/color_gray_dark"
     app:cardCornerRadius="16dp"
-    app:cardElevation="4dp"
-    app:cardUseCompatPadding="true">
+    app:cardElevation="2dp">
 
     <RelativeLayout
         android:id="@+id/carouselRoot"
@@ -19,11 +18,11 @@
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivHostImage"
-            android:layout_width="@dimen/_36sdp"
-            android:layout_height="@dimen/_36sdp"
-            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_width="@dimen/_56sdp"
+            android:layout_height="@dimen/_56sdp"
             android:layout_centerVertical="true"
             android:layout_marginStart="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_16sdp"
             app:shapeAppearanceOverlay="@style/roundedImageView"
             tools:srcCompat="@tools:sample/avatars" />
 
@@ -32,13 +31,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_16sdp"
-            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_12sdp"
             android:layout_toEndOf="@+id/ivHostImage"
             android:drawablePadding="@dimen/_8sdp"
-            android:fontFamily="@font/exo_2_medium"
+            android:fontFamily="@font/euclid_circular_a_medium"
             android:textColor="@color/white"
             android:textSize="@dimen/_13ssp"
-            app:drawableEndCompat="@drawable/round_verified_24"
             tools:text="Lakshmi" />
 
         <TextView
@@ -48,12 +46,11 @@
             android:layout_below="@+id/tvCallType"
             android:layout_marginStart="@dimen/_16sdp"
             android:layout_marginEnd="@dimen/_4sdp"
-            android:layout_marginTop="@dimen/_4sdp"
             android:layout_marginBottom="@dimen/_8sdp"
             android:layout_toEndOf="@+id/ivHostImage"
             android:alpha="0.5"
             android:ellipsize="end"
-            android:fontFamily="@font/exo_2"
+            android:fontFamily="@font/euclid_circular_a_regular"
             android:maxLines="3"
             android:text="Sep 12, 11:00 AM"
             android:textColor="@color/white"
@@ -65,12 +62,12 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/tvHostName"
             android:layout_marginStart="@dimen/_16sdp"
-            android:layout_marginEnd="@dimen/_4sdp"
             android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
             android:layout_toEndOf="@+id/ivHostImage"
             android:alpha="0.5"
             android:ellipsize="end"
-            android:fontFamily="@font/exo_2"
+            android:fontFamily="@font/euclid_circular_a_regular"
             android:maxLines="3"
             android:text="Audio Call"
             android:textColor="@color/white"
@@ -79,23 +76,23 @@
 
         <ImageView
             android:id="@+id/ivAudioCall"
-            android:layout_toStartOf="@+id/ivVideoCall"
-            android:layout_marginTop="@dimen/_26sdp"
-            android:layout_marginEnd="@dimen/_24sdp"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
             android:layout_centerVertical="true"
-            android:src="@drawable/ic_call"
-            android:layout_width="@dimen/_18sdp"
-            android:layout_height="@dimen/_18sdp"/>
+            android:layout_marginTop="@dimen/_26sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:layout_toStartOf="@+id/ivVideoCall"
+            android:src="@drawable/ic_audio_call" />
 
         <ImageView
             android:id="@+id/ivVideoCall"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
             android:layout_alignParentEnd="true"
             android:layout_centerInParent="true"
-            android:layout_marginEnd="@dimen/_16sdp"
             android:layout_marginTop="@dimen/_16sdp"
-            android:src="@drawable/ic_video"
-            android:layout_width="@dimen/_22sdp"
-            android:layout_height="@dimen/_22sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:src="@drawable/ic_video_call"
             tools:ignore="ContentDescription" />
 
 

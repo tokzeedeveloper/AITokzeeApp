@@ -42,7 +42,6 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
     private val throttler = Throttler(1000)
     private val paginationThrottler = Throttler(3000)
     val hostList = mutableListOf<UserManager.Host>()
-    private lateinit var ivBannerFemale: ImageView
 
     companion object {
         @JvmStatic
@@ -58,17 +57,10 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
         progressBar = view.findViewById(R.id.progressBar)
         lottieAnimationViewEmpty = view.findViewById(R.id.lottieAnimationViewEmpty)
         swipeRefresh = view.findViewById(R.id.swipeRefresh)
-        ivBannerFemale = view.findViewById(R.id.ivBannerFemale)
 
         swipeRefresh.setOnRefreshListener {
             AnalyticsWrapper.userSwipedToRefresh(true)
             initHosts()
-        }
-
-        if (!Storage.isFemaleUser()) {
-            ivBannerFemale.gone()
-        } else {
-            ivBannerFemale.visible()
         }
 
         /*view.findViewById<ImageView>(R.id.ivHelpCall).setOnClickListener {
@@ -94,9 +86,6 @@ class HostsFragment : Fragment(), HostsController.HostControllerCallback {
         view.findViewById<TextView>(R.id.tvVideoCallRate).text =
           Storage.getVideoPrice().toString() + "/min"*/
 
-        ivBannerFemale.setOnClickListener {
-            CreateHostActivity.start(requireActivity())
-        }
         initHostsController(view)
         return view
     }

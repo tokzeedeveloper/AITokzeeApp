@@ -34,16 +34,16 @@ abstract class PackageItemView : EpoxyModelWithHolder<PackageItemView.Holder>() 
         holder.tvFinalPrice.text = "\u20B9${packageItem.final_price}"
 
         if (packageItem.save_text.isEmpty()) {
-            holder.tvSaver.visibility = View.GONE
+            holder.tvSaver.invisible()
         } else {
-            holder.tvSaver.visibility = View.VISIBLE
+            holder.tvSaver.visible()
             holder.tvSaver.text = packageItem.save_text
         }
 
         if (packageItem.initial_price == 0) {
-            holder.tvInitialPrice.visibility = View.GONE
+            holder.tvInitialPrice.gone()
         } else {
-            holder.tvInitialPrice.visibility = View.VISIBLE
+            holder.tvInitialPrice.visible()
             holder.tvInitialPrice.text = "\u20B9" + packageItem.initial_price
             holder.tvInitialPrice.showStrikeThrough(true)
         }
@@ -58,8 +58,6 @@ abstract class PackageItemView : EpoxyModelWithHolder<PackageItemView.Holder>() 
         }
 
         holder.ivCoinImage.setImageResource(packageItem.getImageDrawable())
-
-
 
         holder.root.setOnClickListener(onClickListener)
     }

@@ -4,10 +4,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:background="@color/host_card_background"
-    android:layout_height="@dimen/_230sdp">
+    android:layout_height="wrap_content">
 
     <View
-        android:background="@color/accent"
+        android:background="@color/color_theme"
         android:layout_width="match_parent"
         android:layout_height="1dp"/>
 
@@ -23,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/_24ssp"
-        android:fontFamily="@font/exo_2_medium"
+        android:fontFamily="@font/euclid_circular_a_medium"
         android:gravity="center"
         android:text="Are you sure you want to end the call?"
         android:textColor="@color/white"
@@ -33,20 +33,17 @@
         android:id="@+id/btnEndCall"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_48sdp"
-        android:layout_gravity="center"
-        app:mystyleButton="normal"
-        android:layout_marginStart="@dimen/_32sdp"
-        android:layout_marginTop="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_32sdp"
-        android:layout_marginBottom="@dimen/_16sdp"
-        app:mycolorBackground="#298DFF"
-        app:mytext="End Call"
-        app:myloading="false"
-        app:mytextSize="@dimen/_13sdp"
-        app:myprogressColor="@color/white"
-        app:mytextColor="#FFFFFF"
-        app:myprogressType="dots"
+        android:layout_margin="@dimen/_16sdp"
+        android:textSize="@dimen/_12ssp"
+        app:mycolorBackground="#7F39FB"
+        app:mycolorStroke="#7F39FB"
         app:mycornerRadius="@dimen/_32sdp"
-        android:textSize="@dimen/_12ssp" />
+        app:myloading="false"
+        app:myprogressColor="@color/white"
+        app:myprogressType="dots"
+        app:mystyleButton="normal"
+        app:mytext="End Call"
+        app:mytextColor="#FFFFFF"
+        app:mytextSize="@dimen/_13sdp" />
 
 </LinearLayout>

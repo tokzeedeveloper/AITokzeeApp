@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Track background -->
+    <item>
+        <shape android:shape="rectangle">
+            <size
+                android:width="60dp"
+                android:height="24dp" />
+            <corners android:radius="24dp" />
+            <solid android:color="@color/switch_track_selector" />
+        </shape>
+    </item>
+</layer-list>

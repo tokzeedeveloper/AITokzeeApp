@@ -6,7 +6,7 @@
     android:layout_height="@dimen/_170sdp">
 
     <View
-        android:background="@color/accent"
+        android:background="@color/color_theme"
         android:layout_width="match_parent"
         android:layout_height="1dp"/>
 
@@ -22,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/_24ssp"
-        android:fontFamily="@font/exo_2_medium"
+        android:fontFamily="@font/euclid_circular_a_medium"
         android:gravity="center"
         android:text="Looks like the call was ended abruptly, closing the call in 10 seconds"
         android:textColor="@color/white"
@@ -34,7 +34,7 @@
         android:layout_width="match_parent"
         android:layout_alignParentBottom="true"
         android:layout_height="wrap_content"
-        android:indeterminateTint="@color/accent"
+        android:indeterminateTint="@color/color_theme"
         android:indeterminate="true"/>
 
 </LinearLayout>

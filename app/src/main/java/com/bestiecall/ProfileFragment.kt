@@ -37,6 +37,8 @@ class ProfileFragment : Fragment() {
     private lateinit var policyLayout: LinearLayout
     private lateinit var termsLayout: LinearLayout
     private lateinit var logoutLayout: LinearLayout
+
+    private lateinit var deleteLayout: LinearLayout
     private var logoutBottomSheet: BottomSheetDialog? = null
     private lateinit var rootView: ScrollView
 
@@ -59,6 +61,7 @@ class ProfileFragment : Fragment() {
         helpLayout = view.findViewById(R.id.helpLayout)
         policyLayout = view.findViewById(R.id.policyLayout)
         logoutLayout = view.findViewById(R.id.logoutLayout)
+        deleteLayout = view.findViewById(R.id.deleteLayout)
         rootView = view.findViewById(R.id.profile)
 
         logoutLayout.setOnClickListener {
@@ -76,7 +79,12 @@ class ProfileFragment : Fragment() {
         policyLayout.setOnClickListener {
             IntroUtil.openUrlInBrowser(requireContext(), "https://www.bestiecall.com/privacypolicy")
         }
-
+        deleteLayout.setOnClickListener {
+            IntroUtil.openUrlInBrowser(
+                requireContext(),
+                "https://www.bestiecall.com/accountdeletion"
+            )
+        }
         /*termsLayout.setOnClickListener {
           IntroUtil.openUrlInBrowser(requireContext(), "https://www.bestiecall.com/tnc")
         }*/

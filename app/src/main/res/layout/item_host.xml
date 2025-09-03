@@ -7,7 +7,7 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/_8sdp"
     android:layout_marginBottom="@dimen/_8sdp"
-    app:cardBackgroundColor="@color/color_gray_medium"
+    app:cardBackgroundColor="@color/color_gray_dark"
     app:cardCornerRadius="16dp"
     app:cardElevation="4dp">
 
@@ -16,7 +16,6 @@
         android:id="@+id/carouselRoot"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/host_card_background"
         android:orientation="horizontal">
 
         <!-- Left Image -->

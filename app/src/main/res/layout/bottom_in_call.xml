@@ -3,20 +3,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="@dimen/_300sdp"
-    android:background="@color/host_card_background"
+    android:background="@color/color_gray_dark"
     android:orientation="vertical">
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/white" />
+        android:background="@color/color_theme" />
 
     <TextView
         android:id="@+id/offerHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_16sdp"
-        android:fontFamily="@font/exo_2_bold"
+        android:fontFamily="@font/euclid_circular_a_bold"
         android:gravity="center"
         android:text="Add Coins"
         android:textColor="@color/white"
@@ -27,7 +27,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/_2sdp"
-        android:fontFamily="@font/exo_2"
+        android:fontFamily="@font/euclid_circular_a_regular"
         android:gravity="center"
         android:text="Call ends in 50s"
         android:textColor="@color/holo_red_dark"
@@ -245,7 +245,7 @@
         android:fontFamily="@font/exo_2"
         android:gravity="center"
         android:text="Explore other packages"
-        android:textColor="@color/accent"
+        android:textColor="@color/color_theme"
         android:textSize="@dimen/_14ssp" />
 
 </LinearLayout>

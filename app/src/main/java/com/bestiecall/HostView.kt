@@ -126,6 +126,6 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
         val ivVideoCall by bind<LinearLayout>(R.id.llVideoCall)
         val tvUnavailable by bind<TextView>(R.id.tvUnavailable)
         //val callDivider by bind<View>(R.id.callDivider)
-        val callLayout by bind<ConstraintLayout>(R.id.layoutRates)
+        val callLayout by bind<LinearLayout>(R.id.layoutRates)
     }
 }

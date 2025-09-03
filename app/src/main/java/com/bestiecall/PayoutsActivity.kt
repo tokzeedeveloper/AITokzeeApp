@@ -51,6 +51,8 @@ class PayoutsActivity : AppCompatActivity() {
     private lateinit var rootView: View
     private lateinit var progressBar: ProgressBar
     private lateinit var payoutsLayout: RelativeLayout
+    private lateinit var llEmpty: LinearLayout
+
     private var payoutBottomSheet: BottomSheetDialog? = null
 
     private var maxWithdrawAmount = 0
@@ -92,6 +94,7 @@ class PayoutsActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressBar)
         payoutsLayout = findViewById(R.id.payoutsLayout)
         rvEarnings = findViewById(R.id.rvEarnings)
+        llEmpty = findViewById(R.id.ll_empty)
 
         findViewById<ImageView>(R.id.ivBack).setOnClickListener {
             finish()
@@ -161,6 +164,8 @@ class PayoutsActivity : AppCompatActivity() {
                     earningsList.add(earning)
                 }
 
+                if (earningsFromDB.documents.isNotEmpty()) llEmpty.gone() else llEmpty.visible()
+
                 Timber.i("Earnings: $earningsList")
 
                 earningsController = EarningsController()
@@ -200,6 +205,7 @@ class PayoutsActivity : AppCompatActivity() {
                         Timber.e(exception)
                     }
                 }
+
             } catch (exception: Exception) {
                 Timber.e(exception)
                 shortToast("Error fetching recent transactions: ${exception.message}")

@@ -206,6 +206,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/euclid_circular_a_medium"
             android:enabled="false"
             android:textColor="@color/white"
             android:textSize="@dimen/_11ssp"

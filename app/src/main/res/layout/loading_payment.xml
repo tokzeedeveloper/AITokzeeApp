@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="24dp"
-        android:indeterminateTint="@color/accent"
+        android:indeterminateTint="@color/color_theme"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
         android:layout_marginTop="16dp"
-        android:fontFamily="@font/exo_2_medium"
+        android:fontFamily="@font/euclid_circular_a_medium"
         android:text="Processing payment"
         android:textColor="@color/white"
         android:textSize="22sp"
@@ -35,7 +35,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="16dp"
-        android:fontFamily="@font/exo_2"
+        android:fontFamily="@font/euclid_circular_a_regular"
         android:text="Initiating checkout"
         android:textColor="@color/white"
         android:textSize="18sp"

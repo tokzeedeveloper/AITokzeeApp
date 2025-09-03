@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".CallActivity">
+    android:layout_height="match_parent">
 
 
     <RelativeLayout
@@ -21,7 +20,8 @@
             android:layout_below="@+id/tvCallType"
             android:layout_marginStart="@dimen/_42sdp"
             android:layout_marginEnd="@dimen/_42sdp"
-            android:indeterminateTint="@color/accent"
+            android:indeterminateTint="@color/color_theme"
+            android:progressTint="@color/color_theme"
             android:paddingBottom="@dimen/_minus32sdp"
             android:progress="100"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -36,7 +36,7 @@
             android:layout_height="@dimen/_130sdp"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="@dimen/_28sdp"
-            android:src="@drawable/app_logo"
+            android:src="@drawable/splash_logo"
             android:visibility="visible" />
 
         <TextView
@@ -45,7 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/ivAppLogo"
             android:layout_centerHorizontal="true"
-            android:fontFamily="@font/exo_2_bold"
+            android:fontFamily="@font/euclid_circular_a_bold"
             android:text="Incoming Audio Call"
             android:textColor="@color/white"
             android:textSize="@dimen/_24ssp" />
@@ -66,7 +66,7 @@
                 android:layout_gravity="center"
                 android:layout_weight="0.9"
                 android:alpha="0.6"
-                android:fontFamily="@font/exo_2_bold"
+                android:fontFamily="@font/euclid_circular_a_bold"
                 android:gravity="center"
                 android:text="John-Snow-1234"
                 android:textColor="@color/white"
@@ -79,7 +79,7 @@
                 android:layout_gravity="center"
                 android:layout_weight="0.3"
                 android:alpha="0.6"
-                android:fontFamily="@font/exo_2_bold"
+                android:fontFamily="@font/euclid_circular_a_bold"
                 android:gravity="center"
                 android:text="$30 for 5min"
                 android:textColor="@color/white"

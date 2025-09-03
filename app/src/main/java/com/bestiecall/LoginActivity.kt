@@ -357,7 +357,6 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
                 shortToast("Failed to send OTP")
                 btnRequestOTP?.setLoading(false)
                 btnResendOTP.text = getString(R.string.resend_code)
-                btnResendOTP.underline()
                 return@launch
             }
 
@@ -391,7 +390,6 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
                     btnResendOTP.text =
                         if (it == 19) {
                             btnResendOTP.setTextColor(getColor(R.color.color_theme))
-                            btnResendOTP.underline()
                             getString(R.string.resend_code)
                         } else {
                             btnResendOTP.setTextColor(getColor(R.color.white))

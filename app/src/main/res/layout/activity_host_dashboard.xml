@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
     android:background="@color/color_surface"
+    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -22,7 +22,7 @@
             android:layout_height="@dimen/_42sdp"
             android:layout_centerInParent="true"
             android:layout_gravity="center"
-            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginTop="@dimen/_6sdp"
             android:layout_marginEnd="16dp"
             android:padding="@dimen/_6sdp"
             android:src="@drawable/ic_call"
@@ -31,8 +31,8 @@
 
         <ImageView
             android:id="@+id/videoIcon"
-            android:layout_width="@dimen/_42sdp"
-            android:layout_height="@dimen/_42sdp"
+            android:layout_width="@dimen/_48sdp"
+            android:layout_height="@dimen/_48sdp"
             android:layout_centerVertical="true"
             android:layout_gravity="center"
             android:layout_toEndOf="@+id/callIcon"
@@ -160,8 +160,8 @@
         android:id="@+id/hostLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
         android:background="@color/color_surface"
+        android:orientation="vertical"
         android:visibility="gone"
         tools:context=".HostDashboard">
 
@@ -183,11 +183,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_8sdp"
                 android:layout_weight="1"
+                android:ellipsize="end"
                 android:fontFamily="@font/euclid_circular_a_semibold"
+                android:maxLines="1"
                 android:text="BestieCall"
                 android:textColor="@color/white"
-                android:maxLines="1"
-                android:ellipsize="end"
                 android:textSize="@dimen/_16ssp"
                 tools:ignore="HardcodedText" />
 
@@ -213,17 +213,18 @@
                     android:layout_gravity="center"
                     android:layout_marginStart="@dimen/_8sdp"
                     android:layout_weight="0.5"
-                    android:src="@drawable/coin_wallet" />
+                    android:paddingStart="@dimen/_2sdp"
+                    android:src="@drawable/currency_rupee_24px" />
 
                 <TextView
                     android:id="@+id/tvWallet"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
                     android:fontFamily="@font/inter_medium"
                     android:text="0"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_12ssp"
+                    android:textSize="@dimen/_14ssp"
                     tools:ignore="HardcodedText" />
 
             </LinearLayout>
@@ -259,6 +260,7 @@
                     app:thumbIcon="@drawable/dot_shape"
                     app:thumbIconTint="@color/white"
                     app:thumbTint="@color/white"
+                    app:track="@drawable/switch_track"
                     app:trackTint="@color/switch_track_selector"
                     tools:ignore="HardcodedText" />
 
@@ -266,7 +268,7 @@
                     android:id="@+id/availableSwitchVideo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginStart="@dimen/_24sdp"
                     android:fontFamily="@font/euclid_circular_a_regular"
                     android:text="Video"
                     android:textColor="@color/white"
@@ -275,6 +277,7 @@
                     app:thumbIcon="@drawable/dot_shape"
                     app:thumbIconTint="@color/white"
                     app:thumbTint="@color/white"
+                    app:track="@drawable/switch_track"
                     app:trackTint="@color/switch_track_selector"
                     tools:ignore="HardcodedText" />
 
@@ -329,7 +332,6 @@
             <TextView
                 android:id="@+id/tvTalkTime"
                 android:layout_width="wrap_content"
-                android:visibility="gone"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:drawableStart="@drawable/baseline_support_agent_24"
@@ -338,21 +340,22 @@
                 android:padding="@dimen/_12sdp"
                 android:text="Total Talk Time"
                 android:textColor="@color/white"
-                android:textSize="@dimen/_14ssp" />
+                android:textSize="@dimen/_14ssp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/tvTotalTalkTimeInSec"
-                android:layout_marginTop="@dimen/_12sdp"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
                 android:layout_gravity="center_vertical"
+                android:layout_marginTop="@dimen/_12sdp"
                 android:layout_weight="0.7"
                 android:fontFamily="@font/euclid_circular_a_regular"
                 android:gravity="end"
                 android:padding="@dimen/_12sdp"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_14ssp"
+                android:visibility="gone"
                 tools:text="3 min" />
         </LinearLayout>
 
