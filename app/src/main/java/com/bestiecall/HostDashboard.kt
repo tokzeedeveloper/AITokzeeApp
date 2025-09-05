@@ -49,6 +49,7 @@ class HostDashboard : AppCompatActivity() {
   lateinit var tvAvailabilityHintAudio: TextView
   lateinit var tvAvailabilityHintVideo: TextView
   lateinit var tvWallet: TextView
+  lateinit var tvPayout: TextView
   lateinit var hostLayout: LinearLayout
   lateinit var callHistoryLayout: RelativeLayout
   lateinit var payoutsLayout: RelativeLayout
@@ -109,6 +110,7 @@ class HostDashboard : AppCompatActivity() {
     callHistoryLayout = findViewById(R.id.callHistoryLayout)
     payoutsLayout = findViewById(R.id.payoutsLayout)
     tvWallet = findViewById(R.id.tvWallet)
+    tvPayout = findViewById(R.id.tvPayouts)
     progressBar = findViewById(R.id.progressBar)
     hostLayout = findViewById(R.id.hostLayout)
     notificationsLayout = findViewById(R.id.notificationsLayout)
@@ -442,6 +444,7 @@ class HostDashboard : AppCompatActivity() {
         videoPrice = host.videoPrice.toString()
 
         tvWallet.text = host.balance.toString()
+        tvPayout.text = "₹ "+host.balance.toString()
 
         if (host.audioEnabled || host.videoEnabled) {
           startForegroundService()

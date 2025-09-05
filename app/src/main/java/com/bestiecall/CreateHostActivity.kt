@@ -280,12 +280,6 @@ class CreateHostActivity : AppCompatActivity() {
             return
         }
 
-        if (!(::selectedImageID.isInitialized)) {
-            shortToast("Please select an avatar")
-            return
-        }
-
-        val selectedImage = selectedImageID
         val selectedLanguage = selectedLanguage?.trim()
         if (selectedLanguage.isNullOrEmpty()) {
             shortToast("Please select a language")
@@ -296,6 +290,13 @@ class CreateHostActivity : AppCompatActivity() {
             shortToast("Please record your voice sample")
             return
         }
+
+        if (!(::selectedImageID.isInitialized)) {
+            shortToast("Please select an avatar")
+            return
+        }
+
+        val selectedImage = selectedImageID
 
         Timber.i(
             """

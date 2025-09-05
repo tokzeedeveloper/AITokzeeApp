@@ -313,7 +313,7 @@ fun getTimeDifference(createdAt: String, updatedAt: String): String {
 
 fun formatDateTime(createdAt: String): String {
     val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.getDefault())
-    val outputFormat = SimpleDateFormat("dd MMM yyyy hh:mm:ss a", Locale.getDefault())
+    val outputFormat = SimpleDateFormat("dd MMM yyyy, hh:mm:ss a", Locale.getDefault())
     inputFormat.timeZone = TimeZone.getTimeZone("UTC")
 
     val date = inputFormat.parse(createdAt) ?: return "Invalid date"

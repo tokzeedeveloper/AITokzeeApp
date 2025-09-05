@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
 import android.view.WindowManager
 import android.widget.EditText
@@ -16,7 +18,9 @@ import android.widget.TextView
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.text.HtmlCompat
 import androidx.core.view.WindowCompat
+import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.lifecycleScope
 import com.airbnb.epoxy.EpoxyRecyclerView
 import com.github.javiersantos.materialstyleddialogs.MaterialStyledDialog
@@ -122,8 +126,12 @@ class PayoutsActivity : AppCompatActivity() {
             payoutsLayout.visible()
             progressBar.gone()
             if (isEnabled) {
+                val withdrawMsg = """
+                                    Withdraw Money<br>
+                                    <font color="#AFAFAF"><small><i>(Limit: Min. ₹$amount, Max. ₹$maxAmount)</i></small></font>
+                                """.trimIndent()
                 tvSubHeader.text =
-                    "Minimum \u20B9$amount required to withdraw \n(Max \u20B9$maxAmount)"
+                    HtmlCompat.fromHtml(withdrawMsg, HtmlCompat.FROM_HTML_MODE_LEGACY)
                 if (hostBalance < minWithdrawAmount) {
                     btnWithdraw?.disableWithAlpha()
                 } else {
@@ -264,6 +272,7 @@ class PayoutsActivity : AppCompatActivity() {
         val edtUpi = payoutBottomSheet?.findViewById<EditText>(R.id.edtUpi)
         val edtAmount = payoutBottomSheet?.findViewById<EditText>(R.id.edtAmount)
         val btnWithdrawMoney = payoutBottomSheet?.findViewById<ButtonLoading>(R.id.btnWithdrawMoney)
+        val tvError = payoutBottomSheet?.findViewById<TextView>(R.id.tvError)
         val amountToWithdraw = intent.getIntExtra(EXTRA_HOST_BALANCE, 0)
 
         edtUpi?.setText(Storage.getHostUpiId())
@@ -282,6 +291,16 @@ class PayoutsActivity : AppCompatActivity() {
             )
         }
 
+        edtAmount?.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                tvError?.text = ""
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
         btnWithdrawMoney?.setOnClickListener {
             if (!containsOnlyNumbers(edtAmount?.text.toString())) {
                 shortToast("Withdrawal amount should be a whole number")
@@ -291,27 +310,33 @@ class PayoutsActivity : AppCompatActivity() {
             val amountToWithdrawInt = edtAmount?.text.toString().toInt()
 
             if (amountToWithdrawInt <= 0) {
-                shortToast("Withdrawal amount should be greater than 0")
+                //shortToast("Withdrawal amount should be greater than 0")
+                tvError?.text = "Withdrawal amount should be greater than 0"
                 return@setOnClickListener
             }
 
             if (amountToWithdrawInt < minWithdrawAmount) {
-                shortToast("Minimum withdrawal amount is $minWithdrawAmount")
+                //shortToast("Minimum withdrawal amount is $minWithdrawAmount")
+                tvError?.text = "Minimum withdrawal amount is $minWithdrawAmount"
                 return@setOnClickListener
             }
 
             if (amountToWithdrawInt > maxWithdrawAmount) {
-                shortToast("Maximum withdrawal amount is $maxWithdrawAmount")
+                //shortToast("Maximum withdrawal amount is $maxWithdrawAmount")
+                tvError?.text = "Maximum withdrawal amount is $maxWithdrawAmount"
                 return@setOnClickListener
             }
 
             if (amountToWithdrawInt > amountToWithdraw) {
-                shortToast("You can only withdraw up to your available balance of \u20B9$amountToWithdraw")
+                //shortToast("You can only withdraw up to your available balance of \u20B9$amountToWithdraw")
+                tvError?.text =
+                    "You can only withdraw up to your available balance of \u20B9$amountToWithdraw"
                 return@setOnClickListener
             }
 
             if (!isValidUpiId(edtUpi?.text.toString().trim())) {
-                shortToast("Invalid UPI ID. Please enter a valid UPI ID.")
+                //shortToast("Invalid UPI ID. Please enter a valid UPI ID.")
+                tvError?.text = "Invalid UPI ID. Please enter a valid UPI ID."
                 return@setOnClickListener
             }
 

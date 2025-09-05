@@ -122,40 +122,11 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
-                android:id="@+id/tvVoiceSample"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:fontFamily="@font/euclid_circular_a_regular"
-                android:text="Record your Voice Sample"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_12ssp"
-                tools:ignore="HardcodedText" />
-
-            <TextView
-                android:id="@+id/tvRecordAudio"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_46sdp"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/selector_bg_default"
-                android:fontFamily="@font/euclid_circular_a_regular"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="@dimen/_16sdp"
-                android:paddingVertical="@dimen/_8sdp"
-                android:text="Record Audio"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_12ssp"
-                app:drawableEndCompat="@drawable/ic_mike"
-                tools:ignore="HardcodedText" />
-
-            <TextView
                 android:id="@+id/tvPhoneNumber"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_16sdp"
                 android:alpha="0.8"
                 android:background="@null"
                 android:drawableStart="@drawable/ic_call"
@@ -175,7 +146,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_12sdp"
                 android:fontFamily="@font/euclid_circular_a_regular"
                 android:text="Choose your Language"
                 android:textColor="@color/white"
@@ -328,6 +299,34 @@
 
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/tvVoiceSample"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:fontFamily="@font/euclid_circular_a_regular"
+                android:text="Record your Voice Sample"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvRecordAudio"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_46sdp"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/selector_bg_default"
+                android:fontFamily="@font/euclid_circular_a_regular"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingVertical="@dimen/_8sdp"
+                android:text="Record Audio"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                app:drawableEndCompat="@drawable/ic_mike"
+                tools:ignore="HardcodedText" />
             <TextView
                 android:id="@+id/tvHeaderAvatar"
                 android:layout_width="wrap_content"

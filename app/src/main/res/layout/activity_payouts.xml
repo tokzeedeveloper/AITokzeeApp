@@ -104,15 +104,15 @@
             android:background="@drawable/selector_bg_default"
             android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
             android:drawablePadding="@dimen/_8sdp"
-            android:fontFamily="@font/exo_2"
-            android:gravity="top"
-            android:paddingHorizontal="@dimen/_8sdp"
+            android:gravity="bottom"
+            android:fontFamily="@font/euclid_circular_a_regular"
+            android:paddingHorizontal="@dimen/_12sdp"
             android:paddingVertical="@dimen/_8sdp"
-            android:text="Balance should be at least ₹100 to withdraw"
+            android:text="Withdraw Money"
             android:textColor="@color/white"
-            android:textSize="@dimen/_10ssp"
-            app:drawableStartCompat="@drawable/cf_ic_round_info"
-            app:drawableTint="@color/color_gray_light"
+            android:textSize="@dimen/_11ssp"
+            app:drawableStartCompat="@drawable/ic_withdraw"
+            app:drawableTint="@color/color_theme"
             tools:ignore="HardcodedText,UseCompatTextViewDrawableXml" />
 
         <com.bestiecall.ButtonLoading
