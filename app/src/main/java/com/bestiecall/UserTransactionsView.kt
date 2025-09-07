@@ -35,13 +35,13 @@ abstract class UserTransactionsView : EpoxyModelWithHolder<UserTransactionsView.
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_green))
             }
 
-            "pending" -> {
-                holder.tvStatus.text = "Pending"
+            "failed" -> {
+                holder.tvStatus.text = "Failed"
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_yellow))
             }
 
             else -> {
-                holder.tvStatus.text = "Failed"
+                holder.tvStatus.text = "Pending"
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_red))
             }
         }

@@ -65,7 +65,6 @@
             android:textSize="@dimen/_10ssp"
             tools:ignore="HardcodedText" />
 
-
     </RelativeLayout>
 
     <TextView
