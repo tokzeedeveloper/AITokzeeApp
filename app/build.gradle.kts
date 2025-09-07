@@ -242,6 +242,7 @@ dependencies {
   implementation("com.posthog:posthog-android:3.+")
   implementation("androidx.core:core-splashscreen:1.0.1")
   implementation("com.github.tapadoo:alerter:7.2.4")
+  implementation("com.github.appsfeature:otp-view:1.1")
 }
 
 tasks.register("printDebugSHA") {

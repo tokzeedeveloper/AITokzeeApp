@@ -31,10 +31,10 @@ abstract class PastBookingsView : EpoxyModelWithHolder<PastBookingsView.Holder>(
             bookings.callType?.replaceFirstChar {
                 if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString()
             }
-
+        holder.tvAmount.setTextColor(ContextCompat.getColor(holder.tvAmount.context, R.color.white))
         if (bookings.hasHostJoined == false) {
             holder.tvAmount.text = "Missed Call"
-            holder.tvAmount.setTextColor(ContextCompat.getColor(holder.tvAmount.context, R.color.color_yellow))
+            holder.tvAmount.setTextColor(ContextCompat.getColor(holder.tvAmount.context, R.color.color_red))
         } else if (bookings.hostEarnings == null) {
             holder.tvAmount.text = "₹0"
         } else {

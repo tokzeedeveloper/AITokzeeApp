@@ -49,6 +49,8 @@ import com.bestiecall.Validator.validatePhoneNumber
 import com.bestiecall.app.BuildConfig
 import com.bestiecall.app.BytemaskConfig
 import com.bestiecall.app.R
+import com.otpview.OTPListener
+import com.otpview.OTPTextView
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.FormBody
@@ -63,17 +65,12 @@ import timber.log.Timber
 class LoginActivity : AppCompatActivity(), TcOAuthCallback {
     private lateinit var llPhoneNumber: LinearLayout
     private lateinit var edtPhoneNumber: EditText
-    private lateinit var otpView1: EditText
-    private lateinit var otpView2: EditText
-    private lateinit var otpView3: EditText
-    private lateinit var otpView4: EditText
-    private lateinit var otpView5: EditText
-    private lateinit var otpView6: EditText
+    private lateinit var otpView: OTPTextView
     private lateinit var tvPhone: TextView
     private lateinit var checkBox: CheckBox
 
     var otpFields = emptyList<EditText>()
-    private var otpValues = listOf("", "", "", "", "", "")
+    private var otpValues = ""
 
     private var btnRequestOTP: ButtonLoading? = null
     private var btnVerify: ButtonLoading? = null
@@ -149,12 +146,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
     fun onOTPReceived(event: SMSBroadcastReceiver.OTP) {
         Timber.i("OTP received: ${event.otp}")
         try {
-            otpView1.setText(event.otp[0].toString())
-            otpView1.setText(event.otp[1].toString())
-            otpView1.setText(event.otp[2].toString())
-            otpView1.setText(event.otp[3].toString())
-            otpView1.setText(event.otp[4].toString())
-            otpView1.setText(event.otp[5].toString())
+            otpView.setOTP(event.otp)
         } catch (_: Exception) {
         }
         //otpView.setText(event.otp)
@@ -219,12 +211,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
         edtPhoneNumber = findViewById(R.id.edtPhoneNumber)
         btnRequestOTP = findViewById(R.id.btnRequestOTP)
         btnVerify = findViewById(R.id.btnVerify)
-        otpView1 = findViewById(R.id.edt_otp_1)
-        otpView2 = findViewById(R.id.edt_otp_2)
-        otpView3 = findViewById(R.id.edt_otp_3)
-        otpView4 = findViewById(R.id.edt_otp_4)
-        otpView5 = findViewById(R.id.edt_otp_5)
-        otpView6 = findViewById(R.id.edt_otp_6)
+        otpView = findViewById(R.id.otp_view)
         onOTPLayout = findViewById(R.id.onOTPLayout)
         btnResendOTP = findViewById(R.id.btnResendOTP)
         autoFetchingOTPText = findViewById(R.id.tvAutoReadOTP)
@@ -237,43 +224,17 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
     }
 
     private fun setupListeners() {
-        otpFields = listOf(otpView1, otpView2, otpView3, otpView4, otpView5, otpView6)
-        otpFields.forEachIndexed { index, editText ->
-            editText.setOnFocusChangeListener { _, hasFocus ->
-                if (hasFocus) editText.text?.clear()
+        otpView.otpListener = object : OTPListener {
+            override fun onInteractionListener() {
+
             }
 
-            editText.setOnKeyListener { _, keyCode, event ->
-                if (keyCode == KeyEvent.KEYCODE_DEL && event.action == KeyEvent.ACTION_DOWN) {
-                    if (editText.text.isNullOrEmpty() && index > 0) {
-                        otpFields[index - 1].apply {
-                            requestFocus()
-                            text?.clear()
-                        }
-                    }
-                }
-                false
+            override fun onOTPComplete(otp: String) {
+                otpValues = otp
+                otpView.hideKeyboard(this@LoginActivity)
+                otpProgressBar.gone()
+                autoFetchingOTPText.gone()
             }
-
-            editText.addTextChangedListener(object : TextWatcher {
-                override fun afterTextChanged(s: Editable?) {
-                    otpValues = otpFields.map { it.text?.toString() ?: "" }
-                    if (s?.length == 1) {
-                        if (index < otpFields.size - 1) {
-                            otpFields[index + 1].requestFocus()
-                        } else {
-                            if (otpValues.all { it.isNotEmpty() }) {
-                                editText.hideKeyboard(this@LoginActivity)
-                                otpProgressBar.gone()
-                                autoFetchingOTPText.gone()
-                            }
-                        }
-                    }
-                }
-
-                override fun beforeTextChanged(cs: CharSequence?, s: Int, c: Int, a: Int) {}
-                override fun onTextChanged(cs: CharSequence?, s: Int, b: Int, c: Int) {}
-            })
         }
 
         edtPhoneNumber.onFocusChangeListener = View.OnFocusChangeListener { _, hasFocus ->
@@ -299,7 +260,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
         }
 
         btnVerify?.setOnClickListener {
-            if (otpValues.all { it.isEmpty() }) {
+            if (otpValues.isEmpty()) {
                 shortToast("Please enter OTP")
             } else {
                 verifyOTP()
@@ -369,7 +330,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
 
             //btnRequestOTP?.setText("Verify")
             btnRequestOTP?.setLoading(false)
-            otpView1.requestFocus()
+            otpView.requestFocus()
 
             onOTPLayout.isVisible = true
             autoFetchingOTPText.visible()
@@ -378,7 +339,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
             startOTPCountdown()
 
             //delay(1000)
-            otpView1.requestFocus()
+            otpView.requestFocus()
         }
     }
 
@@ -404,7 +365,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
         lifecycleScope.launch {
             try {
                 val result = withContext(Dispatchers.IO) {
-                    if (phoneNumber == "6666666666" && otpValues.joinToString(separator = "") == "123456"
+                    if (phoneNumber == "6666666666" && otpValues == "123456"
                     ) {
 
                     } else {
@@ -413,7 +374,7 @@ class LoginActivity : AppCompatActivity(), TcOAuthCallback {
                                 widgetId,
                                 tokenAuth,
                                 messageId,
-                                otpValues.joinToString(separator = "")
+                                otpValues
                             )
                         } catch (e: Exception) {
                             Timber.e("Exception verifying OTP: ${e.message}")
