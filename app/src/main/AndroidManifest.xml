@@ -187,6 +187,7 @@
         </activity>
         <activity
             android:name="com.bestiecall.AppLoadingActivity"
+            android:theme="@style/SplashScreenTheme"
             android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>

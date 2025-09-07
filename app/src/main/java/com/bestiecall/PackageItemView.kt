@@ -29,7 +29,7 @@ abstract class PackageItemView : EpoxyModelWithHolder<PackageItemView.Holder>() 
 
     @SuppressLint("SetTextI18n")
     override fun bind(holder: Holder) {
-        holder.tvCoinText.text = "${packageItem.coins} Coins"
+        holder.tvCoinText.text = "${packageItem.coins}"
 
         holder.tvFinalPrice.text = "\u20B9${packageItem.final_price}"
 

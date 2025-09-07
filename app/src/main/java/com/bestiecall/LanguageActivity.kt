@@ -108,7 +108,7 @@ class LanguageActivity : AppCompatActivity() {
         } else {
           updateUserLanguage(userId)
           Dashboard.start(this@LanguageActivity)
-          finish()
+          finishAffinity()
         }
       } catch (e: Exception) {
         shortToast("Something went wrong, please contact support")

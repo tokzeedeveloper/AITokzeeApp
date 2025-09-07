@@ -57,7 +57,7 @@
         android:gravity="center">
 
         <EditText
-            android:id="@+id/edtOtp1"
+            android:id="@+id/edt_otp_1"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:background="@drawable/edt_bg_default"
@@ -70,11 +70,10 @@
             android:textColor="@color/white"
             android:textColorHint="@color/off_white"
             android:textCursorDrawable="@drawable/edt_cursor"
-            android:textSize="@dimen/_14ssp"
-            tools:ignore="Autofill,HardcodedText" />
+            android:textSize="@dimen/_14ssp" />
 
         <EditText
-            android:id="@+id/edtOtp2"
+            android:id="@+id/edt_otp_2"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginHorizontal="@dimen/_4sdp"
@@ -88,11 +87,10 @@
             android:textColor="@color/white"
             android:textColorHint="@color/off_white"
             android:textCursorDrawable="@drawable/edt_cursor"
-            android:textSize="@dimen/_14ssp"
-            tools:ignore="Autofill,HardcodedText" />
+            android:textSize="@dimen/_14ssp"/>
 
         <EditText
-            android:id="@+id/edtOtp3"
+            android:id="@+id/edt_otp_3"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginEnd="@dimen/_4sdp"
@@ -106,11 +104,10 @@
             android:textColor="@color/white"
             android:textColorHint="@color/off_white"
             android:textCursorDrawable="@drawable/edt_cursor"
-            android:textSize="@dimen/_14ssp"
-            tools:ignore="Autofill,HardcodedText" />
+            android:textSize="@dimen/_14ssp" />
 
         <EditText
-            android:id="@+id/edtOtp4"
+            android:id="@+id/edt_otp_4"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginEnd="@dimen/_4sdp"
@@ -124,11 +121,10 @@
             android:textColor="@color/white"
             android:textColorHint="@color/off_white"
             android:textCursorDrawable="@drawable/edt_cursor"
-            android:textSize="@dimen/_14ssp"
-            tools:ignore="Autofill,HardcodedText" />
+            android:textSize="@dimen/_14ssp" />
 
         <EditText
-            android:id="@+id/edtOtp5"
+            android:id="@+id/edt_otp_5"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginEnd="@dimen/_4sdp"
@@ -142,11 +138,10 @@
             android:textColor="@color/white"
             android:textColorHint="@color/off_white"
             android:textCursorDrawable="@drawable/edt_cursor"
-            android:textSize="@dimen/_14ssp"
-            tools:ignore="Autofill,HardcodedText" />
+            android:textSize="@dimen/_14ssp" />
 
         <EditText
-            android:id="@+id/edtOtp6"
+            android:id="@+id/edt_otp_6"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:background="@drawable/edt_bg_default"
@@ -159,8 +154,7 @@
             android:textColor="@color/white"
             android:textColorHint="@color/off_white"
             android:textCursorDrawable="@drawable/edt_cursor"
-            android:textSize="@dimen/_14ssp"
-            tools:ignore="Autofill,HardcodedText" />
+            android:textSize="@dimen/_14ssp" />
 
     </LinearLayout>
 

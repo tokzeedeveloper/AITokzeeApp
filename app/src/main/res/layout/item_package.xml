@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -22,8 +21,8 @@
         app:shimmer_ribbon_padding_top="3dp"
         app:shimmer_ribbon_rotation="-45"
         app:shimmer_ribbon_text="Super Saver"
-        app:shimmer_ribbon_textSize="4sp"
         app:shimmer_ribbon_textColor="@color/white"
+        app:shimmer_ribbon_textSize="4sp"
         app:shimmer_ribbon_textStyle="bold" />
 
     <ImageView
@@ -46,23 +45,34 @@
         android:layout_below="@+id/ivCoin"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="@dimen/_4sdp"
-        android:fontFamily="@font/euclid_circular_a_bold"
+        android:fontFamily="@font/euclid_circular_a_medium"
+        android:maxLines="1"
         android:textColor="@color/white"
-        android:textSize="@dimen/_12ssp"
+        android:textSize="@dimen/_18ssp"
         app:layout_constraintEnd_toEndOf="@+id/ivCoin"
         app:layout_constraintStart_toStartOf="@+id/ivCoin"
         app:layout_constraintTop_toBottomOf="@+id/ivCoin"
         tools:text="0 Coins" />
 
+    <View
+        android:id="@+id/view"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/tvCoinText"
+        android:layout_marginHorizontal="@dimen/_16sdp"
+        android:layout_marginVertical="@dimen/_6sdp"
+        android:background="@color/color_gray_medium" />
+
     <TextView
         android:id="@+id/tvSaveText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/tvCoinText"
+        android:layout_below="@+id/llAmount"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
         android:fontFamily="@font/euclid_circular_a_medium"
-        android:textColor="@color/color_gray_light"
+        android:textColor="@color/color_theme"
         android:textSize="@dimen/_10ssp"
         app:layout_constraintEnd_toEndOf="@+id/ivCoin"
         app:layout_constraintStart_toStartOf="@+id/ivCoin"
@@ -73,12 +83,10 @@
         android:id="@+id/llAmount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/tvSaveText"
+        android:layout_below="@id/view"
         android:layout_centerHorizontal="true"
         android:layout_gravity="bottom"
-        android:layout_marginHorizontal="@dimen/_2sdp"
-        android:layout_marginTop="@dimen/_4sdp"
-        android:layout_marginBottom="@dimen/_8sdp">
+        android:layout_marginHorizontal="@dimen/_2sdp">
 
         <TextView
             android:id="@+id/tvInitialPrice"
@@ -106,7 +114,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/_12ssp"
             tools:ignore="HardcodedText" />
-
     </LinearLayout>
 
     <RelativeLayout

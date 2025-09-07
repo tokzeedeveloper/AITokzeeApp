@@ -131,10 +131,12 @@ class Dashboard : AppCompatActivity() {
 
         lifecycleScope.launch {
             delay(500)
-            if (Storage.isFemaleUser()) {
-                showFemaleHostUI()
-            } else {
-                showLowBalanceUI()
+            if (bottomNav.selectedItemId == R.id.item0) {
+                if (Storage.isFemaleUser()) {
+                    showFemaleHostUI()
+                } else {
+                    showLowBalanceUI()
+                }
             }
         }
     }
@@ -349,18 +351,15 @@ class Dashboard : AppCompatActivity() {
             navMap[item.itemId]?.let { pos ->
                 llHeader.visible()
                 btnFindBestie.visible()
-                callOptions.invisible()
+                callOptions.gone()
                 if (pos == 0) {
                     EventBus.getDefault()
                         .post(RecentCallsFragment.RecentCallCallbacks.RefreshRecentCalls)
                 }
-                if (pos == 1) {
-                    llHeader.gone()
-                }
-                if (pos == 2) {
+                if (pos == 1 || pos == 2) {
                     llHeader.gone()
                     btnFindBestie.gone()
-                    callOptions.invisible()
+                    callOptions.gone()
                 }
                 viewPager.setCurrentItem(pos, true)
                 true

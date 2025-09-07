@@ -240,6 +240,7 @@ dependencies {
   implementation("com.google.android.gms:play-services-auth-api-phone:18.0.1")
   implementation("com.google.android.gms:play-services-auth:20.7.0")
   implementation("com.posthog:posthog-android:3.+")
+  implementation("androidx.core:core-splashscreen:1.0.1")
   implementation("com.github.tapadoo:alerter:7.2.4")
 }
 

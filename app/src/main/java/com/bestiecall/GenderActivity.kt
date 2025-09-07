@@ -24,7 +24,7 @@ import timber.log.Timber
 
 class GenderActivity : AppCompatActivity() {
 
-  private var selectedGender = "male"
+  private var selectedGender = ""
 
   private var btnContinue: ButtonLoading? = null
 
@@ -62,7 +62,7 @@ class GenderActivity : AppCompatActivity() {
         btnContinue?.enableWithAlpha()
 
         maleLayout.setOnClickListener {
-            maleLayout.setBackgroundResource(R.drawable.edt_bg_focused)
+            maleLayout.setBackgroundResource(R.drawable.gender_bg_focused)
             femaleLayout.setBackgroundResource(R.drawable.edt_bg_default)
             btnContinue?.enableWithAlpha()
             selectedGender = "male"
@@ -70,7 +70,7 @@ class GenderActivity : AppCompatActivity() {
 
         femaleLayout.setOnClickListener {
             maleLayout.setBackgroundResource(R.drawable.edt_bg_default)
-            femaleLayout.setBackgroundResource(R.drawable.edt_bg_focused)
+            femaleLayout.setBackgroundResource(R.drawable.gender_bg_focused)
             btnContinue?.enableWithAlpha()
 
             selectedGender = "female"
@@ -79,6 +79,12 @@ class GenderActivity : AppCompatActivity() {
     btnContinue?.setOnClickListener {
       lifecycleScope.launch {
         try {
+
+          if(selectedGender.isEmpty()){
+            shortToast("Please select a gender to continue")
+            return@launch
+          }
+
           btnContinue?.setLoading(true)
           val userId = Storage.getUserId()
           val currentUser =
@@ -95,7 +101,7 @@ class GenderActivity : AppCompatActivity() {
             updateUserGender(userId, selectedGender)
             LanguageActivity.start(this@GenderActivity)
             btnContinue?.setLoading(false)
-            finish()
+            //finish()
           }
         } catch (e: Exception) {
           shortToast("Something went wrong, please contact support")

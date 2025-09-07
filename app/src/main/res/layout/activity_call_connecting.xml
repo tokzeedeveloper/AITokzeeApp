@@ -61,6 +61,7 @@
         android:layout_below="@id/tvHostName"
         android:layout_centerHorizontal="true"
         android:layout_marginHorizontal="@dimen/_32sdp"
+        android:visibility="gone"
         android:layout_marginTop="@dimen/_8sdp"
         android:fontFamily="@font/euclid_circular_a_regular"
         android:gravity="center"
