@@ -103,6 +103,7 @@
                 android:id="@+id/layoutRates"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="horizontal"
@@ -190,10 +191,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
 
         </LinearLayout>
     </LinearLayout>
