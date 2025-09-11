@@ -7,9 +7,11 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/_8sdp"
     android:layout_marginBottom="@dimen/_8sdp"
+    android:outlineSpotShadowColor="@color/white"
     app:cardBackgroundColor="@color/color_gray_dark"
     app:cardCornerRadius="16dp"
-    app:cardElevation="2dp">
+    app:cardElevation="4dp"
+    tools:ignore="UnusedAttribute">
 
     <RelativeLayout
         android:id="@+id/carouselRoot"

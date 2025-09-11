@@ -28,8 +28,9 @@ abstract class UserTransactionsView : EpoxyModelWithHolder<UserTransactionsView.
         holder.tvTransactionId.text = "Transaction ID: " + userTransaction.id
         val context = holder.tvStatus.context
         holder.tvAmount.text = "₹ " + userTransaction.amount.toString()
+        holder.tvStatus.text = userTransaction.status.capitalize(Locale.ROOT)
 
-        when (userTransaction.status.lowercase(Locale.ROOT)) {
+        /*when (userTransaction.status.lowercase(Locale.ROOT)) {
             "success" -> {
                 holder.tvStatus.text = "Successful"
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_green))
@@ -44,7 +45,7 @@ abstract class UserTransactionsView : EpoxyModelWithHolder<UserTransactionsView.
                 holder.tvStatus.text = "Pending"
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_red))
             }
-        }
+        }*/
     }
 
     class Holder : KotlinEpoxyHolder() {
