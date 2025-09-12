@@ -100,6 +100,8 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
         holder.ivAudioCall.tag = "audio"
         holder.ivVideoCall.tag = "video"
 
+        holder.tvAudioCallRate.text = Storage.getAudioPrice().toString() + "/min"
+        holder.tvVideoCallRate.text = Storage.getVideoPrice().toString() + "/min"
         renderHostImage(holder)
     }
 
@@ -122,8 +124,11 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
         val tvLanguage by bind<TextView>(R.id.tvLanguage)
         val ivHostImage by bind<ImageView>(R.id.ivHostImage)
         val ivAudioCall by bind<LinearLayout>(R.id.llAudioCall)
+        val tvAudioCallRate by bind<TextView>(R.id.tvAudioCallRate)
         val ivVideoCall by bind<LinearLayout>(R.id.llVideoCall)
+        val tvVideoCallRate by bind<TextView>(R.id.tvVideoCallRate)
         val tvUnavailable by bind<TextView>(R.id.tvUnavailable)
+
         //val callDivider by bind<View>(R.id.callDivider)
         val callLayout by bind<LinearLayout>(R.id.layoutRates)
     }
