@@ -28,9 +28,9 @@ abstract class EarningsView : EpoxyModelWithHolder<EarningsView.Holder>() {
     holder.tvTransactionId.text = "Transaction ID: "+earnings.transferId
     holder.tvVpa.text = "Beneficiary: "+earnings.beneficiaryVpa
     holder.tvAmount.text = "\u20B9 "+ earnings.amount.toString()
-    holder.tvStatus.text = earnings.status.capitalize(Locale.ROOT)
+    //holder.tvStatus.text = earnings.status.capitalize(Locale.ROOT)
 
-    /*when (earnings.status.lowercase(Locale.ROOT)) {
+    when (earnings.status.lowercase(Locale.ROOT)) {
       "success" -> {
         holder.tvStatus.text = "Successful"
         holder.tvStatus.setTextColor(ContextCompat.getColor(holder.tvStatus.context, R.color.color_green))
@@ -45,7 +45,7 @@ abstract class EarningsView : EpoxyModelWithHolder<EarningsView.Holder>() {
         holder.tvStatus.text = "Failed"
         holder.tvStatus.setTextColor(ContextCompat.getColor(holder.tvStatus.context, R.color.color_red))
       }
-    }*/
+    }
   }
 
   class Holder : KotlinEpoxyHolder() {

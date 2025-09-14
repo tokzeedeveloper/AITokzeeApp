@@ -100,8 +100,8 @@ abstract class HostView : EpoxyModelWithHolder<HostView.Holder>() {
         holder.ivAudioCall.tag = "audio"
         holder.ivVideoCall.tag = "video"
 
-        holder.tvAudioCallRate.text = Storage.getAudioPrice().toString() + "/min"
-        holder.tvVideoCallRate.text = Storage.getVideoPrice().toString() + "/min"
+        holder.tvAudioCallRate.text = " " + Storage.getAudioPrice().toString() + "/min"
+        holder.tvVideoCallRate.text = " " + Storage.getVideoPrice().toString() + "/min"
         renderHostImage(holder)
     }
 

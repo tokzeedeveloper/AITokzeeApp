@@ -13,13 +13,15 @@ import com.bestiecall.app.R
 @EpoxyModelClass
 abstract class UserTransactionsView : EpoxyModelWithHolder<UserTransactionsView.Holder>() {
 
-  @EpoxyAttribute lateinit var userTransaction: UserTransaction
+    @EpoxyAttribute
+    lateinit var userTransaction: UserTransaction
 
-  @EpoxyAttribute(EpoxyAttribute.Option.DoNotHash) var clickListener: View.OnClickListener? = null
+    @EpoxyAttribute(EpoxyAttribute.Option.DoNotHash)
+    var clickListener: View.OnClickListener? = null
 
-  override fun getDefaultLayout(): Int {
-    return R.layout.item_user_transaction
-  }
+    override fun getDefaultLayout(): Int {
+        return R.layout.item_user_transaction
+    }
 
     @SuppressLint("SetTextI18n")
     override fun bind(holder: Holder) {
@@ -28,24 +30,24 @@ abstract class UserTransactionsView : EpoxyModelWithHolder<UserTransactionsView.
         holder.tvTransactionId.text = "Transaction ID: " + userTransaction.id
         val context = holder.tvStatus.context
         holder.tvAmount.text = "₹ " + userTransaction.amount.toString()
-        holder.tvStatus.text = userTransaction.status.capitalize(Locale.ROOT)
+        //holder.tvStatus.text = userTransaction.status.capitalize(Locale.ROOT)
 
-        /*when (userTransaction.status.lowercase(Locale.ROOT)) {
+        when (userTransaction.status.lowercase(Locale.ROOT)) {
             "success" -> {
                 holder.tvStatus.text = "Successful"
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_green))
             }
 
-            "failed" -> {
-                holder.tvStatus.text = "Failed"
-                holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_yellow))
-            }
-
-            else -> {
+            "pending" -> {
                 holder.tvStatus.text = "Pending"
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_red))
             }
-        }*/
+
+            else -> {
+                holder.tvStatus.text = "Failed"
+                holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.color_yellow))
+            }
+        }
     }
 
     class Holder : KotlinEpoxyHolder() {
