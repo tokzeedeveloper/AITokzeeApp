@@ -24,7 +24,7 @@ bytemaskConfig {
 }
 
 android {
-  namespace = "com.bestiecall.app"
+  namespace = "live.videocall.chat"
   compileSdk = 35
 
   buildFeatures { buildConfig = true }
@@ -34,11 +34,11 @@ android {
   buildFeatures { compose = true }
 
   defaultConfig {
-    applicationId = "com.bestiecall.app"
+    applicationId = "live.videocall.chat"
     minSdk = 24
     targetSdk = 35
-    versionCode = 6
-    versionName = "1.0.3"
+    versionCode = 1
+    versionName = "1.0.1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

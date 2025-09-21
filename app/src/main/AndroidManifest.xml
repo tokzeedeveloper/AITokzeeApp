@@ -17,7 +17,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
     <application
-        android:name="com.bestiecall.BestieApp"
+        android:name="live.videocall.BestieApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
@@ -31,7 +31,7 @@
         tools:targetApi="31">
 
         <receiver
-            android:name="com.bestiecall.SMSBroadcastReceiver"
+            android:name="live.videocall.SMSBroadcastReceiver"
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
@@ -45,11 +45,11 @@
 
         <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="x319k8lyitqbooyg5hfo7a1ssou1dgssjvcqoivwc3e"/>
         <activity
-            android:name="com.bestiecall.ForceUpgradeActivity"
+            android:name="live.videocall.ForceUpgradeActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.PayoutsActivity"
+            android:name="live.videocall.PayoutsActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
 
@@ -61,22 +61,22 @@
             android:value="828b0ac07ec55f8cc6a9a106918d46e9" />
 
         <activity
-            android:name="com.bestiecall.PastBookingsActivity"
+            android:name="live.videocall.PastBookingsActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.TransactionsActivity"
+            android:name="live.videocall.TransactionsActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
 
         <service
-            android:name="com.bestiecall.foregroundService.EndlessService"
+            android:name="live.videocall.foregroundService.EndlessService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
         <receiver
-            android:name="com.bestiecall.foregroundService.StartReceiver"
+            android:name="live.videocall.foregroundService.StartReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -85,7 +85,7 @@
         </receiver>
 
         <activity
-            android:name="com.bestiecall.HostVerifyActivity"
+            android:name="live.videocall.HostVerifyActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
 
@@ -100,7 +100,7 @@
             android:resource="@color/accent" />
 
         <service
-            android:name="com.bestiecall.BestieMessagingService"
+            android:name="live.videocall.BestieMessagingService"
             android:exported="false">
             <intent-filter android:priority="1">
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -108,11 +108,11 @@
         </service>
 
         <activity
-            android:name="com.bestiecall.OutgoingCallActivity"
+            android:name="live.videocall.OutgoingCallActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.CallActivity"
+            android:name="live.videocall.CallActivity"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
             android:exported="false"
             android:screenOrientation="portrait"
@@ -126,7 +126,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.bestiecall.CallConnectingActivity"
+            android:name="live.videocall.CallConnectingActivity"
             android:screenOrientation="portrait"
             android:exported="false">
             <intent-filter android:priority="1">
@@ -134,7 +134,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.bestiecall.IncomingCallActivity"
+            android:name="live.videocall.IncomingCallActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:showWhenLocked="true"
@@ -146,31 +146,31 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.bestiecall.HostDashboard"
+            android:name="live.videocall.HostDashboard"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.PackagesActivity"
+            android:name="live.videocall.PackagesActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.GenderActivity"
+            android:name="live.videocall.GenderActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.Dashboard"
+            android:name="live.videocall.Dashboard"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.CreateHostActivity"
+            android:name="live.videocall.CreateHostActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.LanguageActivity"
+            android:name="live.videocall.LanguageActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.LoginActivity"
+            android:name="live.videocall.LoginActivity"
             android:screenOrientation="portrait"
             android:exported="true"
             android:launchMode="singleTop">
@@ -186,7 +186,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.bestiecall.AppLoadingActivity"
+            android:name="live.videocall.AppLoadingActivity"
             android:theme="@style/SplashScreenTheme"
             android:screenOrientation="portrait"
             android:exported="true">
@@ -197,11 +197,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.bestiecall.IntroActivity"
+            android:name="live.videocall.IntroActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.bestiecall.MainActivity"
+            android:name="live.videocall.MainActivity"
             android:screenOrientation="portrait"
             android:exported="true" />
 

@@ -115,7 +115,7 @@
             app:drawableTint="@color/color_theme"
             tools:ignore="HardcodedText,UseCompatTextViewDrawableXml" />
 
-        <com.bestiecall.ButtonLoading
+        <live.videocall.ButtonLoading
             android:id="@+id/btnWithdraw"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"

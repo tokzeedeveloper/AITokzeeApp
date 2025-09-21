@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.bestiecall.app",
+  "applicationId": "live.videocall.chat",
   "variantName": "release",
   "elements": [
     {

@@ -185,7 +185,7 @@
                 android:textSize="@dimen/_10ssp"
                 tools:ignore="HardcodedText" />
 
-            <com.bestiecall.ButtonLoading
+            <live.videocall.ButtonLoading
                 android:id="@+id/btnSupport"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -267,7 +267,7 @@
                 android:textSize="@dimen/_10ssp"
                 tools:ignore="HardcodedText" />
 
-            <com.bestiecall.ButtonLoading
+            <live.videocall.ButtonLoading
                 android:id="@+id/btnTryAgain"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"

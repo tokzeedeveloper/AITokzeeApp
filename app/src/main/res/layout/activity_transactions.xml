@@ -5,8 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_surface"
-    android:fitsSystemWindows="true"
-    tools:context="com.bestiecall.TransactionsActivity">
+    android:fitsSystemWindows="true">
 
     <ImageView
         android:layout_width="match_parent"

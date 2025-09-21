@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:314781134193:android:c5ca8b12e88be21c6b1ad0",
         "android_client_info": {
-          "package_name": "com.bestiecall.app"
+          "package_name": "live.videocall.chat"
         }
       },
       "oauth_client": [],

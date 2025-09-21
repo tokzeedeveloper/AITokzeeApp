@@ -132,7 +132,7 @@
 
     </LinearLayout>
 
-    <com.bestiecall.ButtonLoading
+    <live.videocall.ButtonLoading
         android:id="@+id/btnWithdrawMoney"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_48sdp"

@@ -102,7 +102,7 @@
         android:layout_alignParentBottom="true"
         android:orientation="vertical">
 
-        <com.bestiecall.ButtonLoading
+        <live.videocall.ButtonLoading
             android:id="@+id/btnContinue"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"

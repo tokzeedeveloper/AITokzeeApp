@@ -57,7 +57,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/callIcon" />
 
-        <com.bestiecall.ButtonLoading
+        <live.videocall.ButtonLoading
             android:id="@+id/btnEnablePermissions"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
@@ -126,7 +126,7 @@
             android:textColor="@color/white"
             android:textSize="@dimen/_16ssp" />
 
-        <com.bestiecall.ButtonLoading
+        <live.videocall.ButtonLoading
             android:id="@+id/btnEnableNotifications"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
