@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "314781134193",
-    "project_id": "bestie-call",
-    "storage_bucket": "bestie-call.firebasestorage.app"
+    "project_number": "465628770133",
+    "project_id": "mitra-app-8e559",
+    "storage_bucket": "mitra-app-8e559.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:314781134193:android:c5ca8b12e88be21c6b1ad0",
+        "mobilesdk_app_id": "1:465628770133:android:8989463a54c244cec5c9dc",
         "android_client_info": {
           "package_name": "live.videocall.chat"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCxhu03_gMnaBBO1zGY2Jd5E4lrahbZ8RY"
+          "current_key": "AIzaSyAvViGZfFX7UPq93uwkLhD4vBheiN_MVKQ"
         }
       ],
       "services": {
